@@ -56,7 +56,7 @@ export const StrategyVaultSection: React.FC = () => {
   return (
     <section
       id="strategy-vault"
-      className="relative z-10 py-20 md:py-28 bg-[var(--bg-gallery)] border-b border-[var(--border-hairline)] scroll-mt-16"
+      className="relative z-10 py-20 md:py-28 bg-[var(--bg-gallery)] scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         {/* Clean Section Header */}
@@ -80,7 +80,7 @@ export const StrategyVaultSection: React.FC = () => {
         </div>
 
         {/* Brutalist Crimson Full-Width Stacked Rows (5-Col / 7-Col Zero Truncation) */}
-        <div className="border-t border-[#C9241B]">
+        <div className="space-y-3">
           {VAULT_ITEMS.map((item) => (
             <div
               key={item.id}
@@ -94,7 +94,7 @@ export const StrategyVaultSection: React.FC = () => {
               tabIndex={0}
               role="button"
               aria-label={`Inspect playbook: ${item.brand}`}
-              className="index-row group border-b border-[#C9241B] cursor-pointer transition-colors duration-200 hover:bg-[#C9241B] focus-visible:outline-2 focus-visible:outline-[#C9241B]"
+              className="index-row group cursor-pointer transition-colors duration-200 hover:bg-[#C9241B] focus-visible:outline-2 focus-visible:outline-[#C9241B]"
             >
               <div className="py-7 sm:py-9 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[14px]">
                 {/* Left 5 Columns: Complete Unclipped Title in Bricolage Grotesque */}

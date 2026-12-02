@@ -13,18 +13,16 @@ interface ThemeMotionContextValue {
 
 const ThemeMotionContext = createContext<ThemeMotionContextValue | null>(null);
 
-const THEME_STORAGE_KEY = 'anand_swiss_theme';
+const getBrowserTheme = (): PortfolioTheme => {
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'studio' : 'paper';
+  }
+
+  return 'paper';
+};
 
 export const ThemeMotionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<PortfolioTheme>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'paper' || saved === 'studio') {
-        return saved;
-      }
-    }
-    return 'paper';
-  });
+  const [theme, setTheme] = useState<PortfolioTheme>(getBrowserTheme);
 
   const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
@@ -35,12 +33,17 @@ export const ThemeMotionProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage quota errors
-    }
   }, [theme]);
+
+  useEffect(() => {
+    const browserTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const followBrowserTheme = (event: MediaQueryListEvent) => {
+      setTheme(event.matches ? 'studio' : 'paper');
+    };
+
+    browserTheme.addEventListener('change', followBrowserTheme);
+    return () => browserTheme.removeEventListener('change', followBrowserTheme);
+  }, []);
 
   const toggleTheme = useCallback(
     (clientX: number, clientY: number) => {

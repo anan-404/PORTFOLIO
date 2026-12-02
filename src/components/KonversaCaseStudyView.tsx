@@ -1,3 +1,4 @@
+import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Download, Share2, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -203,9 +204,9 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
   const baseDelay = isTransitioning ? 0.24 : 0.04;
 
   return (
-    <article className="relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
+    <article className="editorial-sheet relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
       {/* Ultra-Clean Sticky Bar */}
-      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]">
+      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -243,44 +244,14 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
 
       {/* Main Case Study Surface */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-10">
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-10 md:p-14 space-y-12">
-          <motion.header
-            initial={motionEnabled ? { opacity: 0, y: 20 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
-            className="pb-8 border-b border-[var(--border-hairline)] flex flex-col lg:flex-row lg:items-end justify-between gap-6"
-          >
-            <div>
-              <div className="micro-label text-[#C9241B] mb-2">
-                03
-              </div>
-              <h1
-                className="font-display font-bold text-[var(--text-ink)] mb-4"
-                style={{
-                  fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)',
-                  lineHeight: 0.94,
-                  letterSpacing: '-0.035em',
-                }}
-              >
-                Konversa Global —{' '}
-                <em className="font-serif italic font-normal text-[#C9241B]">
-                  Organic Growth &amp; Creator Playbook
-                </em>
-              </h1>
-              <p className="font-sans text-sm sm:text-base text-[var(--text-muted)] max-w-2xl">
-                Instagram audit, funnel rebuild, 7-day calendar &amp; creator scripting across a 32-page strategy deck.
-              </p>
-            </div>
-
-            <a
-              href="/assets/Konversa_Global_Instagram_Strategy.pdf"
-              download
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--border-hairline)] hover:border-[#C9241B] text-[var(--text-ink)] hover:text-[#C9241B] micro-label transition-colors shrink-0 self-start lg:self-auto"
-            >
-              <Download className="w-3.5 h-3.5 text-[#C9241B]" />
-              <span>DOWNLOAD 32-PAGE DECK (PDF)</span>
-            </a>
-          </motion.header>
+        <div className="editorial-surface space-y-12">
+          <EditorialMasthead
+      eyebrow="STRATEGY PLAYBOOK / EDTECH"
+      title={<>Konversa Global <em className="font-serif font-normal">Organic Growth &amp; Creator Playbook</em></>}
+      intro="Instagram audit, funnel rebuild, 7-day calendar & creator scripting across a 32-page strategy deck."
+      metadata={<span>Konversa Global · @konversa.in</span>}
+      media={<a href="/assets/Konversa_Global_Instagram_Strategy.pdf" download className="editorial-download">Download the 32-page strategy deck (PDF)</a>}
+    />
 
           <motion.div
             initial={motionEnabled ? { opacity: 0, y: 20 } : false}
@@ -296,7 +267,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                 {AUDIT_SNAPSHOT.map((card, idx) => (
                   <div
                     key={idx}
-                    className="p-5 border border-[var(--border-hairline)] bg-[var(--bg-gallery)]"
+                    className="p-5 bg-[var(--bg-gallery)]"
                   >
                     <div className="font-display text-2xl sm:text-3xl font-bold text-[#C9241B] mb-1.5">
                       {card.metric}
@@ -314,7 +285,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
 
             <section className="space-y-8">
               <div
-                className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border-hairline)]"
+                className="grid grid-cols-1 sm:grid-cols-3"
                 role="tablist"
               >
                 {tabs.map((tab) => {
@@ -326,11 +297,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.key)}
-                      className={`px-4 py-3.5 text-left border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--border-hairline)] transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-[#111111] text-[#FAFAFA]'
-                          : 'bg-[var(--bg-gallery)] text-[var(--text-muted)] hover:text-[var(--text-ink)]'
-                      }`}
+                      className={`px-4 py-3.5 text-left transition-colors cursor-pointer ${ isActive ? 'bg-[#111111] text-[#FAFAFA]' : 'bg-[var(--bg-gallery)] text-[var(--text-muted)] hover:text-[var(--text-ink)]' }`}
                     >
                       <span className="micro-label text-[#C9241B] mr-2">
                         {tab.num}
@@ -345,7 +312,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
 
               {activeTab === 'audit' && (
                 <div className="space-y-8">
-                  <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-6">
+                  <div className="bg-[var(--bg-gallery)] p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                       <div>
                         <div className="micro-label text-[#C9241B] mb-1">
@@ -355,7 +322,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                           Before vs. Rebuilt Funnel Comparison
                         </h3>
                       </div>
-                      <span className="micro-label text-[var(--text-muted)] border border-[var(--border-hairline)] px-3 py-1">
+                      <span className="micro-label text-[var(--text-muted)] px-3 py-1">
                         4–5 POSTS/WEEK
                       </span>
                     </div>
@@ -366,7 +333,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                           <span>CURRENT BASELINE (17% TOFU / 46% MOFU / 38% BOFU)</span>
                           <span className="text-[#C9241B]">+ 23-DAY SILENT GAP</span>
                         </div>
-                        <div className="w-full h-5 border border-[var(--border-hairline)] flex overflow-hidden">
+                        <div className="w-full h-5 flex overflow-hidden">
                           <div className="h-full bg-[#E4E3DF] text-[#111111] flex items-center justify-center micro-label" style={{ width: '17%' }}>
                             17%
                           </div>
@@ -384,7 +351,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                           <span>TARGET ENGINE (40% DISCOVERY / 40% TRUST / 20% CONVERT)</span>
                           <span className="text-[#C9241B]">+23% TOFU LIFT</span>
                         </div>
-                        <div className="w-full h-6 border border-[#C9241B] flex overflow-hidden">
+                        <div className="w-full h-6 flex overflow-hidden">
                           <div className="h-full bg-[#C9241B] text-[#FAFAFA] flex items-center justify-center micro-label" style={{ width: '40%' }}>
                             40% DISCOVERY
                           </div>
@@ -401,7 +368,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {CONTENT_PILLARS.map((pillar, idx) => (
-                      <div key={idx} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                      <div key={idx} className="bg-[var(--bg-gallery)] p-5">
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <h4 className="font-display text-base font-bold text-[var(--text-ink)]">
                             {pillar.title}
@@ -430,7 +397,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+                  <div>
                     {SEVEN_DAY_CALENDAR.map((item, idx) => {
                       const isOpen = expandedDayIndex === idx;
                       return (
@@ -460,7 +427,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                           </button>
 
                           {isOpen && (
-                            <div className="px-4 pb-5 pt-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div className="px-4 pb-5 pt-3 bg-[var(--bg-surface)] grid grid-cols-1 md:grid-cols-3 gap-4">
                               <div>
                                 <div className="micro-label text-[var(--text-muted)] mb-1">
                                   OPENING HOOK
@@ -501,7 +468,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {CREATOR_SCRIPTS.map((script) => (
-                      <div key={script.number} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
+                      <div key={script.number} className="bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-3">
                             <span className="micro-label text-[#C9241B]">{script.number}</span>
@@ -515,7 +482,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                             {script.hook}
                           </p>
                         </div>
-                        <div className="pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between micro-label">
+                        <div className="pt-3 flex items-center justify-between micro-label">
                           <span className="text-[var(--text-muted)]">DM KEYWORD:</span>
                           <span className="px-2.5 py-0.5 bg-[#111111] text-[#FAFAFA]">
                             {script.keyword}
@@ -527,7 +494,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
 
                   <div className="flex flex-wrap gap-2">
                     {EXECUTION_PLAYBOOK_PILLS.map((pill) => (
-                      <span key={pill} className="micro-label px-3 py-1.5 border border-[var(--border-hairline)] bg-[var(--bg-gallery)] text-[var(--text-ink)]">
+                      <span key={pill} className="micro-label px-3 py-1.5 bg-[var(--bg-gallery)] text-[var(--text-ink)]">
                         {pill}
                       </span>
                     ))}
@@ -538,13 +505,13 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
           </motion.div>
 
           {/* Bottom Prev / Next Navigation */}
-          <div className="pt-8 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <button
               type="button"
               onClick={() =>
                 triggerPortal(prevProject.title, () => onSelectProject(prevProject), `CASE STUDY ${prevProject.number}`)
               }
-              className="p-6 text-left border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-left bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
@@ -560,7 +527,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
               onClick={() =>
                 triggerPortal(nextProject.title, () => onSelectProject(nextProject), `CASE STUDY ${nextProject.number}`)
               }
-              className="p-6 text-right border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-right bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center justify-end gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <span>NEXT CASE STUDY</span>

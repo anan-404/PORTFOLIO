@@ -1,0 +1,559 @@
+PORTFOLIO TYPOGRAPHY IMPLEMENTATION AUDIT
+Date: 2 December 2026
+Updated: Satoshi replaces the previous DM Sans family throughout the application.
+
+Scope: local source code at the time of this report. This is a configured-style audit, not a browser font-rendering trace. Browser fallbacks, font download failures, zoom and user font settings can change the result.
+Pixel conversions assume the default root size of 16px. sm = 640px+, md = 768px+, lg = 1024px+. Custom CSS also uses max-width 700px and 1000px.
+
+FAMILIES AND LOADED WEIGHTS
+Bricolage Grotesque: display/headings/wordmark. Upright variable weight 500-800. Optical size 12-96.
+Satoshi: body/UI/labels. Locally hosted variable WOFF2 fonts, weights 300-900 in both upright and italic styles.
+Newsreader: editorial prose/italic accents/quotes. Upright 400; italic 400-500. Optical size 6-72.
+font-mono is mapped to Satoshi; there is no separate monospace font.
+Fallbacks: Bricolage and Satoshi -> system-ui, -apple-system, sans-serif. Newsreader -> Georgia, serif.
+
+WEIGHT MAP
+font-light 300; font-normal 400; font-medium 500; font-semibold 600; font-bold 700; font-extrabold 800.
+Default body weight: 400. micro-label: 600. New editorial titles: 600.
+Satoshi 300 is now covered by the local variable font. Newsreader italic 300 in Writing Studio remains outside its loaded range. Article inline strong requests upright Newsreader 600, also outside its loaded upright range. Browsers may approximate or synthesize these requests.
+
+STANDARD SIZE MAP (px)
+text-xs = 12
+text-sm = 14
+text-base = 16
+text-lg = 18
+text-xl = 20
+text-2xl = 24
+text-3xl = 30
+text-4xl = 36
+text-5xl = 48
+text-6xl = 60
+text-7xl = 72
+text-8xl = 96
+text-9xl = 128
+
+CASCADE NOTES
+.micro-label globally sets Satoshi 11px/600, uppercase, 0.12em letter spacing, line-height 1.4.
+Inside .editorial-sheet, micro-label size is 12px.
+Inside .editorial-sheet, any class attribute containing text-xs gets a 14px size override, including responsive text-xs utilities.
+These unlayered custom styles outrank normal Tailwind utility-layer declarations. In particular, micro-label with font-bold still resolves to 600.
+Light and dark themes share typography.
+Sizes in images/logos and downloadable PDFs are not controlled by website typography and are outside this audit.
+
+FLUID RULES (clamp minimum, preferred, maximum; px at 16px root)
+Hero headline: clamp(41.6px,4.7vw,73.6px).
+ANAND wordmark: clamp(67.2px,15.5vw,216px); animated scale can reduce visual size to 96%.
+Main Selected Work / Strategy Vault / Writing headings: clamp(38.4px,4.8vw,64px).
+Workflow/principles headings: clamp(35.2px,4.2vw,57.6px).
+About headline: clamp(35.2px,4vw,54.4px).
+Credentials headline: clamp(29.6px,3.4vw,44.8px).
+Contact headline: clamp(38.4px,5vw,70.4px).
+Work row title: clamp(25.6px,2.5vw,36px); <=700px fixed 25.6px.
+Vault index brand: clamp(25.6px,3.1vw,44px).
+Case-study title: clamp(48px,5.8vw,96px); <=1000px clamp(40px,6vw,72px); <=700px clamp(40px,9vw,64px).
+Vault modal title: clamp(40px,4.1vw,72px). This more specific selector also wins on mobile.
+Essay title: clamp(41.6px,4.6vw,76.8px); <=700px clamp(40px,9vw,64px).
+Italic subtitle within case/playbook title: 82% of parent size.
+Editorial KPI number: clamp(24px,2.7vw,40px).
+Editorial pullquote: clamp(25.6px,2.5vw,36px).
+Unused .editorial-type-cover rule: clamp(40px,5vw,64px).
+
+COMPONENT INVENTORY
+Each entry gives source line and typography utilities or inline declarations. Inherited family/weight/size comes from its parent or the global base; CSS overrides listed above must be applied. sm/md/lg tokens are responsive overrides, not separate fonts.
+
+REACHABLE COMPONENTS (includes conditional views)
+
+src\components\AboutPhilosophy.tsx
+  15: font-display font-bold
+  17: fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
+  23: font-serif italic font-normal
+  41: font-sans text-lg sm:text-xl leading-relaxed
+  46: font-serif italic text-xl sm:text-2xl leading-snug
+  56: font-sans text-sm sm:text-base
+  76: font-sans text-sm sm:text-base
+
+src\components\ArticleReadingView.tsx
+  61: font-semibold
+  68: italic
+  87: font-display text-xl sm:text-2xl font-bold tracking-[-0.02em]
+  98: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  114: font-serif text-lg sm:text-[19px] leading-[1.68]
+  127: font-serif text-lg sm:text-[19px] leading-[1.72]
+  206: font-serif italic
+
+src\components\AssetLightboxModal.tsx
+  150: font-display text-base sm:text-lg font-bold
+  154: font-sans text-xs sm:text-sm
+
+src\components\ContactSection.tsx
+  46: font-display font-bold
+  48: fontSize: 'clamp(2.4rem, 5vw, 4.4rem)',
+  54: font-serif italic font-normal
+  60: font-sans text-base sm:text-lg leading-relaxed
+  71: font-display text-xl sm:text-2xl font-bold
+
+src\components\CredentialsSection.tsx
+  85: font-sans text-[11px] font-bold tracking-[0.1em]
+  95: font-display text-xs sm:text-[13px] font-bold tracking-[-0.015em]
+  99: font-sans text-[11px]
+  123: font-display font-bold
+  125: fontSize: 'clamp(1.85rem, 3.4vw, 2.8rem)',
+  131: font-serif italic font-normal
+
+src\components\EditorialMasthead.tsx
+  23: font-display
+
+src\components\FieldNotesSection.tsx
+  33: font-display font-bold
+  35: fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
+  40: font-serif italic font-normal
+  73: font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] leading-[1.04]
+  77: font-sans text-base sm:text-lg leading-relaxed
+  82: font-serif italic text-lg sm:text-xl
+  123: font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-tight
+  127: font-sans text-sm sm:text-base
+
+src\components\Hero.tsx
+  36: font-display font-bold
+  38: fontSize: 'clamp(2.6rem, 4.7vw, 4.6rem)',
+  44: font-serif italic font-normal
+  48: font-serif italic font-normal
+  56: font-sans text-[19px] sm:text-[21px] leading-[1.35] font-normal
+  64: font-sans text-[12px] font-bold tracking-[0.14em]
+  72: font-sans text-[12px] font-semibold tracking-[0.14em]
+  90: font-display font-extrabold
+  94: fontSize: 'clamp(4.2rem, 15.5vw, 13.5rem)',
+  103: font-display font-bold text-base sm:text-lg md:text-xl tracking-[-0.015em]
+
+src\components\KonversaCaseStudyView.tsx
+  250: font-serif font-normal
+  272: font-display text-2xl sm:text-3xl font-bold
+  275: font-display text-sm font-bold
+  278: font-sans text-xs leading-relaxed
+  305: font-sans text-xs sm:text-sm font-bold
+  321: font-display text-xl font-bold
+  373: font-display text-base font-bold
+  380: font-sans text-sm
+  392: font-display text-xl font-bold
+  418: font-display text-sm sm:text-base font-bold
+  435: font-serif italic text-sm sm:text-base
+  446: font-sans text-xs
+  454: font-sans text-sm
+  477: font-display text-lg font-bold
+  481: font-sans text-sm leading-relaxed
+  520: font-display font-bold text-xl tracking-[-0.025em]
+  536: font-display font-bold text-xl tracking-[-0.025em]
+
+src\components\LiquidCursor.tsx
+  285: font-sans text-[10px] font-bold tracking-[0.14em] leading-none
+
+src\components\Navbar.tsx
+  93: font-sans text-xs font-bold tracking-[0.1em]
+  133: font-bold
+
+src\components\PortalTransition.tsx
+  149: font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.035em] leading-[0.98]
+
+src\components\ProjectCaseStudyView.tsx
+  168: font-display
+  215: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  219: font-sans text-base sm:text-lg leading-relaxed
+  225: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  229: font-sans text-base sm:text-lg leading-relaxed
+  235: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  243: font-sans text-base leading-relaxed
+  255: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  260: font-serif italic text-lg sm:text-xl leading-relaxed
+  270: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  337: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  352: font-display text-xl sm:text-2xl font-bold tracking-[-0.02em]
+  360: font-serif italic text-base sm:text-lg
+  369: font-sans text-sm sm:text-base leading-relaxed
+  405: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  416: font-display text-lg font-bold tracking-[-0.02em]
+  419: font-sans text-sm
+  473: font-display font-bold text-xl tracking-[-0.025em]
+  493: font-display font-bold text-xl tracking-[-0.025em]
+
+src\components\SelectedWorkSection.tsx
+  32: font-display font-bold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none
+  33: font-serif font-normal
+  51: font-display
+  70: font-display font-serif
+
+src\components\ShreeCaseStudyView.tsx
+  185: font-serif font-normal
+  188: font-serif italic font-sans not-italic text-sm
+  191: font-display
+  225: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  236: font-display text-2xl sm:text-3xl font-bold
+  239: font-display text-base font-bold
+  242: font-sans text-xs sm:text-sm leading-relaxed
+  251: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  258: font-display text-base font-bold
+  261: font-sans text-sm leading-relaxed
+  266: font-display text-base font-bold
+  269: font-sans text-sm leading-relaxed
+  288: font-display text-base font-bold
+  291: font-sans text-xs leading-relaxed
+  301: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  316: font-display text-base font-bold
+  321: font-sans text-sm
+  332: font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em]
+  336: font-sans text-sm
+  350: font-sans text-xs sm:text-sm leading-relaxed
+  373: font-display font-bold text-xl tracking-[-0.025em]
+  389: font-display font-bold text-xl tracking-[-0.025em]
+
+src\components\StrategyVaultModal.tsx
+  427: font-display
+  445: font-bold
+  457: font-bold
+  463: font-sans text-sm font-bold
+  466: font-sans text-xs sm:text-sm leading-relaxed
+  475: font-bold
+  478: font-sans text-xs sm:text-sm
+  480: font-bold
+  484: font-bold
+  488: font-bold
+  500: font-bold
+  501: font-sans text-base font-bold
+  504: font-sans text-xs sm:text-sm
+  509: font-bold
+  510: font-sans text-base font-bold
+  513: font-sans text-xs sm:text-sm
+  518: font-bold
+  519: font-sans text-base font-bold
+  522: font-sans text-xs sm:text-sm
+  530: font-sans text-sm font-bold
+  533: font-sans text-xs sm:text-sm
+  538: font-sans text-sm font-bold
+  541: font-sans text-xs sm:text-sm
+  555: font-bold
+  558: font-sans text-base font-bold
+  559: font-sans text-xs sm:text-sm leading-relaxed
+  562: font-bold
+  573: font-bold
+  576: font-sans text-lg sm:text-xl font-bold
+  583: font-sans text-sm font-bold
+  586: font-sans text-xs sm:text-sm
+  587: font-bold
+  591: font-sans text-sm font-bold
+  594: font-sans text-xs sm:text-sm
+  599: font-sans text-sm font-bold
+  602: font-sans text-xs sm:text-sm
+  614: font-bold
+  615: font-sans text-base font-bold
+  616: font-sans text-xs sm:text-sm
+  621: font-bold
+  622: font-sans text-base font-bold
+  623: font-sans text-xs sm:text-sm
+  628: font-bold
+  629: font-sans text-base font-bold
+  630: font-sans text-xs sm:text-sm
+  638: font-sans text-sm font-bold
+  641: font-sans text-xs
+  647: font-bold
+  662: font-bold
+  665: font-sans text-base font-bold
+  666: font-sans text-xs sm:text-sm leading-relaxed
+  669: font-bold
+  681: font-sans text-base sm:text-lg font-bold
+  693: font-bold
+  702: font-bold
+  719: font-sans text-sm sm:text-base font-bold
+  722: font-bold
+  726: font-sans text-xs sm:text-sm
+  737: font-bold
+  752: font-bold
+  754: font-sans text-sm font-bold
+  764: text-xs sm:text-sm
+  767: font-sans font-medium
+  771: font-mono text-xs font-bold
+  772: font-sans text-xs
+  776: font-sans
+  794: font-bold
+  797: font-sans text-base font-bold
+  799: font-sans text-xs sm:text-sm leading-relaxed
+  803: font-bold
+
+src\components\StrategyVaultSection.tsx
+  65: font-display font-bold
+  67: fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
+  73: font-serif italic font-normal
+  77: font-sans text-sm sm:text-base
+  106: font-display font-bold
+  108: fontSize: 'clamp(1.6rem, 3.1vw, 2.75rem)',
+  125: font-sans text-sm sm:text-base leading-snug
+
+src\components\WorkflowPrinciplesBand.tsx
+  53: font-display font-bold
+  55: fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)',
+  61: font-serif italic font-normal
+  65: font-sans text-base sm:text-lg leading-relaxed
+  82: font-display text-xl sm:text-2xl font-bold tracking-[-0.025em]
+  87: font-sans text-sm sm:text-base leading-relaxed
+  100: font-display font-bold
+  102: fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)',
+  108: font-serif italic font-normal
+  112: font-sans text-base sm:text-lg leading-relaxed
+  129: font-display text-lg sm:text-xl font-bold tracking-[-0.02em] leading-tight
+  134: font-sans text-sm sm:text-base leading-relaxed
+
+src\components\WritingStudioView.tsx
+  169: font-serif italic text-2xl
+  170: text-xs font-mono tracking-widest font-medium
+  176: text-xs font-mono
+  182: font-sans text-2xl sm:text-3xl font-bold
+  186: text-xs sm:text-sm leading-relaxed font-light
+  192: text-xs font-mono
+  193: font-medium
+  197: text-[11px] leading-relaxed
+  204: text-xs font-mono tracking-wider
+  211: text-sm font-mono
+  216: text-xs font-mono
+  223: text-xs font-mono tracking-wider
+  230: text-[11px] font-mono
+  246: text-xs font-mono tracking-widest
+  252: text-xs font-mono
+  261: text-xs font-mono tracking-wider
+  269: text-xs font-mono tracking-wider
+  278: text-xs font-mono
+  283: text-xs
+  292: font-sans text-2xl sm:text-3xl font-bold
+  300: text-xs font-mono tracking-wider
+  310: text-xs font-mono tracking-wider
+  326: text-xs font-mono tracking-wider
+  334: font-serif text-2xl
+  339: text-xs font-mono tracking-wider
+  347: text-sm
+  352: text-xs font-mono tracking-wider
+  360: text-sm
+  365: text-xs font-mono tracking-wider
+  373: font-mono text-sm leading-relaxed
+  382: text-xs font-mono tracking-wider
+  388: text-[11px] font-mono
+  398: text-xs font-mono
+  400: text-[10px] font-mono
+  406: text-xs font-mono tracking-wider
+  412: text-xs font-mono
+  422: text-xs font-mono tracking-wider
+  430: text-xs font-mono
+  435: text-xs font-mono tracking-wider
+  443: text-xs font-mono
+  448: text-xs font-mono tracking-wider font-medium
+  452: text-[11px] font-mono
+  460: text-xs
+  464: text-[11px] font-mono
+  472: text-xs
+  482: text-xs font-mono tracking-wider
+  489: text-xs font-mono tracking-wider
+  499: text-xs font-mono
+  509: text-xs font-mono tracking-widest
+  512: font-serif text-4xl sm:text-5xl font-normal
+  515: font-serif italic text-lg sm:text-xl font-light
+  519: font-serif italic text-lg
+  523: font-sans text-base sm:text-lg leading-relaxed font-light
+  533: font-sans text-2xl sm:text-3xl font-bold
+  536: text-xs font-mono
+  542: text-xs font-mono
+  545: tracking-wider font-medium
+  546: tracking-wider font-medium
+  547: tracking-wider font-medium
+  548: tracking-wider font-medium
+  549: tracking-wider font-medium
+  557: text-[10px] tracking-wider font-medium
+  567: font-serif text-base font-normal
+  570: text-[11px] tracking-wider
+  614: font-serif text-xl font-normal
+  617: text-xs leading-relaxed font-mono
+  623: text-xs font-mono tracking-wider
+  629: text-xs font-mono tracking-wider
+
+UNREFERENCED COMPONENTS (not reached from the app entry)
+
+src\components\CaseStudyCard.tsx
+  45: text-xs font-mono
+  51: font-mono text-xs
+  63: text-xs font-mono
+  75: font-serif text-xl sm:text-2xl font-semibold leading-snug
+  80: text-sm leading-relaxed
+  86: text-[11px] font-mono tracking-wider
+  89: text-xs italic
+  97: text-xs font-mono
+  101: font-semibold
+
+src\components\CaseStudyDetail.tsx
+  78: text-xs font-mono tracking-wider
+  84: text-xs font-mono
+  102: text-xs font-mono tracking-widest
+  108: font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12]
+  112: text-lg sm:text-xl leading-relaxed font-normal
+  118: text-xs font-mono
+  120: tracking-wider
+  121: font-medium
+  124: tracking-wider
+  125: font-medium
+  128: tracking-wider
+  129: font-medium
+  132: tracking-wider
+  133: font-medium
+  143: text-[11px] font-mono tracking-widest
+  146: text-xs font-mono
+  159: font-semibold
+  168: text-[11px] font-mono
+  194: text-xs font-mono
+  202: text-xs font-mono tracking-widest
+  205: font-sans text-2xl sm:text-3xl font-bold
+  208: text-base sm:text-lg leading-relaxed
+  211: text-base sm:text-lg leading-relaxed
+  218: text-xs font-mono tracking-widest
+  222: font-sans text-2xl sm:text-3xl font-bold
+  225: text-sm sm:text-base leading-relaxed
+  238: font-mono text-xs tracking-wider font-semibold
+  241: text-xs font-mono
+  248: text-xs font-mono tracking-wider
+  255: text-xs leading-normal
+  264: text-xs
+  266: font-mono font-semibold
+  269: leading-relaxed
+  275: font-mono font-semibold
+  278: leading-relaxed font-medium
+  285: font-mono text-xs
+  288: text-base font-semibold
+  291: text-[11px]
+  292: text-[11px]
+  303: text-xs font-mono tracking-widest
+  306: font-sans text-2xl sm:text-3xl font-bold
+  309: text-sm sm:text-base leading-relaxed
+  319: text-xs font-mono tracking-widest
+  323: font-sans text-2xl sm:text-3xl font-bold
+  326: text-sm leading-relaxed
+  345: text-xs font-mono
+  346: tracking-wider
+  349: font-serif text-base font-semibold
+  352: text-xs leading-relaxed
+  357: text-[11px] font-mono
+  368: text-xs font-mono tracking-widest
+  378: font-mono text-3xl sm:text-4xl font-semibold
+  381: text-xs font-mono tracking-wider font-semibold
+  384: text-xs leading-relaxed
+  393: font-serif text-lg sm:text-xl italic leading-relaxed
+  396: text-xs font-mono
+  397: font-serif font-bold
+  401: font-semibold
+  418: text-xs font-mono
+  422: font-serif text-lg font-semibold
+  431: text-xs font-mono
+  435: font-serif text-lg font-semibold
+
+src\components\InteractiveBeforeAfter.tsx
+  17: text-xs font-mono tracking-widest
+  21: font-serif text-lg sm:text-xl font-semibold
+  30: text-xs font-medium
+  40: text-xs font-medium
+  50: text-xs font-medium
+  69: text-xs font-mono tracking-wider
+  74: font-serif text-lg font-semibold
+  78: text-sm leading-relaxed
+  83: text-xs font-mono tracking-wider
+  88: text-xs
+  102: text-[11px] font-mono tracking-widest
+  112: text-xs font-mono tracking-wider
+  117: font-serif text-lg font-semibold
+  121: text-sm leading-relaxed
+  126: text-xs font-mono tracking-wider font-semibold
+  131: text-xs
+
+src\components\MediaViewerModal.tsx
+  55: font-bold
+  58: font-sans text-base font-bold
+  86: text-sm leading-relaxed
+
+src\components\MethodologyExplorer.tsx
+  100: text-xs font-mono tracking-widest
+  106: font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight
+  109: text-base sm:text-lg leading-relaxed
+  134: font-mono text-xs tracking-wider
+  138: font-mono text-[11px] tracking-wider
+  143: font-serif text-base sm:text-lg font-semibold
+  155: text-xs font-mono
+  160: font-serif text-2xl sm:text-3xl font-semibold
+  164: text-base leading-relaxed
+  170: text-xs font-mono tracking-widest
+  175: text-sm
+  185: text-xs font-mono tracking-wider
+  188: text-sm font-medium
+  194: italic text-sm
+  204: text-xs font-mono tracking-widest
+  208: font-serif text-2xl sm:text-3xl font-semibold tracking-tight
+  219: text-xs font-medium
+  239: text-xs font-mono
+  240: tracking-wider
+  243: font-serif text-lg font-semibold
+  247: text-xs leading-relaxed
+  251: text-xs
+  253: font-mono tracking-wider text-[10px]
+  259: font-mono tracking-wider text-[10px]
+  270: text-xs font-mono font-medium
+
+src\components\SmokedGlassAssetCard.tsx
+  85: text-[11px] font-sans tracking-[0.06em] font-medium
+  90: font-sans font-semibold text-[14px] sm:text-[15px] leading-snug
+  95: font-sans text-[12px] sm:text-[13px] leading-snug font-light
+  102: text-[11px] sm:text-xs font-sans
+  104: font-bold
+
+src\components\SocialIcons.tsx
+  99: text-xs font-mono
+  114: text-xs font-mono
+
+CUSTOM CSS TYPOGRAPHY DECLARATIONS (in source order)
+5: font-family: "Satoshi";
+7: font-weight: 300 900;
+13: font-family: "Satoshi";
+15: font-weight: 300 900;
+21: --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+22: --font-serif: "Newsreader", Georgia, serif;
+23: --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
+24: --font-mono: "Satoshi", system-ui, -apple-system, sans-serif;
+80: font-family: var(--font-sans);
+86: font-family: var(--font-sans);
+92: font-family: var(--font-sans);
+93: font-size: 11px;
+94: font-weight: 600;
+150: font-family: var(--font-sans);
+151: font-size: 11px;
+152: font-weight: 700;
+307: .work-category, .work-open { font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; }
+309: .work-row-title h3 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; margin: .6rem 0 .9rem; }
+310: .work-open { color: var(--accent-crimson); font-weight: 600; }
+311: .work-row-summary > p { font-size: 1rem; line-height: 1.5; color: var(--text-muted); }
+313: .work-inline-metrics > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem; font-size: .75rem; color: var(--text-muted); }
+314: .work-inline-metrics strong { font-size: 1rem; font-weight: 700; color: var(--accent-crimson); }
+363: .work-shree-cover > span { font-size: .625rem; letter-spacing: .07em; }
+364: .work-shree-cover strong { font-size: 1.7rem; line-height: .95; }
+365: .work-shree-cover em { font-weight: 400; }
+376: .editorial-eyebrow { font-size: .75rem; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; color: var(--accent-crimson); }
+377: .editorial-intro { font-size: 1.0625rem; line-height: 1.6; max-width: 38ch; margin: 4.5rem 0 1.75rem; color: var(--text-muted); }
+378: .editorial-opening-title h1 { font-weight: 600; font-size: clamp(3rem, 5.8vw, 6rem); line-height: .98; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: break-word; }
+379: .editorial-opening-title h1 em { display: block; font-size: .82em; margin-top: .25em; letter-spacing: -.03em; }
+380: .editorial-metadata { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 2rem; font-size: .75rem; line-height: 1.6; color: var(--text-muted); }
+384: .editorial-metrics strong { display: block; color: var(--accent-crimson); font-size: clamp(1.5rem, 2.7vw, 2.5rem); line-height: 1; }
+385: .editorial-metrics span { display: block; font-size: .75rem; color: var(--text-muted); line-height: 1.5; margin-top: .75rem; }
+386: .editorial-type-cover { padding: 2rem 0; color: var(--text-ink); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; }
+387: .editorial-type-cover span { display: block; margin-top: 1.5rem; font-size: .8125rem; color: var(--text-muted); }
+388: .editorial-sheet .micro-label { font-size: .75rem; }
+389: .editorial-sheet [class*="text-xs"] { font-size: .875rem; }
+395: .editorial-download { display: inline-flex; align-items: center; gap: .75rem; color: var(--accent-crimson); font-size: .8125rem; line-height: 1.5; font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+398: .editorial-vault .editorial-opening-title h1 { font-size: clamp(2.5rem,4.1vw,4.5rem); }
+401: .editorial-vault-snapshot strong { font-size: 1.6rem; color: var(--accent-crimson); }
+402: .editorial-vault-snapshot h3 { font-size: .875rem; font-weight: 700; margin: .4rem 0; }
+403: .editorial-vault-snapshot p { font-size: .875rem; line-height: 1.6; color: var(--text-muted); }
+404: .editorial-essay .editorial-opening-title h1 { font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
+405: .editorial-pullquote { max-width: 24ch; font-size: clamp(1.6rem,2.5vw,2.25rem); line-height: 1.2; margin-top: 2rem; }
+432: .editorial-opening-title h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+437: .work-row-title h3 { font-size: 1.6rem; }
+443: .work-shree-cover strong { font-size: 1.25rem; }
+444: .work-shree-cover > span { font-size: .45rem; }
+447: .editorial-opening-title h1, .editorial-essay .editorial-opening-title h1 { font-size: clamp(2.5rem, 9vw, 4rem); }

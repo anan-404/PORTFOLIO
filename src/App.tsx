@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { ThemeMotionProvider, useThemeMotion } from './context/ThemeMotionContext.tsx';
 import { PortalProvider } from './components/PortalTransition.tsx';
@@ -8,6 +8,7 @@ import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
 import { WorkflowPrinciplesBand } from './components/WorkflowPrinciplesBand.tsx';
 import { SelectedWorkSection } from './components/SelectedWorkSection.tsx';
+import { DesignGallery } from './components/DesignGallery.tsx';
 import { StrategyVaultSection } from './components/StrategyVaultSection.tsx';
 import { ProjectCaseStudyView } from './components/ProjectCaseStudyView.tsx';
 import { FieldNotesSection } from './components/FieldNotesSection.tsx';
@@ -47,6 +48,7 @@ function PortfolioShell() {
   const [currentRoute, setCurrentRoute] = useState<string>('/');
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const isInitialLoad = useRef(true);
 
   // Inertia momentum scrolling with Lenis (respects MOTION toggle)
   useEffect(() => {
@@ -108,6 +110,27 @@ function PortfolioShell() {
   const resolveCurrentRoute = useCallback(() => {
     const hash = window.location.hash;
     const pathname = window.location.pathname;
+
+    // A section hash can be left in the address bar after a previous visit.
+    // Home always opens at the hero, while case-study, essay, and studio routes remain direct links.
+    if (
+      isInitialLoad.current &&
+      hash &&
+      hash !== '#home' &&
+      hash !== '#' &&
+      hash !== '#studio' &&
+      !hash.includes('/')
+    ) {
+      isInitialLoad.current = false;
+      window.history.replaceState(null, '', `${pathname}${window.location.search}`);
+      setSelectedProject(null);
+      setSelectedArticle(null);
+      setCurrentRoute('/');
+      window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'auto' }));
+      return;
+    }
+
+    isInitialLoad.current = false;
 
     if (hash === '#studio' || hash === '#/studio' || pathname === '/studio') {
       setCurrentRoute('/studio');
@@ -322,6 +345,7 @@ function PortfolioShell() {
 
             {/* 3. Gallery Ground: Selected Work */}
             <SelectedWorkSection onSelectProject={handleSelectProject} />
+            <DesignGallery />
 
             {/* 4. Concrete Band: Strategy Vault Brutalist Crimson Index */}
             <StrategyVaultSection />

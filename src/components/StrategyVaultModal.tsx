@@ -1,3 +1,4 @@
+import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -329,6 +330,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
       brand: 'Bookipi',
       handle: '@bookipi',
       title: 'Bookipi — AU → India Transcreation & Activation Playbook',
+      summary: 'Adapting an Australian invoicing app for Indian soloists and export freelancers, with a 30-day activation pilot and editor-ready scripts.',
       pdfHref: '/assets/Bookipi_International_Instagram_Growth_Playbook.pdf',
       pdfLabel: 'Download Full Playbook (PDF)',
       snapshot: BOOKIPI_SNAPSHOT,
@@ -343,6 +345,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
       brand: 'Young Web Solutions',
       handle: '@youngwebsolutions.agency',
       title: 'Young Web Solutions — Storefront & Inbound Pipeline Playbook',
+      summary: 'Turning a scattered agency storefront into a clear route from discovery to qualified enquiries, backed by 200+ global builds.',
       pdfHref: '/assets/Young_Web_Solutions_Instagram_Growth_Playbook.pdf',
       pdfLabel: 'Download Full Playbook (PDF)',
       snapshot: YWS_SNAPSHOT,
@@ -357,6 +360,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
       brand: 'Konversa Global',
       handle: '@konversa.in',
       title: 'Konversa Global — Organic Growth & Creator Playbook',
+      summary: 'A Germany study-abroad enquiry system built around an Instagram audit, a seven-day content calendar and a commission-based creator playbook.',
       pdfHref: '/assets/Konversa_Global_Instagram_Strategy.pdf',
       pdfLabel: 'Download Full 32-Page Deck (PDF)',
       snapshot: KONVERSA_SNAPSHOT,
@@ -380,13 +384,13 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
     >
       <div className="absolute inset-0 bg-[#0B0B0C]/85 backdrop-blur-sm cursor-pointer" />
 
-      {/* Swiss Gallery Sheet Modal Shell */}
+      {/* Playbook reading surface */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative z-10 w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-ink)]"
+        className="editorial-sheet editorial-vault relative z-10 w-full max-w-7xl max-h-[94vh] overflow-y-auto bg-[var(--bg-surface)] text-[var(--text-ink)]"
       >
         {/* Ultra-Clean Sticky Utility Bar */}
-        <div className="sticky top-0 z-20 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)] px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="sticky top-0 z-20 bg-[var(--bg-surface)]/92 backdrop-blur-md px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onClose}
@@ -410,54 +414,25 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           </button>
         </div>
 
-        <div className="p-5 sm:p-8 md:p-10 space-y-8">
-          {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[var(--border-hairline)]">
-            <div>
-              <div className="micro-label text-[#C9241B] mb-2">
-                {current.badge}
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] leading-tight">
-                {current.title}
-              </h2>
-            </div>
+        <div className="editorial-vault-content space-y-12">
+          <EditorialMasthead
+  eyebrow={current.badge}
+  title={current.title}
+  intro={current.summary}
+  metadata={<span>{current.brand} · {current.handle}</span>}
+  media={<a href={current.pdfHref} download className="editorial-download"><Download className="w-4 h-4" /><span>{current.pdfLabel}</span></a>}
+>
+  <div className="editorial-vault-snapshot">
+    {current.snapshot.map((card) => (
+      <div key={card.title}><strong className="font-display">{card.metric}</strong>
+        <h3>{card.title}</h3><p>{card.detail}</p>
+      </div>
+    ))}
+  </div>
+</EditorialMasthead>
 
-            <a
-              href={current.pdfHref}
-              download
-              className="dot-cta shrink-0 self-start lg:self-auto"
-            >
-              <span className="corner-dot corner-dot-tl" aria-hidden="true" />
-              <span className="corner-dot corner-dot-tr" aria-hidden="true" />
-              <span className="corner-dot corner-dot-bl" aria-hidden="true" />
-              <span className="corner-dot corner-dot-br" aria-hidden="true" />
-              <Download className="w-3.5 h-3.5 text-[#C9241B]" />
-              <span>{current.pdfLabel}</span>
-            </a>
-          </div>
-
-          {/* 4-Card Diagnostic Snapshot */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {current.snapshot.map((card, i) => (
-              <div
-                key={i}
-                className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5"
-              >
-                <div className="font-mono text-2xl font-bold text-[#C9241B] mb-1">
-                  {card.metric}
-                </div>
-                <h3 className="font-sans text-sm font-bold uppercase text-[var(--text-ink)] mb-1.5">
-                  {card.title}
-                </h3>
-                <p className="font-sans text-xs text-[var(--text-muted)] leading-relaxed">
-                  {card.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* 3-Tab Switcher */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border-hairline)]" role="tablist">
+{/* 3-Tab Switcher */}
+          <div className="grid grid-cols-1 sm:grid-cols-3" role="tablist">
             {current.tabs.map((label, idx) => {
               const isActive = tabIdx === idx;
               return (
@@ -467,11 +442,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setTabIdx(idx as 0 | 1 | 2)}
-                  className={`px-4 py-3 text-left border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--border-hairline)] micro-label font-bold transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[#111111] text-[#FAFAFA]'
-                      : 'bg-[var(--bg-gallery)] text-[var(--text-muted)] hover:text-[var(--text-ink)]'
-                  }`}
+                  className={`px-4 py-3 text-left micro-label font-bold transition-colors cursor-pointer ${ isActive ? 'bg-[#111111] text-[#FAFAFA]' : 'bg-[var(--bg-gallery)] text-[var(--text-muted)] hover:text-[var(--text-ink)]' }`}
                 >
                   {label}
                 </button>
@@ -488,7 +459,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {BOOKIPI_TRAPS.map((t, i) => (
-                    <div key={i} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-4">
+                    <div key={i} className="bg-[var(--bg-gallery)] p-4">
                       <div className="font-sans text-sm font-bold text-[#C9241B] mb-1">
                         {t.trap}
                       </div>
@@ -500,20 +471,20 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                 </div>
               </div>
 
-              <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+              <div className="bg-[var(--bg-gallery)] p-5">
                 <h4 className="micro-label text-[#C9241B] font-bold mb-3">
                   3-STEP COMMENT TRIAGE SOP
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                  <div className="p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <div className="p-3.5 bg-[var(--bg-surface)]">
                     <span className="micro-label text-[#C9241B] font-bold block mb-1">01 • 4-HR PUBLIC REPLY</span>
                     Resolve public friction fast in comments so lurking prospects see active support.
                   </div>
-                  <div className="p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <div className="p-3.5 bg-[var(--bg-surface)]">
                     <span className="micro-label text-[#C9241B] font-bold block mb-1">02 • TARGETED DM</span>
                     Send direct walkthrough or setup link without gating behind repetitive forms.
                   </div>
-                  <div className="p-3.5 border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                  <div className="p-3.5 bg-[var(--bg-surface)]">
                     <span className="micro-label text-[#C9241B] font-bold block mb-1">03 • INVOICE HELP STORY</span>
                     Recycle recurring comment complaints into pinned Story FAQ &amp; YouTube Shorts.
                   </div>
@@ -525,7 +496,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {activePlaybook === 'bookipi' && tabIdx === 1 && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">TOFU PILLAR</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">
                     Real-World Billing Moments
@@ -534,7 +505,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     High-relatability freelancer cashflow scenarios, advance tracking, and client-chasing reels.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">MOFU PILLAR</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">
                     Pre-Project Checklists &amp; Invoice Help
@@ -543,7 +514,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     Saveable templates, payment terms breakdowns, and cross-border currency workflows.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">BOFU PILLAR</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">
                     First-Invoice Activation
@@ -555,7 +526,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-1.5">
                     YouTube Shorts Search Mirror
                   </h4>
@@ -563,7 +534,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     Repurposes top-performing Instagram QPA Reels directly into intent-indexed YouTube Shorts targeting Indian invoice &amp; export billing queries.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-1.5">
                     WhatsApp Dark-Social Slide 5 Loop
                   </h4>
@@ -578,7 +549,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {activePlaybook === 'bookipi' && tabIdx === 2 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {BOOKIPI_SCRIPTS.map((s) => (
-                <div key={s.number} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
+                <div key={s.number} className="bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="micro-label font-bold text-[#C9241B]">{s.number}</span>
@@ -587,7 +558,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">{s.title}</h4>
                     <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">{s.hook}</p>
                   </div>
-                  <div className="pt-3 border-t border-[var(--border-hairline)] micro-label text-[var(--text-muted)]">
+                  <div className="pt-3 micro-label text-[var(--text-muted)]">
                     CONTEXT: <span className="text-[var(--text-ink)] font-bold">{s.context}</span>
                   </div>
                 </div>
@@ -598,7 +569,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {/* Tab Content: YWS */}
           {activePlaybook === 'yws' && tabIdx === 0 && (
             <div className="space-y-6">
-              <div className="border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] bg-[var(--bg-gallery)] p-6">
+              <div className="bg-[var(--bg-gallery)] p-6">
                 <span className="micro-label text-[#C9241B] font-bold block mb-1">
                   CORE BRAND REPOSITIONING
                 </span>
@@ -608,7 +579,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
                     3-Path Bio Router
                   </h4>
@@ -616,7 +587,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     Rebuilt bio to route Growth Founders (<span className="text-[#C9241B] font-bold">AUDIT</span>), Maxed-Out Agencies (<span className="text-[#C9241B] font-bold">PARTNER</span>), and Busy Operators (<span className="text-[#C9241B] font-bold">SOFTWARE</span>).
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
                     3 Pinned Anchors
                   </h4>
@@ -624,7 +595,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     Surfaced 200+ global builds, Wix Legend status, and in-house SaaS engineering right at the top of the grid.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
                     15-Min Daily Cold-Start Outbound Ritual
                   </h4>
@@ -639,21 +610,21 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {activePlaybook === 'yws' && tabIdx === 1 && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">30% TOFU</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Friction Files</h4>
                   <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
                     Teardowns of real mobile UX leaks, slow landing flows, and conversion bottlenecks costing founders leads.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">35% MOFU</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Build in Public</h4>
                   <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
                     Behind-the-scenes product builds across Bee&apos;s Hive POS &amp; Field Deck tools.
                   </p>
                 </div>
-                <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                <div className="bg-[var(--bg-gallery)] p-5">
                   <span className="micro-label text-[#C9241B] font-bold block mb-1">35% BOFU</span>
                   <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Proof of Work</h4>
                   <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
@@ -662,7 +633,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                 </div>
               </div>
 
-              <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-[var(--bg-gallery)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-1">
                     Manual-to-Lead Flow DM Keywords
@@ -685,7 +656,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {activePlaybook === 'yws' && tabIdx === 2 && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {YWS_SCRIPTS.map((s) => (
-                <div key={s.number} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
+                <div key={s.number} className="bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <span className="micro-label font-bold text-[#C9241B]">{s.number}</span>
@@ -694,7 +665,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                     <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">{s.title}</h4>
                     <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">{s.hook}</p>
                   </div>
-                  <div className="pt-3 border-t border-[var(--border-hairline)] micro-label text-[var(--text-muted)]">
+                  <div className="pt-3 micro-label text-[var(--text-muted)]">
                     FOCUS: <span className="text-[var(--text-ink)] font-bold">{s.context}</span>
                   </div>
                 </div>
@@ -705,12 +676,12 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
           {/* Tab Content: KONVERSA */}
           {activePlaybook === 'konversa' && tabIdx === 0 && (
             <div className="space-y-6">
-              <div className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-6 space-y-5">
+              <div className="bg-[var(--bg-gallery)] p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h4 className="font-sans text-base sm:text-lg font-bold uppercase text-[var(--text-ink)]">
                     Before vs. Rebuilt Funnel Comparison
                   </h4>
-                  <span className="micro-label border border-[var(--border-hairline)] px-3 py-1 text-[var(--text-muted)]">
+                  <span className="micro-label px-3 py-1 text-[var(--text-muted)]">
                     4–5 POSTS/WEEK
                   </span>
                 </div>
@@ -721,7 +692,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                       <span>CURRENT (17% TOFU / 46% MOFU / 38% BOFU)</span>
                       <span className="text-[#C9241B] font-bold">+ 23-DAY SILENT GAP</span>
                     </div>
-                    <div className="w-full h-4 border border-[var(--border-hairline)] flex overflow-hidden">
+                    <div className="w-full h-4 flex overflow-hidden">
                       <div className="h-full bg-[#E4E3DF]" style={{ width: '17%' }} />
                       <div className="h-full bg-[#555555]" style={{ width: '46%' }} />
                       <div className="h-full bg-[#111111]" style={{ width: '37%' }} />
@@ -732,7 +703,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                       <span>TARGET (40% DISCOVERY / 40% TRUST / 20% CONVERSION)</span>
                       <span className="text-[#C9241B]">17% → 40% TOFU LIFT</span>
                     </div>
-                    <div className="w-full h-4 border border-[#C9241B] flex overflow-hidden">
+                    <div className="w-full h-4 flex overflow-hidden">
                       <div className="h-full bg-[#C9241B]" style={{ width: '40%' }} />
                       <div className="h-full bg-[#111111]" style={{ width: '40%' }} />
                       <div className="h-full bg-[#4E0000]" style={{ width: '20%' }} />
@@ -743,7 +714,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {KONVERSA_PILLARS.map((p, i) => (
-                  <div key={i} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5">
+                  <div key={i} className="bg-[var(--bg-gallery)] p-5">
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <h4 className="font-sans text-sm sm:text-base font-bold text-[var(--text-ink)]">
                         {p.title}
@@ -766,7 +737,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
               <div className="micro-label text-[#C9241B] font-bold pb-2">
                 RULE: ENTERTAINMENT OPENS THE DOOR; VALUE EARNS THE TRUST.
               </div>
-              <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+              <div>
                 {KONVERSA_CALENDAR.map((item, idx) => {
                   const isOpen = expandedDay === idx;
                   return (
@@ -790,7 +761,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                       </button>
 
                       {isOpen && (
-                        <div className="px-4 pb-4 pt-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div className="px-4 pb-4 pt-3 bg-[var(--bg-surface)] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
                           <div>
                             <span className="micro-label text-[var(--text-muted)] block mb-1">OPENING HOOK</span>
                             <p className="font-sans font-medium text-[var(--text-ink)]">{item.hook}</p>
@@ -817,7 +788,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {KONVERSA_CREATOR_SCRIPTS.map((s) => (
-                  <div key={s.number} className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
+                  <div key={s.number} className="bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <span className="micro-label font-bold text-[#C9241B]">{s.number}</span>
@@ -827,7 +798,7 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                       <div className="micro-label text-[#C9241B] mb-2.5">{s.framework}</div>
                       <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">{s.hook}</p>
                     </div>
-                    <div className="pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between micro-label">
+                    <div className="pt-3 flex items-center justify-between micro-label">
                       <span className="text-[var(--text-muted)]">KEYWORD:</span>
                       <span className="px-2.5 py-0.5 bg-[#111111] text-[#FAFAFA] font-bold">{s.keyword}</span>
                     </div>

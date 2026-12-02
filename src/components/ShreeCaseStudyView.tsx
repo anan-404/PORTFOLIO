@@ -1,3 +1,4 @@
+import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Share2, Check } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -138,9 +139,9 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
   const baseDelay = isTransitioning ? 0.24 : 0.04;
 
   return (
-    <article className="relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
+    <article className="editorial-sheet relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
       {/* Ultra-Clean Sticky Bar */}
-      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]">
+      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -178,71 +179,33 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
 
       {/* Main Case Study Surface */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-10">
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-10 md:p-14">
-          <motion.header
-            initial={motionEnabled ? { opacity: 0, y: 20 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
-            className="pb-10 mb-12 border-b border-[var(--border-hairline)] space-y-6"
-          >
-            <div className="micro-label text-[#C9241B]">
-              {project.number}
-            </div>
-
-            <h1
-              className="font-display font-bold text-[var(--text-ink)]"
-              style={{
-                fontSize: 'clamp(2.5rem, 5.5vw, 4.8rem)',
-                lineHeight: 0.94,
-                letterSpacing: '-0.04em',
-              }}
-            >
-              Shree —{' '}
-              <em className="font-serif italic font-normal text-[#C9241B]">
-                &ldquo;Girl Economics&rdquo;
-              </em>
-            </h1>
-
-            <p className="font-serif italic text-2xl sm:text-3xl text-[var(--text-ink)]/90 leading-snug max-w-4xl">
-              {project.hook}
-            </p>
-
-            <motion.div
-              initial={motionEnabled ? { opacity: 0, y: 16 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: baseDelay + 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border-hairline)] bg-[var(--bg-gallery)]"
-            >
-              {project.metrics.map((m, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--border-hairline)]"
-                >
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#C9241B] leading-none">
-                    {m.value} {m.trend}
-                  </div>
-                  <div className="micro-label text-[var(--text-muted)] mt-2">
-                    {m.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </motion.header>
+        <div className="editorial-surface editorial-reading-layout">
+          <EditorialMasthead
+      eyebrow={project.categoryTag + ' / CASE STUDY'}
+      title={<>Shree <em className="font-serif font-normal">Girl Economics</em></>}
+      intro={project.hook}
+      metadata={<><span>{project.clientType || project.category}</span>{project.year && <span>{project.year}</span>}</>}
+      media={<blockquote className="editorial-pullquote font-serif italic">A peer lens for 17–25 Indian women.<span className="block font-sans not-italic text-sm text-[var(--text-muted)] mt-5">Psychology · Culture · Identity · Mechanics</span></blockquote>}
+    ><div className="editorial-metrics">
+  {project.metrics.map((metric) => (
+    <div key={metric.label}><strong className="font-display">{metric.value}</strong><span>{metric.label}</span></div>
+  ))}
+</div></EditorialMasthead>
 
           {/* 12-Column Reading Flow */}
           <motion.div
             initial={motionEnabled ? { opacity: 0, y: 20 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: baseDelay + 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+            className="editorial-case-body grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
           >
-            {/* Sticky 4-Col Metadata Rail */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-8 pb-8 lg:pb-0 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] lg:pr-8">
+            {/* Supporting metadata rail */}
+            <aside className="lg:col-span-5 lg:sticky lg:top-36 space-y-8 pb-8 lg:pb-0 lg:pr-8">
               <div className="space-y-3">
                 <div className="micro-label text-[#C9241B]">
                   DELIVERABLES
                 </div>
-                <ul className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+                <ul>
                   {project.roles.map((r, idx) => (
                     <li
                       key={idx}
@@ -256,8 +219,8 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
               </div>
             </aside>
 
-            {/* Right 8-Column Breakdown */}
-            <div className="lg:col-span-8 space-y-14">
+            {/* Strategy breakdown */}
+            <div className="lg:col-span-7 space-y-14">
               <section>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mb-6">
                   <span className="text-[#C9241B] mr-2.5">01</span>
@@ -268,7 +231,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                   {BASELINE_DIAGNOSIS.map((card, idx) => (
                     <div
                       key={idx}
-                      className="p-5 border border-[var(--border-hairline)] bg-[var(--bg-gallery)]"
+                      className="p-5 bg-[var(--bg-gallery)]"
                     >
                       <div className="font-display text-2xl sm:text-3xl font-bold text-[#C9241B] mb-1.5">
                         {card.metric}
@@ -284,14 +247,14 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                 </div>
               </section>
 
-              <section className="pt-10 border-t border-[var(--border-hairline)] space-y-6">
+              <section className="pt-10 space-y-6">
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
                   <span className="text-[#C9241B] mr-2.5">02</span>
                   Voice &amp; Production System
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] bg-[var(--bg-gallery)] p-5">
+                  <div className="bg-[var(--bg-gallery)] p-5">
                     <h3 className="font-display text-base font-bold text-[var(--text-ink)] mb-2">
                       &ldquo;Co-Investigator&rdquo; Peer Lens
                     </h3>
@@ -299,7 +262,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                       Positioned specifically for 17–25 Indian women, replacing detached commentary with shared curiosity and lived female consumer insight.
                     </p>
                   </div>
-                  <div className="border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] bg-[var(--bg-gallery)] p-5">
+                  <div className="bg-[var(--bg-gallery)] p-5">
                     <h3 className="font-display text-base font-bold text-[var(--text-ink)] mb-2">
                       Brand-Safe Tonal Pivot
                     </h3>
@@ -317,7 +280,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                     {FILMING_SETUPS.map((setup) => (
                       <div
                         key={setup.name}
-                        className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-4"
+                        className="bg-[var(--bg-gallery)] p-4"
                       >
                         <div className="micro-label text-[#C9241B] mb-1">
                           {setup.vibe}
@@ -334,13 +297,13 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                 </div>
               </section>
 
-              <section className="pt-10 border-t border-[var(--border-hairline)] space-y-5">
+              <section className="pt-10 space-y-5">
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
                   <span className="text-[#C9241B] mr-2.5">03</span>
                   4-Pillar Launch Slate (15 Reels)
                 </h2>
 
-                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                <div>
                   {FOUR_PILLAR_SLATE.map((pillar) => (
                     <div
                       key={pillar.num}
@@ -364,7 +327,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                 </div>
               </section>
 
-              <section className="pt-10 border-t border-[var(--border-hairline)] space-y-5">
+              <section className="pt-10 space-y-5">
                 <div>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mb-2">
                     <span className="text-[#C9241B] mr-2.5">04</span>
@@ -379,7 +342,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
                   {SPONSOR_VERTICALS.map((item) => (
                     <div
                       key={item.vertical}
-                      className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-4"
+                      className="bg-[var(--bg-gallery)] p-4"
                     >
                       <h4 className="micro-label text-[#C9241B] mb-2">
                         {item.vertical}
@@ -395,13 +358,13 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
           </motion.div>
 
           {/* Bottom Prev / Next Navigation */}
-          <div className="mt-14 pt-8 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="mt-14 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <button
               type="button"
               onClick={() =>
                 triggerPortal(prevProject.title, () => onSelectProject(prevProject), `CASE STUDY ${prevProject.number}`)
               }
-              className="p-6 text-left border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-left bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
@@ -417,7 +380,7 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
               onClick={() =>
                 triggerPortal(nextProject.title, () => onSelectProject(nextProject), `CASE STUDY ${nextProject.number}`)
               }
-              className="p-6 text-right border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-right bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center justify-end gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <span>NEXT CASE STUDY</span>

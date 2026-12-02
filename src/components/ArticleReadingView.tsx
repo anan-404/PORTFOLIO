@@ -1,3 +1,4 @@
+import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Share2, Check } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -94,7 +95,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         return (
           <h2
             key={i}
-            className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mt-14 mb-5 pt-6 border-t border-[var(--border-hairline)]"
+            className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mt-14 mb-5 pt-6"
           >
             {trimmed.replace('## ', '')}
           </h2>
@@ -104,7 +105,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       if (trimmed.startsWith('1. ') || trimmed.startsWith('- ')) {
         const items = trimmed.split('\n');
         return (
-          <ul key={i} className="my-6 space-y-3 pl-5 border-l-2 border-[#C9241B]">
+          <ul key={i} className="my-6 space-y-3 pl-5">
             {items.map((item, idx) => {
               const cleanText = item.replace(/^(\d+\.|\-)\s+/, '');
               return (
@@ -134,7 +135,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
   const baseDelay = isTransitioning ? 0.24 : 0.04;
 
   return (
-    <article className="relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-28">
+    <article className="editorial-sheet editorial-essay relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-28">
       {/* Top 2px Crimson Reading Progress Bar */}
       <div
         className="fixed top-16 left-0 right-0 h-[2px] bg-[var(--border-hairline)] z-40 pointer-events-none"
@@ -151,8 +152,8 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       </div>
 
       {/* Ultra-Clean Sticky Bar */}
-      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]">
-        <div className="max-w-4xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
+      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={() => triggerPortal('Writing', onBackToWriting)}
@@ -187,53 +188,30 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         </div>
       </div>
 
-      {/* Main Swiss Essay Monograph Surface (65ch Measure) */}
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 pt-12">
+      {/* Editorial essay surface */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-12">
         <motion.div
           initial={motionEnabled ? { opacity: 0, y: 20 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-12"
+          className="editorial-surface editorial-reading-layout"
         >
-          <header className="max-w-[65ch] mx-auto pb-10 border-b border-[var(--border-hairline)]">
-            <div className="flex flex-wrap items-center gap-3 micro-label text-[var(--text-muted)] mb-4">
-              <span className="text-[#C9241B]">{article.category}</span>
-              <span>/</span>
-              <span>{article.publishedAt}</span>
-              <span>/</span>
-              <span>{article.readingTimeMinutes} MIN READ</span>
-            </div>
+          <EditorialMasthead
+  eyebrow={article.category}
+  title={article.headline}
+  intro={article.subtitle}
+  metadata={<><span>By {article.author}</span><span>{article.publishedAt}</span><span>{article.readingTimeMinutes} min read</span></>}
+  media={article.coverImageUrl
+    ? <img src={article.coverImageUrl} alt={article.title} className="editorial-cover" />
+    : article.pullQuote && <blockquote className="editorial-pullquote font-serif italic">&ldquo;{article.pullQuote}&rdquo;</blockquote>}
+/>
 
-            <h1
-              className="font-display font-bold text-[var(--text-ink)] mb-6"
-              style={{
-                fontSize: 'clamp(2.1rem, 4.4vw, 3.4rem)',
-                lineHeight: 0.96,
-                letterSpacing: '-0.035em',
-              }}
-            >
-              {article.headline}
-            </h1>
+          <div className="editorial-prose">
 
-            <p className="font-serif italic text-xl sm:text-2xl text-[var(--text-muted)] leading-relaxed mb-6">
-              {article.subtitle}
-            </p>
-
-            <div className="micro-label text-[var(--text-ink)] pt-4 border-t border-[var(--border-hairline)]">
-              BY {article.author.toUpperCase()}
-            </div>
-          </header>
-
-          <div className="max-w-[65ch] mx-auto pt-4">
-            {article.pullQuote && (
-              <blockquote className="my-8 p-6 border-l-[3px] border-l-[#C9241B] border border-[var(--border-hairline)] bg-[var(--bg-bone)] font-serif italic text-xl sm:text-2xl text-[var(--text-ink)] leading-snug">
-                &ldquo;{article.pullQuote}&rdquo;
-              </blockquote>
-            )}
 
             <div>{renderFormattedBody(article.body)}</div>
 
-            <footer className="mt-16 pt-8 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
+            <footer className="mt-16 pt-8 flex items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={() => triggerPortal('Writing', onBackToWriting, 'WRITING')}

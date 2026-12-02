@@ -26,6 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
   const navLinks = [
     { label: 'WORK', path: '/#work', active: currentPath.startsWith('/work') },
+    { label: 'DESIGN', path: '/#design', active: currentPath === '/#design' },
     { label: 'WRITING', path: '/#writing', active: currentPath.startsWith('/writing') },
     { label: 'ABOUT', path: '/#about', active: false },
   ];
@@ -61,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           </button>
         </div>
 
-        {/* Center: DM Sans Micro-Label Navigation Links with sliding hairline underline */}
+        {/* Center: Satoshi Micro-Label Navigation Links with sliding hairline underline */}
         <nav className="hidden md:flex items-center gap-10" aria-label="Primary Navigation">
           {navLinks.map((item) => (
             <button

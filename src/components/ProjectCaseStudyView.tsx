@@ -1,3 +1,4 @@
+import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Share2, Check } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -114,9 +115,9 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
   const baseDelay = isTransitioning ? 0.24 : 0.04;
 
   return (
-    <article className="relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
+    <article className="editorial-sheet relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-24">
       {/* Ultra-Clean Sticky Bar */}
-      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]">
+      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -154,59 +155,19 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
 
       {/* Main Case Study Surface */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-10">
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-10 md:p-14">
-          {/* Editorial Masthead with Choreographed Reveal */}
-          <motion.header
-            key={`header-${project.id}`}
-            initial={motionEnabled ? { opacity: 0, y: 20 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
-            className="pb-10 mb-12 border-b border-[var(--border-hairline)] space-y-6"
-          >
-            <div className="micro-label text-[#C9241B]">
-              {project.number}
-            </div>
-
-            <h1
-              className="font-display font-bold text-[var(--text-ink)]"
-              style={{
-                fontSize: 'clamp(2.6rem, 6vw, 5.2rem)',
-                lineHeight: 0.92,
-                letterSpacing: '-0.04em',
-              }}
-            >
-              {displayTitle}
-            </h1>
-
-            {/* Strategic Thesis in Newsreader Italic */}
-            <p className="font-serif italic text-2xl sm:text-3xl text-[var(--text-ink)]/90 leading-snug max-w-4xl">
-              {project.hook}
-            </p>
-
-            {/* Crisp 1px-Bordered KPI Bar */}
-            {project.metrics && project.metrics.length > 0 && (
-              <motion.div
-                initial={motionEnabled ? { opacity: 0, y: 16 } : false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: baseDelay + 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border-hairline)] bg-[var(--bg-gallery)]"
-              >
-                {project.metrics.map((metric, idx) => (
-                  <div
-                    key={idx}
-                    className="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r last:border-b-0 sm:last:border-r-0 border-[var(--border-hairline)]"
-                  >
-                    <div className="font-display text-3xl sm:text-4xl font-bold text-[#C9241B] leading-none">
-                      {metric.value} {metric.trend}
-                    </div>
-                    <div className="micro-label text-[var(--text-muted)] mt-2">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-            )}
-          </motion.header>
+        <div className="editorial-surface editorial-reading-layout">
+          {/* Asymmetric editorial opening */}
+          <EditorialMasthead
+      eyebrow={project.categoryTag + ' / CASE STUDY'}
+      title={displayTitle}
+      intro={project.hook}
+      metadata={<><span>{project.clientType || project.category}</span>{project.year && <span>{project.year}</span>}</>}
+      media={<img src={project.deliverables?.bandA_visuals?.[0]?.mediaUrl || project.image} alt={displayTitle + " — selected work"} className="editorial-cover" />}
+    ><div className="editorial-metrics">
+  {project.metrics.map((metric) => (
+    <div key={metric.label}><strong className="font-display">{metric.value}</strong><span>{metric.label}</span></div>
+  ))}
+</div></EditorialMasthead>
 
           {/* 12-Column Reading Flow */}
           <motion.div
@@ -214,15 +175,15 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
             initial={motionEnabled ? { opacity: 0, y: 20 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: baseDelay + 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+            className="editorial-case-body grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
           >
-            {/* Sticky 4-Col Scope Rail */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-8 pb-8 lg:pb-0 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] lg:pr-8">
+            {/* Supporting scope rail */}
+            <aside className="lg:col-span-5 lg:sticky lg:top-36 space-y-8 pb-8 lg:pb-0 lg:pr-8">
               <div className="space-y-3">
                 <div className="micro-label text-[#C9241B]">
                   DELIVERABLES
                 </div>
-                <ul className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+                <ul>
                   {project.roles.map((role, idx) => (
                     <li
                       key={idx}
@@ -247,9 +208,9 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
               )}
             </aside>
 
-            {/* Right 8-Column Narrative & Deliverables */}
-            <div className="lg:col-span-8 space-y-14">
-              <div className="space-y-10 divide-y divide-[var(--border-hairline)]">
+            {/* Narrative and deliverables */}
+            <div className="lg:col-span-7 space-y-14">
+              <div className="space-y-10">
                 <section className="pb-8">
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mb-4">
                     <span className="text-[#C9241B] mr-2.5">01</span>
@@ -275,7 +236,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                     <span className="text-[#C9241B] mr-2.5">03</span>
                     What I Built
                   </h2>
-                  <ul className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+                  <ul>
                     {project.narrative.whatIBuilt.map((item, idx) => (
                       <li
                         key={idx}
@@ -295,7 +256,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                     <span className="text-[#C9241B] mr-2.5">04</span>
                     The Result
                   </h2>
-                  <div className="p-6 border-l-[3px] border-l-[#C9241B] border border-[var(--border-hairline)] bg-[var(--bg-bone)]">
+                  <div className="p-6 bg-[var(--bg-bone)]">
                     <p className="font-serif italic text-lg sm:text-xl text-[var(--text-ink)] leading-relaxed">
                       {project.narrative.result}
                     </p>
@@ -303,9 +264,9 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                 </section>
               </div>
 
-              {/* Visuals & Post Design — Clean Uncaptioned 0px Frames */}
+              {/* Visuals and post design */}
               {allVisuals.length > 0 && (
-                <section className="pt-10 border-t border-[var(--border-hairline)] space-y-8">
+                <section className="pt-10 space-y-8">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
                     Visuals &amp; Post Design
                   </h3>
@@ -326,9 +287,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                           tabIndex={0}
                           role="button"
                           aria-label={`Inspect asset: ${visual.caption}`}
-                          className={`group cursor-pointer w-full overflow-hidden border border-[var(--border-hairline)] hover:border-[#C9241B] bg-[#111111] transition-colors ${
-                            visual.aspectRatio === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/5]'
-                          }`}
+                          className={`group cursor-pointer w-full overflow-hidden bg-[#111111] transition-colors ${ visual.aspectRatio === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/5]' }`}
                         >
                           <img
                             src={visual.mediaUrl}
@@ -357,7 +316,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                           tabIndex={0}
                           role="button"
                           aria-label={`Inspect reel: ${reel.caption}`}
-                          className="group cursor-pointer w-full aspect-[9/16] overflow-hidden border border-[var(--border-hairline)] hover:border-[#C9241B] bg-[#111111] transition-colors"
+                          className="group cursor-pointer w-full aspect-[9/16] overflow-hidden bg-[#111111] transition-colors"
                         >
                           <img
                             src={reel.mediaUrl}
@@ -374,7 +333,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
 
               {/* Short-Form Scripts */}
               {scripts.length > 0 && (
-                <section className="pt-10 border-t border-[var(--border-hairline)] space-y-6">
+                <section className="pt-10 space-y-6">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
                     Short-Form Scripts
                   </h3>
@@ -383,7 +342,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                     {scripts.map((script) => (
                       <div
                         key={script.id}
-                        className="border border-[var(--border-hairline)] bg-[var(--bg-gallery)] p-6 sm:p-7"
+                        className="bg-[var(--bg-gallery)] p-6 sm:p-7"
                       >
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                           <div className={script.pairedMediaUrl ? 'md:col-span-8' : 'md:col-span-12'}>
@@ -394,7 +353,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                               {script.title}
                             </h4>
 
-                            <div className="p-4 border-l-2 border-l-[#C9241B] border border-[var(--border-hairline)] bg-[var(--bg-surface)] mb-4">
+                            <div className="p-4 bg-[var(--bg-surface)] mb-4">
                               <div className="micro-label text-[var(--text-muted)] mb-1">
                                 OPENING HOOK
                               </div>
@@ -412,7 +371,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                               </p>
                             </div>
 
-                            <div className="pt-3 border-t border-[var(--border-hairline)]">
+                            <div className="pt-3">
                               <div className="micro-label text-[var(--text-muted)] mb-1">
                                 CLOSING CALL TO ACTION
                               </div>
@@ -424,7 +383,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
 
                           {script.pairedMediaUrl && (
                             <div className="md:col-span-4 flex justify-start md:justify-end">
-                              <div className="w-full max-w-[180px] aspect-[9/16] border border-[var(--border-hairline)] bg-[#111111] overflow-hidden">
+                              <div className="w-full max-w-[180px] aspect-[9/16] bg-[#111111] overflow-hidden">
                                 <img
                                   src={script.pairedMediaUrl}
                                   alt={`Reel companion for ${script.title}`}
@@ -442,12 +401,12 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
 
               {/* Long-Form & Brand Articles */}
               {articles.length > 0 && (
-                <section className="pt-10 border-t border-[var(--border-hairline)] space-y-6">
+                <section className="pt-10 space-y-6">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
                     Long-Form &amp; Brand Articles
                   </h3>
 
-                  <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                  <div>
                     {articles.map((art) => (
                       <div
                         key={art.id}
@@ -470,7 +429,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                                   window.location.hash = art.url!;
                                 }, 'ESSAY')
                               }
-                              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[var(--border-hairline)] hover:border-[#C9241B] hover:text-[#C9241B] micro-label transition-colors shrink-0 self-start sm:self-auto cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 hover:text-[#C9241B] micro-label transition-colors shrink-0 self-start sm:self-auto cursor-pointer"
                             >
                               <span>READ ARTICLE</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -480,7 +439,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                               href={art.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-4 py-2 border border-[var(--border-hairline)] hover:border-[#C9241B] hover:text-[#C9241B] micro-label transition-colors shrink-0 self-start sm:self-auto"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 hover:text-[#C9241B] micro-label transition-colors shrink-0 self-start sm:self-auto"
                             >
                               <span>READ ARTICLE</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -495,7 +454,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
           </motion.div>
 
           {/* Bottom Prev / Next Case Study Navigation */}
-          <div className="mt-14 pt-8 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="mt-14 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <button
               type="button"
               onClick={() =>
@@ -505,7 +464,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                   `CASE STUDY ${prevProject.number}`
                 )
               }
-              className="p-6 text-left border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-left bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
@@ -525,7 +484,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                   `CASE STUDY ${nextProject.number}`
                 )
               }
-              className="p-6 text-right border border-[var(--border-hairline)] bg-[var(--bg-gallery)] hover:border-[#C9241B] transition-colors cursor-pointer group"
+              className="p-6 text-right bg-[var(--bg-gallery)] transition-colors cursor-pointer group"
             >
               <div className="flex items-center justify-end gap-2 micro-label text-[var(--text-muted)] mb-2">
                 <span>NEXT CASE STUDY</span>

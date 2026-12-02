@@ -1,4 +1,5 @@
 import React from 'react';
+import { AboutPhotoCarousel } from './AboutPhotoCarousel.tsx';
 
 export const AboutPhilosophy: React.FC = () => {
   return (
@@ -9,7 +10,7 @@ export const AboutPhilosophy: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         {/* Asymmetric 12-Column Swiss Editorial Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left 5 Columns: Bricolage + Newsreader Display Headline & Straight 0px Portrait */}
+          {/* Left 5 Columns: Display headline and slowly changing portraits */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-8">
             <h2
               className="font-display font-bold text-[var(--text-ink)]"
@@ -26,17 +27,10 @@ export const AboutPhilosophy: React.FC = () => {
               , and something interesting to say.
             </h2>
 
-            <div className="w-full max-w-sm border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
-              <img
-                src="/assets/anand_about_mountain.jpg"
-                alt="Anand Gupta — Content and Social Media Strategist"
-                className="w-full h-auto object-cover block"
-                loading="lazy"
-              />
-            </div>
+            <AboutPhotoCarousel />
           </div>
 
-          {/* Right 7 Columns: DM Sans Bio Copy, Newsreader Pull Quote & 2-Col Hairline Grid */}
+          {/* Right 7 Columns: Satoshi Bio Copy, Newsreader Pull Quote & 2-Col Hairline Grid */}
           <div className="lg:col-span-7 space-y-8 lg:pt-2">
             <p className="font-sans text-lg sm:text-xl text-[var(--text-ink)] leading-relaxed">
               I am a Content and Social Media Strategist with a soft spot for good ideas and an obsession with the thinking behind them. I turn research, audience insights, and brand goals into content that has a purpose, a personality, and something interesting to say.

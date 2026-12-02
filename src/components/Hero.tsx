@@ -41,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
               }}
             >
               Social strategy built for your{' '}
-              <em className="font-serif italic font-normal text-[#C9241B] pr-1">
+              <em className="font-serif italic font-normal text-[var(--accent-crimson)] pr-1">
                 Brand Goals
               </em>{' '}
               and{' '}
@@ -61,7 +61,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
               <button
                 type="button"
                 onClick={onExploreWork}
-                className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
+                className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--text-ink)] hover:text-[var(--accent-crimson)] transition-colors cursor-pointer"
               >
                 SEE THE WORK ↓
               </button>
@@ -69,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
               <button
                 type="button"
                 onClick={onContact}
-                className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[#C9241B] hover:underline underline-offset-4 transition-colors cursor-pointer"
+                className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--accent-crimson)] hover:underline underline-offset-4 transition-colors cursor-pointer"
               >
                 LET&apos;S CONNECT →
               </button>
@@ -100,7 +100,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
             </div>
           </motion.div>
 
-          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.015em] text-[var(--text-ink)] md:pb-3 md:text-right shrink-0">
+          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.015em] text-[var(--text-ink)] pb-16 md:pb-5 md:pr-20 lg:pr-24 md:text-right shrink-0">
             CONTENT &amp; SOCIAL MEDIA STRATEGIST
           </div>
         </div>

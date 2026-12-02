@@ -1,8 +1,27 @@
 <!doctype html>
-<html lang="en" data-theme="paper" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      const sectionHash = window.location.hash;
+      const isStaleSectionAnchor = sectionHash &&
+        sectionHash !== '#home' &&
+        sectionHash !== '#studio' &&
+        !sectionHash.includes('/');
+
+      if (isStaleSectionAnchor) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+
+      document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'studio'
+        : 'paper';
+    </script>
     <title>Anand Gupta — Content &amp; Social Media Strategist</title>
     <meta
       name="description"
@@ -18,8 +37,9 @@
     <link rel="icon" type="image/png" href="/logo-a.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="/fonts/satoshi/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400..500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400..500&display=swap"
       rel="stylesheet"
     />
   </head>
