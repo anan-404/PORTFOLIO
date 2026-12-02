@@ -4,9 +4,39 @@ export interface CaseStudyMetric {
   label: string;
 }
 
-export interface ProjectDeliverable {
-  label: string;
-  detail: string;
+export interface VisualDeliverable {
+  id: string;
+  type: 'carousel' | 'static' | 'reel_cover' | 'reel_video';
+  aspectRatio: '4/5' | '9/16' | '16/9' | '1/1';
+  mediaUrl: string;
+  caption: string;
+  altText: string;
+}
+
+export interface ScriptDeliverable {
+  id: string;
+  title: string;
+  platform: string;
+  hook: string;
+  excerpt: string;
+  cta: string;
+  pairedMediaUrl?: string;
+  isPlaceholder?: boolean;
+}
+
+export interface ArticleDeliverable {
+  id: string;
+  title: string;
+  takeaway: string;
+  url?: string;
+  readingTimeMinutes?: number;
+}
+
+export interface CaseStudyNarrative {
+  startingPoint: string;
+  strategicShift: string;
+  whatIBuilt: string[];
+  result: string;
 }
 
 export interface ProjectEntry {
@@ -14,53 +44,195 @@ export interface ProjectEntry {
   number: string;
   slug: string;
   title: string;
+  clientName: string;
   subtitle?: string;
+  categoryTag: string;
   category: string;
+  roles: string[];
+  hook: string;
   description: string;
   clientType?: string;
   year?: string;
-  aspectRatio: 'wide' | 'portrait' | 'square' | 'monograph';
-  image?: string;
+  aspectRatio: 'wide' | 'portrait' | 'square' | 'editorial';
+  image: string;
   externalLink?: {
     type: 'substack' | 'external';
     label: string;
     url?: string;
   };
-  metrics?: CaseStudyMetric[];
+  metrics: CaseStudyMetric[];
+  narrative: CaseStudyNarrative;
+  deliverables: {
+    bandA_visuals?: VisualDeliverable[];
+    bandB_scripts?: ScriptDeliverable[];
+    bandC_articles?: ArticleDeliverable[];
+  };
+  // Legacy compatibility fields
   caseStudy?: {
     context: string;
     strategy: string;
     execution: string[];
     impact: string;
-    // Legacy optional fields kept for type compatibility
-    introduction?: string;
-    backgroundAndContext?: string;
-    problemOrOpportunity?: string;
-    researchAndObservations?: string;
-    audienceUnderstanding?: string;
-    strategicApproach?: string;
-    contentStrategyAndMessaging?: string;
-    creativeExecution?: string;
-    selectedDeliverables?: ProjectDeliverable[];
-    reflectionAndLearning?: string;
   };
   galleryImages?: string[];
 }
 
 export const SELECTED_PROJECTS: ProjectEntry[] = [
   {
-    id: 'the-trace',
+    id: 'vee-group',
     number: '01',
+    slug: 'vee-group',
+    title: 'VEE GROUP',
+    clientName: 'Vee Group',
+    subtitle: 'Turning complex B2B insights into founder content people save, share, and act on.',
+    categoryTag: 'B2B',
+    category: '@veegrp • B2B Advisory',
+    roles: ['42 Monthly Assets', '~1,982-Company Research', 'Sage + Ruler Voice'],
+    hook: 'Built a 42-asset monthly content system backed by research across ~1,982 companies, driving +140% organic reach and direct B2B inbound leads.',
+    description:
+      'Built a 42-asset monthly content system backed by research across ~1,982 companies, driving +140% organic reach and direct B2B inbound leads.',
+    clientType: 'B2B Enterprise',
+    year: '2024',
+    aspectRatio: 'portrait',
+    image: '/assets/aistudio/Vee_Group_100_26441177.png',
+    metrics: [
+      { value: '+140%', trend: '↑', label: 'Organic Reach' },
+      { value: '+52%', trend: '↑', label: 'Save & Share Rate' },
+      { value: '3.1x', trend: '↑', label: 'Inbound Inquiries' },
+    ],
+    narrative: {
+      startingPoint:
+        'Vee Group knew business scaling and operational audits inside out, but their social presence read like a stiff corporate deck. Busy founders scrolled right past it because the expertise felt distant and overly technical.',
+      strategicShift:
+        'Repositioned the brand around founder psychology and human behavior. Enforced Sage + Ruler voice guardrails (zero exclamation marks) and built a 42-asset monthly engine backed by research across ~1,982 companies.',
+      whatIBuilt: [
+        'Scaled production to 42 monthly assets (20 Reels, 7 Carousels, 5 Statics, 10 Stories) grounded in research across ~1,982 companies',
+        'Established strict Sage + Ruler voice guardrails (zero exclamation marks) for calm, credible executive authority',
+        'Authored "The Success Trap" 70-second founder-psychology funnel script alongside direct-response lead assets',
+        'Designed high-contrast educational carousels breaking down CEO bottlenecks, scaling friction, and growth audits',
+        'Standardized typography, color hierarchy, and save-worthy takeaway slides across all touchpoints',
+      ],
+      result:
+        'Organic reach grew by 140% while save and share rates jumped by 52%, driving a 3.1x increase in qualified inbound inquiries and direct B2B client acquisitions.',
+    },
+    deliverables: {
+      bandA_visuals: [
+        {
+          id: 'vg-vis-1',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/8_4837ecfc.jpg',
+          caption: 'Business Bottlenecks Carousel',
+          altText: 'Vee Group carousel slide on business bottlenecks',
+        },
+        {
+          id: 'vg-vis-2',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/9_84f32c3f.jpg',
+          caption: 'Operational Scaling Milestones',
+          altText: 'Vee Group carousel slide on operational scaling checkpoints',
+        },
+        {
+          id: 'vg-vis-3',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/10_e6cdcac3.jpg',
+          caption: 'Executive Takeaway Slide',
+          altText: 'Vee Group executive summary carousel slide',
+        },
+        {
+          id: 'vg-vis-4',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/14_396645cf.jpg',
+          caption: 'Founder Decision Flowchart',
+          altText: 'Vee Group founder decision tree diagram',
+        },
+        {
+          id: 'vg-vis-5',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/11_91c23caf.jpg',
+          caption: 'Leadership Scaling Playbook',
+          altText: 'Vee Group scaling leadership framework',
+        },
+        {
+          id: 'vg-vis-6',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/16_2eab8335.jpg',
+          caption: 'Performance Breakdown',
+          altText: 'Vee Group metric breakdown visual',
+        },
+        {
+          id: 'vg-reel-1',
+          type: 'reel_cover',
+          aspectRatio: '9/16',
+          mediaUrl: '/assets/aistudio/reel_cover_a3a5ee3f.png',
+          caption: 'What is Stopping Your Growth?',
+          altText: 'Vee Group vertical reel cover on scaling obstacles',
+        },
+      ],
+      bandB_scripts: [
+        {
+          id: 'vg-script-1',
+          title: 'What Is Stopping Your Growth?',
+          platform: 'Instagram Reel / Short-Form Video',
+          hook: 'Most founders think their bottleneck is marketing. In 90% of the companies we audit, it is actually communication latency.',
+          excerpt:
+            'When your senior leads spend half their day in alignment meetings, decision speed plummets. Here are the 3 checks to run on your leadership calendar this week.',
+          cta: 'Comment AUDIT below and I will send over our 5-minute leadership checklist.',
+          pairedMediaUrl: '/assets/aistudio/reel_cover_a3a5ee3f.png',
+        },
+        {
+          id: 'vg-script-2',
+          title: '"The Success Trap" (70s Founder-Psychology Funnel Script)',
+          platform: 'Instagram Reel / Executive Funnel Video',
+          hook: 'Most companies do not stall because they lack leads. They stall because the exact habits that got them to ₹5Cr break down at ₹25Cr.',
+          excerpt:
+            'Built around Sage + Ruler voice guardrails (zero exclamation marks) and insights from ~1,982 audited companies, this 70-second founder-psychology funnel script spots invisible leadership friction before routing decision-makers to a private review.',
+          cta: 'Comment AUDIT to receive the founder bottleneck checklist.',
+        },
+      ],
+      bandC_articles: [
+        {
+          id: 'vg-art-1',
+          title: 'Why Most B2B Content Fails the Intellectual Honesty Test',
+          takeaway: 'Enterprise decision-makers do not reject long content. They reject hollow corporate vanity masquerading as thought leadership.',
+          url: '#writing/why-most-b2b-content-fails',
+          readingTimeMinutes: 4,
+        },
+      ],
+    },
+    galleryImages: [
+      '/assets/aistudio/reel_cover_a3a5ee3f.png',
+      '/assets/aistudio/ADOBE_964972ba.png',
+      '/assets/aistudio/8_4837ecfc.jpg',
+      '/assets/aistudio/9_84f32c3f.jpg',
+      '/assets/aistudio/10_e6cdcac3.jpg',
+      '/assets/aistudio/14_396645cf.jpg',
+      '/assets/aistudio/11_91c23caf.jpg',
+      '/assets/aistudio/16_2eab8335.jpg',
+    ],
+  },
+  {
+    id: 'the-trace',
+    number: '02',
     slug: 'the-trace',
     title: 'THE TRACE',
-    subtitle: 'Investigative Storytelling & Publication Architecture',
+    clientName: 'The Trace India',
+    subtitle: 'Investigative Storytelling & Editorial Design',
+    categoryTag: 'B2C',
     category: 'Editorial Publication',
+    roles: ['Editorial Strategy', 'Publication Design', 'Long-Form Writing'],
+    hook: 'Built an independent publication dedicated to sustained human rights reportage and cultural memory.',
     description:
-      'Built an independent editorial publication dedicated to long-form human rights narratives, cultural memory, and deeply researched essays.',
+      'Built an independent publication dedicated to long-form human rights narratives, cultural memory, and deeply researched essays.',
     clientType: 'Independent Publication / Substack',
-    year: '2024–Present',
-    aspectRatio: 'monograph',
-    image: '/public/assets/aistudio/ppp_bd0a7d21.png',
+    year: '2024 to Present',
+    aspectRatio: 'editorial',
+    image: '/assets/aistudio/ppp_bd0a7d21.png',
     externalLink: {
       type: 'substack',
       label: 'Read on Substack',
@@ -71,64 +243,64 @@ export const SELECTED_PROJECTS: ProjectEntry[] = [
       { value: '4.2x', trend: '↑', label: 'Subscriber Growth' },
       { value: '6.5m', trend: '↑', label: 'Avg. Read Time' },
     ],
-    caseStudy: {
-      context:
-        'Mainstream media cycles prioritize breaking-news speed over historical depth and human context. Stories involving civil liberties, cultural memory, and systemic policy rarely receive sustained narrative treatment that readers can trust and revisit.',
-      strategy:
-        'Designed an episodic, research-backed editorial publication on Substack that pairs rigorous journalistic inquiry with accessible narrative pacing—turning complex sociopolitical topics into compelling, shareable essays.',
-      execution: [
-        'Established the publication identity, editorial voice guidelines, and visual branding for The Trace India',
-        'Developed a repeatable research-to-draft workflow combining archival sources, legal filings, and field observations',
-        'Structured long-form essays with scannable section architecture, pull quotes, and contextual takeaways',
-        'Built an organic distribution loop across Substack, LinkedIn, and reader discussion threads',
-        'Curated thematic essay series exploring civic accountability, cultural memory, and human rights',
+    narrative: {
+      startingPoint:
+        'Mainstream digital media prioritizes breaking-news velocity over context and human dignity. Critical stories involving civil liberties, cultural memory, and policy rarely receive sustained narrative treatment that readers can revisit.',
+      strategicShift:
+        'Built an episodic, research-backed editorial format that pairs investigative inquiry with accessible narrative pacing. Replaced sensationalist soundbites with scannable essays and documented sources.',
+      whatIBuilt: [
+        'Established publication identity, editorial voice standards, and visual typography for The Trace India',
+        'Structured long-form essays with scannable sections, pull quotes, and contextual takeaways',
+        'Developed an organic distribution system across Substack, LinkedIn, and focused reader discussion threads',
+        'Curated thematic essay series exploring civic accountability, public memory, and human rights',
       ],
-      impact:
-        'Achieved a 68% average article completion rate with over 6.5 minutes of average reading time per issue, growing a dedicated readership of researchers, writers, and policy-minded readers.',
+      result:
+        'Achieved a 68% average article completion rate with over 6.5 minutes average reading time per issue, growing a dedicated audience of researchers, writers, and policy thinkers.',
     },
-  },
-  {
-    id: 'vee-group',
-    number: '02',
-    slug: 'vee-group',
-    title: 'VEE GROUP',
-    subtitle: 'B2B Thought Leadership & Growth Content',
-    category: 'B2B Content Strategy',
-    description:
-      'Engineered an executive content and social strategy that translated complex business diagnostics into high-engagement leadership narratives.',
-    clientType: 'B2B Enterprise',
-    year: '2024',
-    aspectRatio: 'portrait',
-    image: '/public/assets/aistudio/Vee_Group_100_26441177.png',
-    metrics: [
-      { value: '+140%', trend: '↑', label: 'Organic Reach' },
-      { value: '+52%', trend: '↑', label: 'Save & Share Rate' },
-      { value: '3.1x', trend: '↑', label: 'Inbound Inquiries' },
-    ],
-    caseStudy: {
-      context:
-        'Vee Group possessed deep expertise in business diagnostics and operational scaling, but its digital presence felt overly technical and corporate—failing to capture the attention of busy founders and decision-makers.',
-      strategy:
-        'Repositioned the brand around human behavior and founder psychology ("Built on human behavior"). Created a visual and verbal system that turned operational bottlenecks into relatable, swipe-worthy executive lessons.',
-      execution: [
-        'Audited existing brand messaging and established the signature "Built on human behavior" editorial positioning',
-        'Designed high-contrast educational carousels breaking down CEO bottlenecks, scaling friction, and growth diagnostics',
-        'Scripted and art-directed short-form reel hooks ("What’s Stopping Your Growth?") to drive top-of-funnel discovery',
-        'Created direct-response diagnostic callout assets ("Scan your business in minutes") to convert readers into leads',
-        'Standardized typography, color hierarchy, and save-worthy takeaway slides across all social touchpoints',
+    deliverables: {
+      bandA_visuals: [
+        {
+          id: 'trace-vis-1',
+          type: 'static',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/ppp_bd0a7d21.png',
+          caption: 'The Trace India Masthead',
+          altText: 'The Trace India editorial branding emblem',
+        },
+        {
+          id: 'trace-vis-2',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/Untitled_32bd9e84.png',
+          caption: 'Long-Form Essay Layout',
+          altText: 'The Trace India long-form essay layout',
+        },
       ],
-      impact:
-        'Organic reach grew by 140% while carousel save and share rates jumped by 52%, driving a 3.1x increase in qualified inbound diagnostic inquiries from founders.',
+      bandB_scripts: [
+        {
+          id: 'trace-script-1',
+          title: 'Why Public Memory Matters',
+          platform: 'Substack Audio Notes / Short-Form Essay Reading',
+          hook: 'When an institution erases its digital records, where does the public go to verify history?',
+          excerpt:
+            'Documentation is not merely record-keeping. It is an active civic defense against collective amnesia. In this issue, we examine three overlooked municipal legal disputes.',
+          cta: 'Read the complete investigative report on Substack.',
+          isPlaceholder: false,
+        },
+      ],
+      bandC_articles: [
+        {
+          id: 'trace-art-1',
+          title: 'Structuring Human Rights Journalism',
+          takeaway: 'Writing investigative reporting to resist short-lived outrage and honor subject dignity.',
+          url: 'https://thetraceindia.substack.com/',
+          readingTimeMinutes: 7,
+        },
+      ],
     },
     galleryImages: [
-      '/public/assets/aistudio/reel_cover_a3a5ee3f.png',
-      '/public/assets/aistudio/ADOBE_964972ba.png',
-      '/public/assets/aistudio/8_4837ecfc.jpg',
-      '/public/assets/aistudio/9_84f32c3f.jpg',
-      '/public/assets/aistudio/10_e6cdcac3.jpg',
-      '/public/assets/aistudio/14_396645cf.jpg',
-      '/public/assets/aistudio/11_91c23caf.jpg',
-      '/public/assets/aistudio/16_2eab8335.jpg',
+      '/assets/aistudio/ppp_bd0a7d21.png',
+      '/assets/aistudio/Untitled_32bd9e84.png',
     ],
   },
   {
@@ -136,116 +308,345 @@ export const SELECTED_PROJECTS: ProjectEntry[] = [
     number: '03',
     slug: 'roman-xii',
     title: 'ROMAN XII',
-    subtitle: 'Brand Audit & Editorial Social Direction',
-    category: 'Fashion & Brand Strategy',
+    clientName: 'Roman XII (@romanxii.in • Indian D2C Denim)',
+    subtitle: 'Brand Strategy, Launch & High-Retention Content Engine',
+    categoryTag: 'B2C',
+    category: '@romanxii.in • Fashion Strategy',
+    roles: ['100% Organic Growth', 'Styling & Reel Formats', 'Barter Creator Collabs'],
+    hook: 'Scaled monthly views by +339% (7.4K → 32K) with ₹0 paid ad spend and 87% non-follower reach through high-retention styling reels.',
     description:
-      'Transformed a contemporary denim and streetwear label through a full brand audit, visual campaign direction, and cohesive social storytelling.',
+      'Transformed an Indian D2C denim label with ₹0 paid ad spend through a full brand audit, micro-creator barter collaborations (@ft.tishh), and high-retention short-form storytelling that accelerated cold discovery by +398%.',
     clientType: 'Contemporary Fashion Label',
-    year: '2023–2024',
+    year: '2024',
     aspectRatio: 'portrait',
-    image: '/public/assets/aistudio/1_0bdf43b5.png',
+    image: '/assets/aistudio/1_0bdf43b5.png',
     metrics: [
-      { value: '+85%', trend: '↑', label: 'Feed Engagement' },
-      { value: '+48%', trend: '↑', label: 'Profile Visits' },
-      { value: '−35%', trend: '↑', label: 'Creative Turnaround' },
+      { value: '+339%', trend: '↑', label: 'MoM Views (7.4K → 32K)' },
+      { value: '87%', trend: '↑', label: 'Non-Follower (+398% Discovery)' },
+      { value: '₹0', trend: '↓', label: 'Paid Ad Spend (100% Organic)' },
     ],
-    caseStudy: {
-      context:
-        'Roman XII had strong product quality in its relaxed and baggy denim lines, but its social presence lacked a unified visual identity and verbal attitude—making product drops feel disconnected.',
-      strategy:
-        'Treated the brand’s social feed as an editorial lookbook rather than a discount catalog. Anchored messaging around effortless everyday confidence ("Baggy by Choice. Comfort by Design.") with bold typographic layouts.',
-      execution: [
-        'Conducted a comprehensive audit of visual assets, brand emblems, and competitor streetwear positioning',
-        'Developed campaign concepts and copy lines including "Feel Denim / Live Denim" and "Crafted for Everyday Icons"',
-        'Directed multi-slide product carousels highlighting fit, fabric breathability, and movement',
-        'Established a cohesive grid system balancing dark manifesto tiles with sunlit editorial street photography',
-        'Created launch-ready social templates and micro-copy that cut campaign production time by 35%',
+    narrative: {
+      startingPoint:
+        'Roman XII had strong product quality in heavyweight relaxed and baggy denim lines, yet their digital presence lacked cohesive attitude and relied heavily on existing audiences (7.4K monthly views in July).',
+      strategicShift:
+        'Treated the brand social feed as an editorial streetwear magazine and created high-retention styling formats built for algorithmic cold discovery with ₹0 paid ad spend. Paired barter creator collaborations (@ft.tishh) with practical wardrobe hooks like "2 Jeans 6 Fits".',
+      whatIBuilt: [
+        'Conducted a comprehensive audit of brand assets, emblem usage, and competitor streetwear positioning',
+        'Ran the "2 Jeans 6 Fits" barter collaboration with @ft.tishh, earning 9,999 views, 6,007 unique viewers, and direct product sales',
+        'Authored campaign taglines ("Feel Denim, Live Denim") and designed multi-slide carousels emphasizing cut, drape, and fabric weight',
+        'Built repeatable launch templates and hook frameworks that accelerated 30-day awareness from 7.4K views in July to 32K views in August on 100% organic distribution',
       ],
-      impact:
-        'Social feed engagement increased by 85% and profile-to-website visits rose by 48%, establishing an unmistakable, premium streetwear identity for Roman XII.',
+      result:
+        'Monthly views surged by +339% (7.4K → 32K) on ₹0 paid ad spend (100% organic), with 87% of August views coming from non-followers (+398% cold discovery). The "2 Jeans 6 Fits" barter collab with @ft.tishh generated 9,999 views, 6,007 unique viewers, and drove direct product sales.',
+    },
+    deliverables: {
+      bandA_visuals: [
+        {
+          id: 'rxii-vis-res-1',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/roman-xii-organic-reach.jpg',
+          caption: '339% Organic Reach Growth: Social media strategy and launch overview showing +339% monthly views and 87% non-follower reach.',
+          altText: 'Roman XII 339% organic reach growth case study overview',
+        },
+        {
+          id: 'rxii-vis-res-2',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/roman-xii-awareness-growth.jpg',
+          caption: '30-Day Awareness Acceleration: Scaling views from 7.4K in July to 32K in August (+398% cold discovery lift).',
+          altText: 'Roman XII 30-day awareness acceleration July vs August analytics',
+        },
+        {
+          id: 'rxii-vis-res-3',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/roman-xii-styling-formats.jpg',
+          caption: 'High-Retention Styling Formats: "2 Jeans 6 Fits" micro-creator reel with @ft.tishh reaching 6,007 unique accounts.',
+          altText: 'Roman XII high-retention styling format Instagram Insights reaching 6,007 viewers',
+        },
+        {
+          id: 'rxii-vis-1',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-campaign_d9cdf8aa.png',
+          caption: 'Campaign Launch Visual: "Feel Denim, Live Denim" high-contrast manifesto slide.',
+          altText: 'Roman XII campaign slide Feel Denim Live Denim',
+        },
+        {
+          id: 'rxii-vis-2',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-editorial_d3d795b1.png',
+          caption: 'Editorial Lookbook Layout: Pairing candid garment photography with minimal typographic labeling.',
+          altText: 'Roman XII editorial street photography lookbook',
+        },
+        {
+          id: 'rxii-vis-3',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-social_a9ff17a2.png',
+          caption: 'Social Community Grid: Standardized template balance between garment details and lifestyle.',
+          altText: 'Roman XII social media post grid design',
+        },
+        {
+          id: 'rxii-vis-4',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-carousel_b890b2e5.png',
+          caption: 'Multi-Slide Product Exploration: Highlighting drape, pocket construction, and stitch density.',
+          altText: 'Roman XII carousel slide on denim construction',
+        },
+        {
+          id: 'rxii-vis-5',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-5_bd0ba1b1.png',
+          caption: 'Fit Comparison Slide: Helping shoppers visualize silhouette without sizing friction.',
+          altText: 'Roman XII relaxed fit denim guide',
+        },
+        {
+          id: 'rxii-vis-6',
+          type: 'carousel',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/roman-7_d1890a33.png',
+          caption: 'Fabric & Material Storytelling: Emphasizing heavy-ounce cotton durability.',
+          altText: 'Roman XII heavy cotton denim fabric breakdown',
+        },
+      ],
+      bandB_scripts: [
+        {
+          id: 'rxii-script-1',
+          title: 'Baggy by Choice, Comfort by Design',
+          platform: 'Instagram Reel / TikTok Script',
+          hook: 'Most streetwear brands sell you an aesthetic that you cannot comfortably sit in for 3 hours.',
+          excerpt:
+            'We cut our baggy silhouette with an articulated knee and reinforced waistband so you get clean drape without tripping over your cuffs. Real denim for everyday movement.',
+          cta: 'Explore the new capsule drop at the link in bio.',
+        },
+      ],
+      bandC_articles: [
+        {
+          id: 'rxii-art-1',
+          title: 'What is Branding in 2026? What I Have Learned Over 2 Years',
+          takeaway: 'Why brand distinctiveness and authentic point of view beat algorithmic trends every time.',
+          url: '#writing/what-is-branding-in-2026',
+          readingTimeMinutes: 6,
+        },
+      ],
     },
     galleryImages: [
-      '/public/assets/aistudio/roman-campaign_d9cdf8aa.png',
-      '/public/assets/aistudio/roman-editorial_d3d795b1.png',
-      '/public/assets/aistudio/roman-social_a9ff17a2.png',
-      '/public/assets/aistudio/roman-5_bd0ba1b1.png',
-      '/public/assets/aistudio/roman-7_d1890a33.png',
-      '/public/assets/aistudio/roman-carousel_b890b2e5.png',
-      '/public/assets/aistudio/roman-cyclops_e983df60.png',
-      '/public/assets/aistudio/roman-6_e352e07a.png',
-      '/public/assets/aistudio/roman-10_dd6a664f.png',
+      '/assets/aistudio/roman-xii-organic-reach.jpg',
+      '/assets/aistudio/roman-xii-awareness-growth.jpg',
+      '/assets/aistudio/roman-xii-styling-formats.jpg',
+      '/assets/aistudio/roman-campaign_d9cdf8aa.png',
+      '/assets/aistudio/roman-editorial_d3d795b1.png',
+      '/assets/aistudio/roman-social_a9ff17a2.png',
+      '/assets/aistudio/roman-5_bd0ba1b1.png',
+      '/assets/aistudio/roman-7_d1890a33.png',
+      '/assets/aistudio/roman-carousel_b890b2e5.png',
+      '/assets/aistudio/roman-cyclops_e983df60.png',
+      '/assets/aistudio/roman-6_e352e07a.png',
+      '/assets/aistudio/roman-10_dd6a664f.png',
     ],
   },
   {
-    id: 'digital-experiences',
+    id: 'shree-girl-economics',
     number: '04',
+    slug: 'shree-girl-economics',
+    title: 'SHREE — "GIRL ECONOMICS"',
+    clientName: 'Shree (@heyy.sirrriiii)',
+    subtitle: 'Creator IP Repositioning & Short-Form Strategy',
+    categoryTag: 'CREATOR IP REPOSITIONING • SHORT-FORM STRATEGY',
+    category: '@heyy.sirrriiii',
+    roles: ['1.4M Views Audited (90d)', '940K Accounts Reached', '15-Reel Launch Slate'],
+    hook: 'Audited a 1.4M-view viral baseline and architected the "Girl Economics" creator IP, complete with a 4-pillar system, 15-Reel launch slate, and brand-safe monetization blueprint.',
+    description:
+      'Repositioned a viral creator baseline (1.4M 90-day views across 18 Reels) into a Pan-India female-first IP with 4 pillars, 3 filming setups, and 5 sponsor-ready verticals.',
+    clientType: 'Creator IP & Digital Media',
+    year: '2026',
+    aspectRatio: 'wide',
+    image: '',
+    metrics: [
+      { value: '1.4M', trend: '↑', label: '90d Views (18 Reels)' },
+      { value: '940K', trend: '↑', label: 'Accounts Reached' },
+      { value: '15 Reels', trend: '↑', label: '4-Pillar Launch Slate' },
+    ],
+    narrative: {
+      startingPoint:
+        'Shree generated 1.4M 90-day views across 18 Reels (~77.8K avg) and 940K accounts reached, yet converted only 1,847 followers while skewing 52.7% male and 38.8% Nashik—blocking female D2C brand sponsorships.',
+      strategicShift:
+        'Architected the "Girl Economics" IP using a "Co-Investigator" peer lens for 17-25 Indian women, pivoting from anti-brand critique to curious commerce awareness with an 80% English / 20% neutral Hinglish Pan-India voice.',
+      whatIBuilt: [
+        'Audited 1.4M 90-day views, retention gap (940K reach vs. 1,847 followers), and audience-sponsor mismatch',
+        'Designed 3 repeatable low-friction filming setups: The Bedroom Floor, The Desk, and The Mirror',
+        'Built a 15-Reel launch slate across 4 pillars: Psychology (4), Culture (4), Identity (4), and Mechanics (3)',
+        'Mapped 5 brand-safe sponsor verticals (Personal Finance, Transparent D2C, Skill Platforms, Circular Thrift, Utility Tech)',
+      ],
+      result:
+        'Transformed an accidental viral feed into a repeatable, brand-safe creator IP built for female audience retention and native D2C sponsorships.',
+    },
+    deliverables: {},
+  },
+  {
+    id: 'digital-experiences',
+    number: '05',
     slug: 'digital-experiences',
     title: 'DIGITAL EXPERIENCES',
+    clientName: 'Digital Products & DTC Brands',
     subtitle: 'Conversion Website & UX Copywriting',
+    categoryTag: 'B2B & B2C',
     category: 'Website & UX Copy',
+    roles: ['Website Copy', 'UX Microcopy', 'Conversion Writing'],
+    hook: 'Wrote landing-page copy and product positioning that cut onboarding form drop-off by 29%.',
     description:
       'Crafted end-to-end website copy, product positioning, and interface microcopy that reduces friction, builds trust, and turns interest into action.',
     clientType: 'Digital Products & Consumer Brands',
-    year: '2024–2025',
+    year: '2024 to 2025',
     aspectRatio: 'wide',
-    image: '/public/assets/aistudio/Website_Copy_That_Converts_f3ca1d4e.png',
+    image: '/assets/aistudio/Website_Copy_That_Converts_f3ca1d4e.png',
     metrics: [
       { value: '+38%', trend: '↑', label: 'Conversion Lift' },
-      { value: '−29%', trend: '↑', label: 'Form Drop-off' },
-      { value: '+44%', trend: '↑', label: 'CTA Click-Through' },
+      { value: '29%', trend: '↓', label: 'Form Drop-off' },
+      { value: '+44%', trend: '↑', label: 'CTA Click Rate' },
     ],
-    caseStudy: {
-      context:
-        'Digital products and consumer brands often lose high-intent visitors to vague headlines, feature-heavy jargon, and robotic form/error states that create unnecessary friction during onboarding and checkout.',
-      strategy:
-        'Unified narrative architecture with UX microcopy—leading visitors from a sharp value proposition to benefit-led product stories, while guiding every click with reassuring, human interface copy.',
-      execution: [
-        'Wrote conversion-focused homepage and product page hierarchies that translate features into real outcomes',
-        'Developed consumer product positioning and benefit copy (e.g., Nomad Hydrating Face Mist: "Everyday Hydration for Real Skin")',
-        'Redesigned onboarding form copy and CTA buttons to use low-effort, action-led language',
-        'Crafted human, solution-oriented 404 empty states and confirmation screens so users never hit a dead end',
-        'Aligned brand story, product descriptions, and microcopy into a single cohesive voice deck',
+    narrative: {
+      startingPoint:
+        'Digital products and consumer brands frequently lose high-intent visitors to vague headlines, feature-heavy jargon, and mechanical form states that create friction during onboarding and checkout.',
+      strategicShift:
+        'Paired clear page hierarchy with human UX microcopy. Guided visitors from a distinct value proposition directly into proof points, while replacing robotic interface labels with plain English.',
+      whatIBuilt: [
+        'Structured conversion-focused homepage hierarchies that translate complex capabilities into immediate user outcomes',
+        'Developed consumer brand product positioning (Nomad Face Mist: "Everyday Hydration for Real Skin")',
+        'Redesigned checkout and signup form microcopy using action-first language',
+        'Crafted human, solution-oriented 404 empty states and confirmation screens to eliminate dead ends',
       ],
-      impact:
-        'Improved primary CTA click-through rates by 44% and reduced onboarding form drop-off by 29%, resulting in a 38% lift in overall page conversion.',
+      result:
+        'Improved primary call-to-action click rates by 44% and reduced onboarding form drop-off by 29%, delivering a 38% increase in overall funnel conversions.',
+    },
+    deliverables: {
+      bandA_visuals: [
+        {
+          id: 'dx-vis-1',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/Website_Copy_That_Converts_f3ca1d4e.png',
+          caption: 'Website Copy Structure',
+          altText: 'Website Copy That Converts wireframe layout',
+        },
+        {
+          id: 'dx-vis-2',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/assets/aistudio/UX_Copywriting__Guiding_Every_Click_18391b55.png',
+          caption: 'UX Microcopy Flow: Reassuring guidance through checkout, form inputs, and error states.',
+          altText: 'UX Copywriting guiding every click diagram',
+        },
+        {
+          id: 'dx-vis-3',
+          type: 'static',
+          aspectRatio: '4/5',
+          mediaUrl: '/assets/aistudio/Nom_d_Hydrating_Face_Mist_Copyfolio_6724b518.png',
+          caption: 'Consumer Product Positioning: Real ingredient benefits framed in plain, conversational language.',
+          altText: 'Nomad Hydrating Face Mist product copy sheet',
+        },
+      ],
+      bandB_scripts: [
+        {
+          id: 'dx-script-1',
+          title: 'The Real Reason Your Landing Page Bounces',
+          platform: 'LinkedIn Insight Post & Video',
+          hook: 'Your landing page is not failing because of your color palette. It is failing because your headline explains what you built instead of what your user gets.',
+          excerpt:
+            'When visitors arrive, they give you 3 seconds. If they cannot identify who this is for and what headache it cures, they hit back. Here is the 3-line rewrite formula we use.',
+          cta: 'Check the carousel breakdown for the before and after comparison.',
+        },
+      ],
+      bandC_articles: [
+        {
+          id: 'dx-art-1',
+          title: 'The Fallacy of Frictionless Brand Strategy',
+          takeaway: 'Why the relentless pursuit of cognitive ease is hollowing out brand affinity and eroding distinctiveness.',
+          url: '#writing/fallacy-of-frictionless-brand-strategy',
+          readingTimeMinutes: 5,
+        },
+      ],
     },
     galleryImages: [
-      '/public/assets/aistudio/UX_Copywriting__Guiding_Every_Click_18391b55.png',
-      '/public/assets/aistudio/Nom_d_Hydrating_Face_Mist_Copyfolio_6724b518.png',
+      '/assets/aistudio/UX_Copywriting__Guiding_Every_Click_18391b55.png',
+      '/assets/aistudio/Nom_d_Hydrating_Face_Mist_Copyfolio_6724b518.png',
     ],
   },
   {
     id: 'personal-brand-systems',
-    number: '05',
+    number: '06',
     slug: 'personal-brand-systems',
     title: 'PERSONAL BRAND SYSTEMS',
-    subtitle: 'Founder Positioning & Narrative Systems',
+    clientName: 'Founders & Executive Operators',
+    subtitle: 'Founder Positioning & Narrative Operating Systems',
+    categoryTag: 'B2B',
     category: 'Personal Branding',
+    roles: ['Founder Positioning', 'Content Strategy', 'Short-Form Scripts'],
+    hook: 'Built interview-driven content systems that turn founder expertise into consistent thought leadership.',
     description:
       'Designed repeatable personal brand and content systems that turn founder expertise into consistent, high-authority thought leadership.',
     clientType: 'Founders & Executives',
-    year: '2023–2025',
+    year: '2023 to 2025',
     aspectRatio: 'portrait',
     image: '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
     metrics: [
       { value: '3.5x', trend: '↑', label: 'Audience Growth' },
-      { value: '−60%', trend: '↑', label: 'Drafting Time' },
-      { value: '+75%', trend: '↑', label: 'Publishing Consistency' },
+      { value: '60%', trend: '↓', label: 'Drafting Time' },
+      { value: '+75%', trend: '↑', label: 'Consistency' },
     ],
-    caseStudy: {
-      context:
-        'Founders and senior practitioners had valuable domain insights but lacked the time and structure to publish consistently—leading to sporadic, unfocused posts that failed to build compounding authority.',
-      strategy:
-        'Built an interview-driven personal brand operating system: extracting authentic founder perspectives and mapping them into three core content pillars with ready-to-publish scripts and essay frameworks.',
-      execution: [
-        'Conducted deep-dive voice and positioning interviews to define each founder’s core narrative territory',
-        'Mapped audience pain points to a 3-pillar content matrix balancing authority, proof, and perspective',
-        'Created modular script templates for short-form video, LinkedIn essays, and keynote talks',
-        'Established a linguistic tone guide to preserve the founder’s natural cadence and eliminate generic AI/corporate fluff',
-        'Implemented a bi-weekly capture-and-publish workflow requiring under 45 minutes of founder input per week',
+    narrative: {
+      startingPoint:
+        'Founders and technical operators had deep subject-matter insights but lacked the time and repeatable framework to publish regularly, resulting in sporadic posts that failed to build compounding authority.',
+      strategicShift:
+        'Created an interview-led personal brand operating system: extracting authentic founder perspectives in short 30-minute conversations and mapping them into 3 distinct content pillars with ready-to-record scripts.',
+      whatIBuilt: [
+        'Conducted deep-dive voice and positioning interviews to isolate each founder core narrative territory',
+        'Mapped audience objections to a 3-pillar content matrix balancing authority, case evidence, and personal philosophy',
+        'Authored modular script frameworks for short-form video, LinkedIn essays, and keynote topics',
+        'Established a bi-weekly capture workflow requiring under 45 minutes of founder time per week',
       ],
-      impact:
-        'Increased publishing consistency by 75% while cutting founder drafting time by 60%, driving a 3.5x growth in qualified audience engagement over 90 days.',
+      result:
+        'Increased publishing consistency by 75% while cutting founder drafting effort by 60%, generating 3.5x growth in qualified inbound network opportunities within 90 days.',
     },
+    deliverables: {
+      bandA_visuals: [
+        {
+          id: 'pbs-vis-1',
+          type: 'static',
+          aspectRatio: '16/9',
+          mediaUrl: '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
+          caption: 'Editorial Operating Desk: Studio environment configured for founder audio-video interviews.',
+          altText: 'Editorial workspace and audio recording setup',
+        },
+      ],
+      bandB_scripts: [
+        {
+          id: 'pbs-script-1',
+          title: 'The Difference Between Being Known and Being Trusted',
+          platform: 'Founder Video / LinkedIn Essay',
+          hook: 'Viral reach gets you profile visits. Clear, defensible points of view get you inbound contracts.',
+          excerpt:
+            'Do not optimize for broad vanity metrics. Optimize for the 200 decision-makers in your sector who actually write checks. When you respect their time, your reputation compounds.',
+          cta: 'Read the full framework in the case study.',
+        },
+      ],
+      bandC_articles: [
+        {
+          id: 'pbs-art-1',
+          title: 'What is Branding in 2026? What I Have Learned Over 2 Years',
+          takeaway: 'Brand personality, personal branding, and why founder stories must support strategy rather than replace it.',
+          url: '#writing/what-is-branding-in-2026',
+          readingTimeMinutes: 6,
+        },
+      ],
+    },
+    galleryImages: [
+      '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
+    ],
   },
 ];

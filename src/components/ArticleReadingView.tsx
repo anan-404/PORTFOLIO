@@ -1,6 +1,9 @@
-import React, { useEffect } from 'react';
-import { ArrowLeft, Clock, Calendar, Share2, Check } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, Share2, Check } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Article } from '../data/articles.ts';
+import { usePortal } from './PortalTransition.tsx';
+import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface ArticleReadingViewProps {
   article: Article;
@@ -11,27 +14,37 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
   article,
   onBackToWriting,
 }) => {
-  const [copied, setCopied] = React.useState(false);
-  const [scrollProgress, setScrollProgress] = React.useState(0);
+  const [copied, setCopied] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const { triggerPortal, isTransitioning } = usePortal();
+  const { motionEnabled } = useThemeMotion();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
     setScrollProgress(0);
 
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
-        const current = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
-        setScrollProgress(current);
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100)));
       } else {
         setScrollProgress(0);
       }
     };
 
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        triggerPortal('Writing', onBackToWriting, 'WRITING');
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKey);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [article.id]);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [article.id, onBackToWriting, triggerPortal]);
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -39,13 +52,12 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Inline formatter for **bold** and *italic* markdown spans
   const renderInlineFormatting = (text: string) => {
     const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return tokens.map((token, idx) => {
       if (token.startsWith('**') && token.endsWith('**')) {
         return (
-          <strong key={idx} className="font-semibold text-[#242421] dark:text-[#F5F2EB]">
+          <strong key={idx} className="font-semibold text-[var(--text-ink)]">
             {token.slice(2, -2)}
           </strong>
         );
@@ -61,7 +73,6 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
     });
   };
 
-  // Simple, clean prose formatter for Markdown content
   const renderFormattedBody = (content: string) => {
     const lines = content.split('\n\n');
     return lines.map((block, i) => {
@@ -72,7 +83,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         return (
           <h3
             key={i}
-            className="font-serif text-2xl sm:text-3xl font-normal text-[#242421] dark:text-[#F5F2EB] mt-12 mb-4 tracking-tight"
+            className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[var(--text-ink)] mt-12 mb-4"
           >
             {trimmed.replace('### ', '')}
           </h3>
@@ -83,7 +94,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         return (
           <h2
             key={i}
-            className="font-serif text-3xl sm:text-4xl font-normal text-[#242421] dark:text-[#F5F2EB] mt-16 mb-6 tracking-tight"
+            className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mt-14 mb-5 pt-6 border-t border-[var(--border-hairline)]"
           >
             {trimmed.replace('## ', '')}
           </h2>
@@ -93,11 +104,14 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       if (trimmed.startsWith('1. ') || trimmed.startsWith('- ')) {
         const items = trimmed.split('\n');
         return (
-          <ul key={i} className="my-6 space-y-3 pl-4 border-l border-[#D8D2C7] dark:border-[#383632]">
+          <ul key={i} className="my-6 space-y-3 pl-5 border-l-2 border-[#C9241B]">
             {items.map((item, idx) => {
               const cleanText = item.replace(/^(\d+\.|\-)\s+/, '');
               return (
-                <li key={idx} className="text-base sm:text-lg text-[#242421]/85 dark:text-[#F5F2EB]/85 leading-relaxed font-light">
+                <li
+                  key={idx}
+                  className="font-serif text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.68]"
+                >
                   {renderInlineFormatting(cleanText)}
                 </li>
               );
@@ -109,7 +123,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       return (
         <p
           key={i}
-          className="text-base sm:text-lg text-[#242421]/85 dark:text-[#F5F2EB]/85 leading-relaxed font-light my-6"
+          className="font-serif text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.72] my-6"
         >
           {renderInlineFormatting(trimmed)}
         </p>
@@ -117,11 +131,13 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
     });
   };
 
+  const baseDelay = isTransitioning ? 0.24 : 0.04;
+
   return (
-    <>
-      {/* Subtle High-End Editorial Reading Progress Bar */}
+    <article className="relative z-10 min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] pb-28">
+      {/* Top 2px Crimson Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 right-0 w-full h-[2.5px] bg-[#D8D2C7]/30 dark:bg-[#383632]/40 z-[60] pointer-events-none"
+        className="fixed top-16 left-0 right-0 h-[2px] bg-[var(--border-hairline)] z-40 pointer-events-none"
         role="progressbar"
         aria-valuenow={Math.round(scrollProgress)}
         aria-valuemin={0}
@@ -129,89 +145,111 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         aria-label={`Reading progress: ${Math.round(scrollProgress)}%`}
       >
         <div
-          className="h-full bg-[#A34D3E] dark:bg-[#C76654] transition-[width] duration-100 ease-out shadow-[0_0_8px_rgba(163,77,62,0.4)]"
+          className="h-full bg-[#C9241B] transition-[width] duration-100 ease-out"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      <article className="pt-28 md:pt-36 pb-32 transition-opacity animate-in fade-in duration-200">
-        <div className="max-w-3xl mx-auto px-6 md:px-12">
-        {/* Top Breadcrumb Navigation */}
-        <div className="flex items-center justify-between pb-6 border-b border-[#D8D2C7] dark:border-[#383632] mb-12">
+      {/* Ultra-Clean Sticky Bar */}
+      <div className="sticky top-16 z-30 h-14 bg-[var(--bg-surface)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]">
+        <div className="max-w-4xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
           <button
-            onClick={onBackToWriting}
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#77766F] dark:text-[#9E9C94] hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer"
+            type="button"
+            onClick={() => triggerPortal('Writing', onBackToWriting)}
+            className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Back to Articles</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>BACK</span>
           </button>
 
-          <button
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#77766F] dark:text-[#9E9C94] hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer"
-          >
-            {copied ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
-            <span>{copied ? 'Link Copied' : 'Share'}</span>
-          </button>
-        </div>
-
-        {/* Article Metadata */}
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#77766F] dark:text-[#9E9C94] mb-4">
-          <span className="text-[#A34D3E] dark:text-[#C76654] font-medium uppercase tracking-wider">
-            {article.category}
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>{article.publishedAt}</span>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3 h-3" />
-            {article.readingTimeMinutes} min read
-          </span>
-        </div>
-
-        {/* Display Headline (Newsreader) */}
-        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-[#242421] dark:text-[#F5F2EB] tracking-tight leading-[1.08] mb-8 text-balance">
-          {article.headline}
-        </h1>
-
-        {/* Subtitle / Introduction */}
-        <p className="font-serif italic text-xl sm:text-2xl text-[#242421]/90 dark:text-[#F5F2EB]/90 leading-relaxed font-light mb-10">
-          {article.subtitle}
-        </p>
-
-        {/* Author Ribbon */}
-        <div className="py-4 border-y border-[#D8D2C7] dark:border-[#383632] flex items-center justify-between text-xs font-mono text-[#77766F] dark:text-[#9E9C94] mb-12">
-          <span>By {article.author}</span>
-        </div>
-
-        {/* Pull Quote */}
-        {article.pullQuote && (
-          <div className="my-10 p-8 border-l-2 border-[#A34D3E] dark:border-[#C76654] bg-[#242421]/5 dark:bg-[#F5F2EB]/5 font-serif italic text-xl sm:text-2xl text-[#242421] dark:text-[#F5F2EB] leading-relaxed">
-            "{article.pullQuote}"
+          <div className="hidden sm:block micro-label text-[var(--text-muted)] truncate max-w-md">
+            {article.title}
           </div>
-        )}
 
-        {/* Rich Article Body */}
-        <div className="prose prose-stone dark:prose-invert max-w-none text-base sm:text-lg leading-relaxed font-light">
-          {renderFormattedBody(article.body)}
-        </div>
+          <div className="flex items-center gap-5 shrink-0">
+            <button
+              type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-1.5 micro-label text-[var(--text-muted)] hover:text-[#C9241B] transition-colors cursor-pointer"
+            >
+              {copied ? <Check className="w-3.5 h-3.5 text-[#C9241B]" /> : <Share2 className="w-3.5 h-3.5" />}
+              <span>{copied ? 'COPIED' : 'SHARE'}</span>
+            </button>
 
-        {/* Article Footer & Return */}
-        <div className="mt-20 pt-8 border-t border-[#D8D2C7] dark:border-[#383632] flex items-center justify-between">
-          <button
-            onClick={onBackToWriting}
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#242421] dark:text-[#F5F2EB] hover:text-[#A34D3E] dark:hover:text-[#C76654] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Return to Articles</span>
-          </button>
-
-          <span className="text-xs font-mono text-[#77766F] dark:text-[#9E9C94]">
-            © Anand. All rights reserved.
-          </span>
+            <button
+              type="button"
+              onClick={() => triggerPortal('Writing', onBackToWriting)}
+              className="micro-label text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer transition-colors"
+            >
+              CLOSE ×
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Main Swiss Essay Monograph Surface (65ch Measure) */}
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 pt-12">
+        <motion.div
+          initial={motionEnabled ? { opacity: 0, y: 20 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
+          className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-12"
+        >
+          <header className="max-w-[65ch] mx-auto pb-10 border-b border-[var(--border-hairline)]">
+            <div className="flex flex-wrap items-center gap-3 micro-label text-[var(--text-muted)] mb-4">
+              <span className="text-[#C9241B]">{article.category}</span>
+              <span>/</span>
+              <span>{article.publishedAt}</span>
+              <span>/</span>
+              <span>{article.readingTimeMinutes} MIN READ</span>
+            </div>
+
+            <h1
+              className="font-display font-bold text-[var(--text-ink)] mb-6"
+              style={{
+                fontSize: 'clamp(2.1rem, 4.4vw, 3.4rem)',
+                lineHeight: 0.96,
+                letterSpacing: '-0.035em',
+              }}
+            >
+              {article.headline}
+            </h1>
+
+            <p className="font-serif italic text-xl sm:text-2xl text-[var(--text-muted)] leading-relaxed mb-6">
+              {article.subtitle}
+            </p>
+
+            <div className="micro-label text-[var(--text-ink)] pt-4 border-t border-[var(--border-hairline)]">
+              BY {article.author.toUpperCase()}
+            </div>
+          </header>
+
+          <div className="max-w-[65ch] mx-auto pt-4">
+            {article.pullQuote && (
+              <blockquote className="my-8 p-6 border-l-[3px] border-l-[#C9241B] border border-[var(--border-hairline)] bg-[var(--bg-bone)] font-serif italic text-xl sm:text-2xl text-[var(--text-ink)] leading-snug">
+                &ldquo;{article.pullQuote}&rdquo;
+              </blockquote>
+            )}
+
+            <div>{renderFormattedBody(article.body)}</div>
+
+            <footer className="mt-16 pt-8 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => triggerPortal('Writing', onBackToWriting, 'WRITING')}
+                className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>RETURN TO WRITING</span>
+              </button>
+
+              <span className="micro-label text-[var(--text-muted)]">
+                © ANAND GUPTA
+              </span>
+            </footer>
+          </div>
+        </motion.div>
+      </div>
     </article>
-    </>
   );
 };

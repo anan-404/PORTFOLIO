@@ -1,164 +1,238 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'motion/react';
 import { SELECTED_PROJECTS, ProjectEntry } from '../data/projects.ts';
 import { SOCIAL_LINKS } from '../config/social.ts';
-import { SubstackIcon } from './SocialIcons.tsx';
+import { usePortal } from './PortalTransition.tsx';
 
 interface SelectedWorkSectionProps {
   onSelectProject: (project: ProjectEntry) => void;
 }
 
-export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onSelectProject }) => {
-  return (
-    <section id="work" className="py-14 md:py-20 border-b border-[#D8D2C7] dark:border-[#383632] scroll-mt-20">
-      <div className="max-w-[1600px] mx-auto px-6 sm:px-10 md:px-14 lg:px-20">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-5 border-b border-[#D8D2C7] dark:border-[#383632]"
-        >
-          <div>
-            <h2 className="font-spartan text-4xl sm:text-5xl md:text-6xl font-black text-[#242421] dark:text-[#F5F2EB] tracking-tight uppercase leading-none">
-              SELECTED WORK
-            </h2>
-          </div>
-          <p className="text-sm font-sans text-[#77766F] dark:text-[#9E9C94] max-w-md font-light leading-relaxed">
-            Outcome-driven content systems, brand positioning, and editorial strategy developed for publications, enterprises, and independent brands.
-          </p>
-        </motion.div>
+const DISPLAY_TITLES: Record<string, string> = {
+  'vee-group': 'Vee Group',
+  'the-trace': 'The Trace India',
+  'roman-xii': 'Roman XII',
+  'shree-girl-economics': 'Shree — "Girl Economics"',
+};
 
-        {/* Sticky-Scroll Editorial Projects Layout */}
-        <div className="divide-y divide-[#D8D2C7]/70 dark:divide-[#383632]/70">
-          {SELECTED_PROJECTS.map((project) => {
+const CONCISE_METRIC_LABELS: Record<string, string> = {
+  'Organic Reach': 'ORGANIC REACH',
+  'Save & Share Rate': 'SAVE & SHARE',
+  'Inbound Inquiries': 'INBOUND LEADS',
+  'Completion Rate': 'COMPLETION',
+  'Subscriber Growth': 'SUBSCRIBERS',
+  'Avg. Read Time': 'AVG READ',
+  'MoM Views (7.4K → 32K)': 'MOM VIEWS',
+  'Non-Follower (+398% Discovery)': 'NON-FOLLOWER',
+  'Paid Ad Spend (100% Organic)': 'AD SPEND',
+  '90d Views (18 Reels)': '90D VIEWS',
+  'Accounts Reached': 'REACHED',
+  '4-Pillar Launch Slate': 'LAUNCH SLATE',
+};
+
+export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onSelectProject }) => {
+  const { triggerPortal } = usePortal();
+  const featuredProjects = SELECTED_PROJECTS.slice(0, 4);
+
+  const handleOpenProject = (project: ProjectEntry) => {
+    const cleanTitle = DISPLAY_TITLES[project.id] || project.title;
+    triggerPortal(cleanTitle, () => onSelectProject(project), `CASE STUDY ${project.number}`);
+  };
+
+  return (
+    <section
+      id="work"
+      className="relative z-10 py-20 md:py-28 bg-transparent border-b border-[var(--border-hairline)] scroll-mt-16"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
+        {/* Clean Swiss Section Header */}
+        <div className="pb-6 border-b border-[var(--border-hairline)]">
+          <h2
+            className="font-display font-bold text-[var(--text-ink)]"
+            style={{
+              fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
+              lineHeight: 0.94,
+              letterSpacing: '-0.035em',
+            }}
+          >
+            Selected{' '}
+            <em className="font-serif italic font-normal text-[#C9241B]">
+              Work
+            </em>
+          </h2>
+        </div>
+
+        {/* Curated Full-Width Editorial Showcase Rows */}
+        <div className="divide-y divide-[var(--border-hairline)] border-b border-[var(--border-hairline)]">
+          {featuredProjects.map((project) => {
             const hasSubstack =
               project.externalLink?.type === 'substack' &&
               SOCIAL_LINKS.substack &&
               SOCIAL_LINKS.substack.trim().length > 0;
 
+            const isVeeGroup = project.id === 'vee-group';
+            const isTheTrace = project.id === 'the-trace';
+            const isRomanXII = project.id === 'roman-xii';
+            const isShree = project.id === 'shree-girl-economics';
+            const displayTitle = DISPLAY_TITLES[project.id] || project.title;
+
             return (
-              <motion.article
+              <article
                 key={project.id}
-                initial={{ opacity: 0, y: 36 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => onSelectProject(project)}
-                className="group cursor-pointer py-10 md:py-14 first:pt-4 last:pb-2 transition-colors"
-                tabIndex={0}
-                role="button"
+                onClick={() => handleOpenProject(project)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    onSelectProject(project);
+                    handleOpenProject(project);
                   }
                 }}
-                aria-label={`Open case study: ${project.title}`}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open case study: ${displayTitle}`}
+                className="group cursor-pointer py-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center focus-visible:outline-2 focus-visible:outline-[#C9241B]"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-                  {/* Column 1: Sticky Editorial Metadata + Impact Metrics Preview */}
-                  <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col justify-between space-y-5">
-                    <div>
-                      <div className="text-xs font-mono uppercase tracking-widest text-[#77766F] dark:text-[#9E9C94] mb-1.5 font-semibold">
-                        {project.category}
-                      </div>
-
-                      <h3 className="font-spartan text-3xl sm:text-4xl lg:text-5xl font-black text-[#242421] dark:text-[#F5F2EB] group-hover:opacity-80 transition-opacity tracking-tight leading-none mb-1.5 uppercase">
-                        {project.title}
-                      </h3>
-
-                      {project.subtitle && (
-                        <div className="font-spartan font-bold text-base sm:text-lg text-[#242421]/75 dark:text-[#F5F2EB]/75 mb-3">
-                          {project.subtitle}
-                        </div>
-                      )}
-
-                      <p className="font-sans text-base text-[#242421]/85 dark:text-[#F5F2EB]/85 leading-relaxed font-light mb-5">
-                        {project.description}
-                      </p>
-
-                      {/* 3 Impact Metrics Strip on Card */}
-                      {project.metrics && project.metrics.length > 0 && (
-                        <div className="grid grid-cols-3 gap-3 py-4 border-y border-[#D8D2C7]/80 dark:border-[#383632]/80">
-                          {project.metrics.map((metric, mIdx) => (
-                            <div key={mIdx} className="flex flex-col">
-                              <div className="flex items-baseline gap-1">
-                                <span className="font-spartan font-black text-2xl sm:text-3xl text-[#242421] dark:text-[#F5F2EB] leading-none">
-                                  {metric.value}
-                                </span>
-                                <span className="font-mono text-xs font-bold text-[#242421] dark:text-[#F5F2EB]">
-                                  {metric.trend}
-                                </span>
-                              </div>
-                              <span className="font-sans text-[11px] text-[#77766F] dark:text-[#9E9C94] mt-1 font-medium">
-                                {metric.label}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
+                {/* Left 5 Columns: Editorial Spec Sheet (Zero Truncation) */}
+                <div className="lg:col-span-5 flex flex-col justify-between space-y-6 order-2 lg:order-1">
+                  <div>
+                    <div className="micro-label text-[#C9241B] mb-2">
+                      {project.number}
                     </div>
 
-                    <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-mono">
-                      <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#242421] text-[#F5F2EB] dark:bg-[#F5F2EB] dark:text-[#242421] font-spartan font-bold uppercase tracking-wider rounded-xs group-hover:opacity-90 transition-opacity">
-                        <span>Read Case Study</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
+                    <h3 className="font-display text-3xl lg:text-4xl font-bold tracking-[-0.03em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-[1.02] mb-3.5">
+                      {displayTitle}
+                    </h3>
 
-                      {hasSubstack && (
-                        <a
-                          href={SOCIAL_LINKS.substack}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#242421] dark:border-[#F5F2EB] hover:bg-[#242421] hover:text-[#F5F2EB] dark:hover:bg-[#F5F2EB] dark:hover:text-[#242421] text-[#242421] dark:text-[#F5F2EB] font-spartan font-bold uppercase tracking-wider rounded-xs transition-colors"
-                          aria-label="Read The Trace on Substack (opens in new tab)"
-                        >
-                          <SubstackIcon className="w-3.5 h-3.5" />
-                          <span>Read on Substack</span>
-                        </a>
-                      )}
-                    </div>
+                    <p className="font-sans text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                      {project.hook}
+                    </p>
                   </div>
 
-                  {/* Column 2: Scrolling Media Container with Proper Aspect Alignment */}
-                  <div className="lg:col-span-7 flex justify-center lg:justify-end">
-                    <div
-                      className={`w-full overflow-hidden bg-[#242421]/5 dark:bg-[#F5F2EB]/5 border border-[#D8D2C7] dark:border-[#383632] relative group rounded-xs ${
-                        project.aspectRatio === 'portrait'
-                          ? 'max-w-lg'
-                          : project.aspectRatio === 'monograph' || project.aspectRatio === 'square'
-                          ? 'max-w-md'
-                          : 'w-full'
-                      }`}
-                    >
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className={`w-full object-cover object-top filter contrast-105 transition-all duration-700 ease-out group-hover:scale-[1.02] ${
-                            project.aspectRatio === 'portrait'
-                              ? 'aspect-[4/5]'
-                              : project.aspectRatio === 'monograph' || project.aspectRatio === 'square'
-                              ? 'aspect-square'
-                              : 'aspect-[16/9]'
-                          }`}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : (
-                        <div className="aspect-[16/9] flex items-center justify-center text-xs font-mono text-[#77766F] dark:text-[#9E9C94]">
-                          [Curated Project Monograph]
-                        </div>
-                      )}
+                  {/* Clean 3-Column Metrics Bar (No Overflow Ellipsis Clipping) */}
+                  {project.metrics && project.metrics.length > 0 && (
+                    <div className="grid grid-cols-3 gap-3 sm:gap-4 py-4 border-y border-[var(--border-hairline)]">
+                      {project.metrics.map((metric, mIdx) => {
+                        const cleanLabel =
+                          CONCISE_METRIC_LABELS[metric.label] || metric.label.toUpperCase();
+                        return (
+                          <div key={mIdx}>
+                            <div className="font-display text-xl sm:text-2xl font-bold text-[#C9241B] leading-none">
+                              {metric.value} {metric.trend}
+                            </div>
+                            <div className="font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)] mt-1.5 leading-snug">
+                              {cleanLabel}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
+                  )}
+
+                  {/* Action Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <span className="micro-label text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
+                      READ CASE STUDY →
+                    </span>
+
+                    {hasSubstack && (
+                      <a
+                        href={SOCIAL_LINKS.substack}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="micro-label text-[var(--text-muted)] hover:text-[#C9241B] border-b border-transparent hover:border-[#C9241B] transition-colors"
+                      >
+                        SUBSTACK ↗
+                      </a>
+                    )}
                   </div>
                 </div>
-              </motion.article>
+
+                {/* Right 7 Columns: Unified Gallery Plate with Difference "VIEW" Cursor */}
+                <div
+                  data-cursor="view"
+                  className="lg:col-span-7 order-1 lg:order-2"
+                >
+                  <div
+                    className={`relative w-full aspect-[16/10] overflow-hidden border border-[var(--border-hairline)] ${
+                      isVeeGroup
+                        ? 'bg-[#0A1647]'
+                        : isTheTrace
+                        ? 'bg-[#640B0B]'
+                        : 'bg-[#111111]'
+                    }`}
+                  >
+                    {isVeeGroup ? (
+                      <div className="relative w-full h-full bg-[#0A1647] flex items-center justify-center p-6">
+                        <div className="w-full h-full flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                          <img
+                            src={project.image}
+                            alt={displayTitle}
+                            className="max-h-full max-w-full object-contain mix-blend-lighten"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    ) : isTheTrace ? (
+                      <div className="relative w-full h-full bg-[#640B0B] flex items-center justify-center">
+                        <div className="h-full aspect-square overflow-hidden flex items-center justify-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                          <img
+                            src={project.image}
+                            alt={displayTitle}
+                            className="w-full h-full object-cover scale-[1.16]"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    ) : isRomanXII ? (
+                      <img
+                        src={project.image}
+                        alt={displayTitle}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : isShree ? (
+                      <div className="w-full h-full bg-[#111111] text-[#FAFAFA] p-6 sm:p-9 flex flex-col justify-between transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
+                        <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+                          <span className="micro-label text-[#FAFAFA]/75">
+                            @HEYY.SIRRRIIII
+                          </span>
+                          <span className="micro-label text-[#C9241B]">
+                            CREATOR PLAYBOOK
+                          </span>
+                        </div>
+
+                        <div className="my-auto py-3">
+                          <div className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[#FAFAFA] leading-tight mb-2">
+                            Girl Economics{' '}
+                            <em className="font-serif italic font-normal text-[#C9241B]">
+                              4-Pillar System
+                            </em>
+                          </div>
+                          <p className="font-sans text-xs sm:text-sm text-[#A1A1AA] leading-relaxed max-w-lg">
+                            Peer lens for 17–25 Indian women • Brand-safe D2C sponsorships
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-3 pt-3.5 border-t border-white/15 micro-label text-[#FAFAFA]/85">
+                          <span>1.4M VIEWS (90D)</span>
+                          <span className="text-center">15-REEL SLATE</span>
+                          <span className="text-right">5 VERTICALS</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={displayTitle}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

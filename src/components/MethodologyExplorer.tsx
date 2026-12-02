@@ -103,7 +103,7 @@ export const MethodologyExplorer: React.FC<MethodologyExplorerProps> = ({ onSele
             <span aria-hidden="true">·</span>
             <span>Iterative Framework</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-stone-900 dark:text-stone-100 tracking-tight mb-6">
+          <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 dark:text-stone-100 tracking-tight mb-6">
             The 5-Stage Iterative Protocol
           </h2>
           <p className="text-stone-600 dark:text-stone-300 text-base sm:text-lg leading-relaxed">

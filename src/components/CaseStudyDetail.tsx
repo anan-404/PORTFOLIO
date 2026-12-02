@@ -202,7 +202,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
             <div className="text-xs font-mono uppercase tracking-widest text-stone-400 dark:text-stone-500">
               01 // The Problem Space & Tension Vectors
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100">
+            <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
               The Operational Challenge
             </h2>
             <p className="text-stone-700 dark:text-stone-300 text-base sm:text-lg leading-relaxed">
@@ -219,7 +219,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
               02 // The Iterative Design Thinking Protocol
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 mb-3">
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 mb-3">
                 Methodology in Practice
               </h2>
               <p className="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
@@ -303,7 +303,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
             <div className="text-xs font-mono uppercase tracking-widest text-stone-400 dark:text-stone-500">
               03 // Formative Prototype Evolution
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100">
+            <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100">
               Tracing the Iterative Delta
             </h2>
             <p className="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
@@ -320,7 +320,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
               04 // Visual Documentation & Primary Artifacts
             </div>
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 mb-2">
+              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-100 mb-2">
                 Curated Project Artifacts
               </h2>
               <p className="text-stone-600 dark:text-stone-300 text-sm leading-relaxed">

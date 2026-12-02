@@ -1,36 +1,205 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-spartan: "League Spartan", var(--font-sans);
-  --font-display: "League Spartan", var(--font-sans);
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-  --color-sand: #F5F2EB;
-  --color-charcoal: #242421;
-  --color-rust: #A34D3E;
-  --color-stone-line: #D8D2C7;
-  --color-muted: #77766F;
+  --font-mono: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
-:root {
-  color-scheme: light dark;
+/* ============================================================================
+   SWISS EDITORIAL DUAL-MODE SEMANTIC TOKENS
+   ============================================================================ */
+:root,
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg-gallery: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-charcoal: #111111;
+  --bg-concrete: #E4E3DF;
+  --bg-bone: #F4F2EE;
+  --text-ink: #111111;
+  --text-muted: #555555;
+  --border-hairline: rgba(17, 17, 17, 0.12);
+  --accent-crimson: #C9241B;
+  --accent-oxblood: #4E0000;
+  --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spin: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[data-theme="studio"] {
+  color-scheme: dark;
+  --bg-gallery: #0B0B0C;
+  --bg-surface: #141416;
+  --bg-charcoal: #080809;
+  --bg-concrete: #161618;
+  --bg-bone: #111113;
+  --text-ink: #FAFAFA;
+  --text-muted: #A1A1AA;
+  --border-hairline: rgba(250, 250, 250, 0.14);
+  --accent-crimson: #C9241B;
+  --accent-oxblood: #4E0000;
+}
+
+/* ============================================================================
+   STRICT 0px GEOMETRY (EXEMPT HARDWARE PILLS, LIQUID CURSOR & PORTAL ARCHES)
+   ============================================================================ */
+:where(*):not(.swiss-pill):not(.swiss-pill *):not(.liquid-cursor-el):not(.liquid-cursor-el *):not(.portal-arch) {
+  border-radius: 0px !important;
+}
+
+.swiss-pill,
+.swiss-pill-track,
+.swiss-pill-thumb,
+.liquid-cursor-circle {
+  border-radius: 9999px !important;
+}
+
+/* ============================================================================
+   BASE TYPOGRAPHY ("CULTURAL STRATEGIST" TRIAD)
+   ============================================================================ */
 html {
   font-family: var(--font-sans);
-  background-color: #F5F2EB;
-  color: #242421;
+  background-color: var(--bg-gallery);
+  color: var(--text-ink);
 }
 
-.dark html, html.dark {
-  background-color: #1D1C19;
-  color: #F5F2EB;
+body {
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: clip;
 }
 
-/* Custom editorial scrollbar */
+.micro-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+/* ============================================================================
+   DESKTOP LIQUID CURSOR NATIVE OVERRIDE
+   Only active when motionEnabled === true AND (pointer: fine)
+   ============================================================================ */
+@media (pointer: fine) {
+  html.liquid-cursor-active,
+  html.liquid-cursor-active *:not(input):not(textarea):not(select),
+  html.liquid-cursor-active body,
+  html.liquid-cursor-active a,
+  html.liquid-cursor-active button,
+  html.liquid-cursor-active [role="button"],
+  html.liquid-cursor-active [data-cursor],
+  html.liquid-cursor-active .index-row {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================================
+   MATTE CHARCOAL FILM GRAIN OVERLAY
+   ============================================================================ */
+.film-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.film-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.film-grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   SWISS CORNER-DOT CTA BUTTON (.dot-cta)
+   ============================================================================ */
+.dot-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.375rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--text-ink);
+  background-color: transparent;
+  border: 1px solid var(--border-hairline);
+  transition: border-color 260ms var(--ease-swiss), color 260ms var(--ease-swiss), background-color 260ms var(--ease-swiss);
+}
+
+.dot-cta .corner-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background-color: var(--text-ink);
+  pointer-events: none;
+  transition: transform 280ms var(--ease-swiss), background-color 240ms var(--ease-swiss);
+}
+
+.dot-cta .corner-dot-tl { top: -1.5px; left: -1.5px; }
+.dot-cta .corner-dot-tr { top: -1.5px; right: -1.5px; }
+.dot-cta .corner-dot-bl { bottom: -1.5px; left: -1.5px; }
+.dot-cta .corner-dot-br { bottom: -1.5px; right: -1.5px; }
+
+.dot-cta:hover {
+  border-color: var(--accent-crimson);
+  color: var(--accent-crimson);
+}
+
+.dot-cta:hover .corner-dot {
+  background-color: var(--accent-crimson);
+}
+
+.dot-cta:hover .corner-dot-tl { transform: translate(-3px, -3px); }
+.dot-cta:hover .corner-dot-tr { transform: translate(3px, -3px); }
+.dot-cta:hover .corner-dot-bl { transform: translate(-3px, 3px); }
+.dot-cta:hover .corner-dot-br { transform: translate(3px, 3px); }
+
+/* ============================================================================
+   VIEW TRANSITIONS API: RADIAL CIRCULAR ECLIPSE WIPE
+   ============================================================================ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: radialThemeWipe 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes radialThemeWipe {
+  from {
+    clip-path: circle(0px at var(--toggle-x, 95vw) var(--toggle-y, 95vh));
+  }
+  to {
+    clip-path: circle(var(--toggle-r, 150vmax) at var(--toggle-x, 95vw) var(--toggle-y, 95vh));
+  }
+}
+
+/* ============================================================================
+   SCROLLBAR, LENIS & BENTO LEFT-TO-RIGHT MARQUEE
+   ============================================================================ */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -41,60 +210,15 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 113, 108, 0.25);
-  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.32);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 113, 108, 0.45);
+  background: var(--accent-crimson);
 }
 
-/* Smooth reading line */
-.editorial-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-}
-
-.dark .editorial-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* Continuous Left-to-Right Scrolling Marquee for Credentials */
-@keyframes marquee-ltr {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee-ltr {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 45s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-ltr:hover {
-  animation-play-state: paused;
-}
-
-/* Hide scrollbar for clean horizontal ribbon */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Lenis Butter-smooth Inertia Scrolling */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -114,3 +238,31 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
+@keyframes swiss-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-swiss-pulse {
+  animation: swiss-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 56s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}

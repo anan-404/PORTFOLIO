@@ -1,8 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Lenis from 'lenis';
+import { ThemeMotionProvider, useThemeMotion } from './context/ThemeMotionContext.tsx';
+import { PortalProvider } from './components/PortalTransition.tsx';
+import { LiquidCursor } from './components/LiquidCursor.tsx';
+import { ThemeTogglePill } from './components/ThemeTogglePill.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { Hero } from './components/Hero.tsx';
+import { WorkflowPrinciplesBand } from './components/WorkflowPrinciplesBand.tsx';
 import { SelectedWorkSection } from './components/SelectedWorkSection.tsx';
+import { StrategyVaultSection } from './components/StrategyVaultSection.tsx';
 import { ProjectCaseStudyView } from './components/ProjectCaseStudyView.tsx';
 import { FieldNotesSection } from './components/FieldNotesSection.tsx';
 import { ArticleReadingView } from './components/ArticleReadingView.tsx';
@@ -14,16 +20,8 @@ import { WritingStudioView } from './components/WritingStudioView.tsx';
 import { SELECTED_PROJECTS, ProjectEntry } from './data/projects.ts';
 import { FIELD_NOTES_ARTICLES, Article } from './data/articles.ts';
 
-export default function App() {
-  // Theme state
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
+function PortfolioShell() {
+  const { motionEnabled } = useThemeMotion();
 
   // Articles state with localStorage caching for persistence across studio edits
   const [articles, setArticles] = useState<Article[]>(() => {
@@ -50,71 +48,67 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
-  // Sync dark theme on <html>
+  // Inertia momentum scrolling with Lenis (respects MOTION toggle)
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+    if (!motionEnabled) {
+      return;
     }
-  }, [darkMode]);
 
-  // Silky inertia momentum scrolling inspired by the reference video
-  useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.5,
     });
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     function raf(time: number) {
       lenis.raf(time);
       animationFrameId = requestAnimationFrame(raf);
     }
     animationFrameId = requestAnimationFrame(raf);
 
-    // Provide window reference for programmatic scrolls
-    (window as any).__lenis = lenis;
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       lenis.destroy();
-      delete (window as any).__lenis;
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
-  }, []);
+  }, [motionEnabled]);
 
-  const smoothScrollTo = useCallback((target: string | number) => {
-    const lenis = (window as any).__lenis;
-    if (typeof target === 'number') {
-      if (lenis) {
-        lenis.scrollTo(target, { duration: 1.2 });
-      } else {
-        window.scrollTo({ top: target, behavior: 'smooth' });
-      }
-      return;
-    }
+  const smoothScrollTo = useCallback(
+    (target: string | number) => {
+      const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+      const scrollBehavior: ScrollBehavior = motionEnabled ? 'smooth' : 'auto';
 
-    const el = document.getElementById(target);
-    if (el) {
-      if (lenis) {
-        lenis.scrollTo(el, { offset: -90, duration: 1.2 });
-      } else {
-        el.scrollIntoView({ behavior: 'smooth' });
+      if (typeof target === 'number') {
+        if (lenis && motionEnabled) {
+          lenis.scrollTo(target, { duration: 1.1 });
+        } else {
+          window.scrollTo({ top: target, behavior: scrollBehavior });
+        }
+        return;
       }
-    }
-  }, []);
+
+      const el = document.getElementById(target);
+      if (el) {
+        if (lenis && motionEnabled) {
+          lenis.scrollTo(el, { offset: -64, duration: 1.1 });
+        } else {
+          el.scrollIntoView({ behavior: scrollBehavior });
+        }
+      }
+    },
+    [motionEnabled]
+  );
 
   // Handle URL route resolution from both hash and pathname
   const resolveCurrentRoute = useCallback(() => {
     const hash = window.location.hash;
     const pathname = window.location.pathname;
 
-    // Check Studio
     if (hash === '#studio' || hash === '#/studio' || pathname === '/studio') {
       setCurrentRoute('/studio');
       setSelectedProject(null);
@@ -122,7 +116,6 @@ export default function App() {
       return;
     }
 
-    // Check Case Studies: #work/:slug or #/work/:slug or /work/:slug
     let projectSlug = '';
     if (hash.startsWith('#work/')) {
       projectSlug = hash.replace('#work/', '');
@@ -144,7 +137,6 @@ export default function App() {
       }
     }
 
-    // Check Field Notes Articles: #writing/:slug or #/writing/:slug or /writing/:slug
     let articleSlug = '';
     if (hash.startsWith('#writing/')) {
       articleSlug = hash.replace('#writing/', '');
@@ -166,26 +158,22 @@ export default function App() {
       }
     }
 
-    // Section jump on homepage
     if (hash && hash !== '#home' && hash !== '#' && !hash.includes('/')) {
       setSelectedProject(null);
       setSelectedArticle(null);
       setCurrentRoute(`/${hash}`);
       const sectionId = hash.replace('#', '');
-      setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
+      window.setTimeout(() => {
+        smoothScrollTo(sectionId);
+      }, 60);
       return;
     }
 
-    // Fallback to home
     setSelectedProject(null);
     setSelectedArticle(null);
     setCurrentRoute('/');
-  }, [articles]);
+  }, [articles, smoothScrollTo]);
 
-  // Hash & Popstate listener
   useEffect(() => {
     resolveCurrentRoute();
     window.addEventListener('hashchange', resolveCurrentRoute);
@@ -196,45 +184,38 @@ export default function App() {
     };
   }, [resolveCurrentRoute]);
 
-  // Project Selection Handler
   const handleSelectProject = (project: ProjectEntry) => {
     setSelectedProject(project);
     setSelectedArticle(null);
     setCurrentRoute(`/work/${project.slug}`);
     window.location.hash = `#work/${project.slug}`;
-    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // Article Selection Handler
   const handleSelectArticle = (article: Article) => {
     setSelectedArticle(article);
     setSelectedProject(null);
     setCurrentRoute(`/writing/${article.slug}`);
     window.location.hash = `#writing/${article.slug}`;
-    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // Back to Work
   const handleBackToWork = () => {
     setSelectedProject(null);
     setCurrentRoute('/#work');
     window.location.hash = '#work';
-    setTimeout(() => {
+    window.setTimeout(() => {
       smoothScrollTo('work');
     }, 60);
   };
 
-  // Back to Writing
   const handleBackToWriting = () => {
     setSelectedArticle(null);
     setCurrentRoute('/#writing');
     window.location.hash = '#writing';
-    setTimeout(() => {
+    window.setTimeout(() => {
       smoothScrollTo('writing');
     }, 60);
   };
 
-  // Central Navigation Handler (from Navbar & Links)
   const handleNavigate = (path: string) => {
     if (path === '/') {
       setSelectedProject(null);
@@ -261,7 +242,7 @@ export default function App() {
         setSelectedArticle(null);
         setCurrentRoute(path);
         window.location.hash = `#${targetId}`;
-        setTimeout(() => {
+        window.setTimeout(() => {
           smoothScrollTo(targetId);
         }, 80);
       } else {
@@ -271,17 +252,13 @@ export default function App() {
     }
   };
 
-  // Article saving from studio
   const handleSaveArticle = (savedArticle: Article) => {
     setArticles((prev) => {
       const existingIdx = prev.findIndex((a) => a.id === savedArticle.id);
-      let updated: Article[];
-      if (existingIdx >= 0) {
-        updated = [...prev];
-        updated[existingIdx] = savedArticle;
-      } else {
-        updated = [savedArticle, ...prev];
-      }
+      const updated =
+        existingIdx >= 0
+          ? prev.map((a, i) => (i === existingIdx ? savedArticle : a))
+          : [savedArticle, ...prev];
       try {
         localStorage.setItem('anand_field_notes', JSON.stringify(updated));
       } catch (err) {
@@ -291,7 +268,6 @@ export default function App() {
     });
   };
 
-  // Article deletion from studio
   const handleDeleteArticle = (id: string) => {
     setArticles((prev) => {
       const updated = prev.filter((a) => a.id !== id);
@@ -305,17 +281,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F2EB] text-[#242421] dark:bg-[#1D1C19] dark:text-[#F5F2EB] transition-colors duration-200 antialiased selection:bg-[#A34D3E]/20 selection:text-[#A34D3E]">
-      {/* Editorial Navigation */}
-      <Navbar
-        currentPath={currentRoute}
-        onNavigate={handleNavigate}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode(!darkMode)}
-      />
+    <div className="relative min-h-screen bg-[var(--bg-gallery)] text-[var(--text-ink)] antialiased selection:bg-[#C9241B] selection:text-[#FAFAFA]">
+      {/* Liquid Difference-Blend Cursor (Desktop pointer:fine + Motion enabled) */}
+      <LiquidCursor />
 
-      <main id="main-content">
-        {/* Dedicated Case Study View */}
+      {/* Sticky Swiss Navbar */}
+      <Navbar currentPath={currentRoute} onNavigate={handleNavigate} />
+
+      <main id="main-content" className="relative z-10">
         {selectedProject ? (
           <ProjectCaseStudyView
             project={selectedProject}
@@ -324,13 +297,11 @@ export default function App() {
             onSelectProject={handleSelectProject}
           />
         ) : selectedArticle ? (
-          /* Dedicated Article Reading View */
           <ArticleReadingView
             article={selectedArticle}
             onBackToWriting={handleBackToWriting}
           />
         ) : currentRoute === '/studio' ? (
-          /* Private Writing Studio View */
           <WritingStudioView
             articles={articles}
             onSaveArticle={handleSaveArticle}
@@ -338,37 +309,54 @@ export default function App() {
             onExitStudio={() => handleNavigate('/')}
           />
         ) : (
-          /* Primary Editorial Homepage */
           <>
-            {/* Hero Section */}
+            {/* 1. Gallery Ground: Pure Swiss Editorial Hero */}
             <Hero
               onExploreWork={() => handleNavigate('/#work')}
               onExploreWriting={() => handleNavigate('/#writing')}
+              onContact={() => handleNavigate('/#contact')}
             />
 
-            {/* About & Thinking Monograph */}
-            <AboutPhilosophy />
+            {/* 2. Matte Charcoal: Consolidated Workflow & Editorial Principles */}
+            <WorkflowPrinciplesBand />
 
-            {/* Selected Work Section */}
+            {/* 3. Gallery Ground: Selected Work */}
             <SelectedWorkSection onSelectProject={handleSelectProject} />
 
-            {/* Field Notes Section */}
+            {/* 4. Concrete Band: Strategy Vault Brutalist Crimson Index */}
+            <StrategyVaultSection />
+
+            {/* 5. Warm Bone Band: Writing & Essays */}
             <FieldNotesSection
               articles={articles}
               onSelectArticle={handleSelectArticle}
             />
 
-            {/* Credentials & Continued Learning Ribbon */}
+            {/* 6. Gallery Ground: About & Credentials */}
+            <AboutPhilosophy />
             <CredentialsSection />
 
-            {/* Editorial Contact & Inquiry Section */}
+            {/* 7. Matte Charcoal: Contact */}
             <ContactSection />
           </>
         )}
       </main>
 
-      {/* Colophon Footer */}
-      <Footer />
+      {/* Matte Charcoal Footer */}
+      <Footer onNavigate={handleNavigate} />
+
+      {/* Fixed Bottom-Right Radial Theme Toggle Pill */}
+      <ThemeTogglePill />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeMotionProvider>
+      <PortalProvider>
+        <PortfolioShell />
+      </PortalProvider>
+    </ThemeMotionProvider>
   );
 }

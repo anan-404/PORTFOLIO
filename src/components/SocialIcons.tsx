@@ -93,7 +93,7 @@ export const SocialLinkGroup: React.FC<SocialLinkGroupProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={item.label}
-              className="inline-flex items-center gap-2 text-[#77766F] hover:text-[#242421] dark:text-[#9E9C94] dark:hover:text-[#F5F2EB] transition-colors p-1 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#242421] dark:focus-visible:ring-[#F5F2EB]"
+              className="inline-flex items-center gap-2 text-[#5E5A52] hover:text-[#161513] dark:text-[#A39E93] dark:hover:text-[#F3EFE6] transition-colors p-1 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#161513] dark:focus-visible:ring-[#F3EFE6]"
             >
               {item.icon}
               {showLabels && <span className="text-xs font-mono">{item.name}</span>}
@@ -106,7 +106,7 @@ export const SocialLinkGroup: React.FC<SocialLinkGroupProps> = ({
         return (
           <span
             key={item.name}
-            className="inline-flex items-center gap-2 text-[#D8D2C7] dark:text-[#383632] p-1 cursor-default select-none"
+            className="inline-flex items-center gap-2 text-[#DDD7CA] dark:text-[#2A2926] p-1 cursor-default select-none"
             title={`${item.name} profile not currently linked`}
             aria-label={`${item.name} (unlinked)`}
           >

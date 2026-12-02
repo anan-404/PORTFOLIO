@@ -5,84 +5,135 @@ interface LogoProps {
   className?: string;
 }
 
-export const CredentialMiniLogo: React.FC<LogoProps> = ({ type, className = 'w-4 h-4' }) => {
+/**
+ * Current / Modern Original Brand Logos for Continued Learning & Skilling
+ */
+export const CredentialMiniLogo: React.FC<LogoProps> = ({ type, className = 'w-5 h-5' }) => {
   switch (type) {
     case 'google':
       return (
-        <span className="font-sans font-bold text-sm tracking-tight text-[#242421] dark:text-[#F5F2EB] select-none">
-          G
-        </span>
+        <svg viewBox="0 0 24 24" className={className} aria-label="Google">
+          <path
+            fill="#4285F4"
+            d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z"
+          />
+          <path
+            fill="#34A853"
+            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"
+          />
+          <path
+            fill="#EA4335"
+            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"
+          />
+        </svg>
+      );
+
+    case 'meta':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-label="Meta">
+          <defs>
+            <linearGradient id="meta-brand-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#0081FB" />
+              <stop offset="55%" stopColor="#0064E0" />
+              <stop offset="100%" stopColor="#00A6FF" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#meta-brand-grad)"
+            d="M16.92 5c-2.06 0-3.59 1.54-4.92 3.66C10.67 6.54 9.14 5 7.08 5 3.65 5 1 8.18 1 12.26c0 3.92 2.45 6.74 5.56 6.74 1.98 0 3.43-.96 5.44-4.18 2.01 3.22 3.46 4.18 5.44 4.18C20.55 19 23 16.18 23 12.26 23 8.18 20.35 5 16.92 5zm-10.2 11.45c-1.8 0-3.15-1.66-3.15-4.19 0-2.61 1.44-4.71 3.41-4.71 1.45 0 2.58 1.22 3.85 3.32l-.7 1.18c-1.38 2.34-2.16 4.4-3.41 4.4zm10.56 0c-1.25 0-2.03-2.06-3.41-4.4l-.7-1.18c1.27-2.1 2.4-3.32 3.85-3.32 1.97 0 3.41 2.1 3.41 4.71 0 2.53-1.35 4.19-3.15 4.19z"
+          />
+        </svg>
       );
 
     case 'hubspot':
       return (
-        <span className="font-sans font-bold text-[11px] tracking-tight text-[#242421] dark:text-[#F5F2EB] select-none">
-          HubSpot
-        </span>
+        <svg viewBox="0 0 24 24" className={className} aria-label="HubSpot">
+          <path
+            fill="#FF7A59"
+            d="M18.16 8.31V5.22a1.94 1.94 0 0 0 1.12-1.76 1.96 1.96 0 0 0-3.92 0c0 .75.43 1.4 1.05 1.73v3.13a5.28 5.28 0 0 0-2.46 1.16L6.96 4.02a2.28 2.28 0 0 0 .08-.58 2.3 2.3 0 1 0-2.3 2.3c.42 0 .8-.12 1.13-.32l6.9 5.38a5.34 5.34 0 0 0 .03 5.42l-2.06 2.06a1.7 1.7 0 0 0-.5-.08 1.76 1.76 0 1 0 1.76 1.76c0-.18-.03-.35-.08-.51l2.03-2.03a5.32 5.32 0 1 0 4.21-9.11zm-.84 8.05a2.73 2.73 0 1 1 0-5.46 2.73 2.73 0 0 1 0 5.46z"
+          />
+        </svg>
       );
 
     case 'linkedin':
       return (
-        <div className="flex items-center gap-1 select-none">
-          <span className="bg-[#242421] dark:bg-[#F5F2EB] text-[#F5F2EB] dark:text-[#242421] text-[9px] font-bold px-1 rounded-xs">
-            in
-          </span>
-          <span className="font-sans font-bold text-[10px] text-[#242421] dark:text-[#F5F2EB] tracking-tight">
-            Learning
-          </span>
-        </div>
+        <svg viewBox="0 0 24 24" className={className} aria-label="LinkedIn">
+          <path
+            fill="#0A66C2"
+            d="M22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+          />
+          <path
+            fill="#FFFFFF"
+            d="M7.119 20.452H3.555V9h3.564v11.452zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm15.115 13.019h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"
+          />
+        </svg>
       );
 
     case 'chatgpt':
       return (
-        <div className="flex items-center gap-1 select-none">
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor">
-            <path d="M22.28 9.82a6 6 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9 6.07 6.07 0 0 0-4.27 2.17 6 6 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 6 6 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9 6 6 0 0 0 3.99-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.5 4.5 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5zm-9.66-4.13a4.5 4.5 0 0 1-.53-3.01l.14.09 4.78 2.75a.8.8 0 0 0 .78 0l5.85-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.5 4.5 0 0 1 2.37-1.98v5.69a.8.8 0 0 0 .39.67l5.81 3.36-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1v-5.67a.8.8 0 0 0-.4-.67zm2.01-3.02l-.14-.09-4.77-2.78a.8.8 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.14l-2.02-1.17a.08.08 0 0 1-.04-.05V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.8.8 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" />
-          </svg>
-          <span className="font-sans font-bold text-[10px] tracking-tight">ChatGPT</span>
-        </div>
+        <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-label="OpenAI">
+          <path d="M22.28 9.82a6 6 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9 6.07 6.07 0 0 0-4.27 2.17 6 6 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 6 6 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9 6 6 0 0 0 3.99-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.5 4.5 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.5 4.5zm-9.66-4.13a4.5 4.5 0 0 1-.53-3.01l.14.09 4.78 2.75a.8.8 0 0 0 .78 0l5.85-3.37v2.33a.08.08 0 0 1-.03.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.5 4.5 0 0 1 2.37-1.98v5.69a.8.8 0 0 0 .39.67l5.81 3.36-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.87zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.5 4.5 0 0 1-.68 8.1v-5.67a.8.8 0 0 0-.4-.67zm2.01-3.02l-.14-.09-4.77-2.78a.8.8 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.14l-2.02-1.17a.08.08 0 0 1-.04-.05V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.8.8 0 0 0-.39.68zm1.1-2.37l2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" />
+        </svg>
       );
 
     case 'claude':
       return (
-        <div className="flex items-center gap-1 select-none">
-          <span className="text-[#D97706] font-bold text-xs">✳</span>
-          <span className="font-sans font-bold text-[10px] tracking-tight text-[#242421] dark:text-[#F5F2EB]">Claude</span>
-        </div>
-      );
-
-    case 'upgrad':
-      return (
-        <div className="flex items-center justify-center font-bold tracking-tight select-none">
-          <span className="text-[#E53935] text-[10.5px] font-sans">up</span>
-          <span className="text-[#242421] dark:text-[#F5F2EB] text-[10.5px] font-sans">Grad</span>
-        </div>
-      );
-
-    case 'skillindia':
-      return (
-        <span className="text-[9px] font-mono font-bold tracking-tight text-[#242421] dark:text-[#F5F2EB] uppercase select-none">
-          Skill India
-        </span>
-      );
-
-    case 'uniathena':
-      return (
-        <span className="text-[10px] font-sans font-bold tracking-tight text-[#242421] dark:text-[#F5F2EB] select-none">
-          UniAthena
-        </span>
+        <svg viewBox="0 0 24 24" className={className} aria-label="Claude AI">
+          <path
+            fill="#D97757"
+            d="M12 1.5l1.38 6.33 4.89-4.32-2.61 5.93 6.39-1.08-5.16 3.97 6.11 2.13-6.44.84 3.74 5.3-5.41-3.61.81 6.48-3.7-5.35-3.7 5.35.81-6.48-5.41 3.61 3.74-5.3-6.44-.84 6.11-2.13-5.16-3.97 6.39 1.08-2.61-5.93 4.89 4.32L12 1.5z"
+          />
+        </svg>
       );
 
     case 'semrush':
       return (
-        <span className="text-[10px] font-sans font-bold tracking-tight text-[#242421] dark:text-[#F5F2EB] select-none">
-          Semrush
-        </span>
+        <svg viewBox="0 0 24 24" className={className} aria-label="Semrush">
+          <path
+            fill="#FF642D"
+            d="M14.2 3.2c-4.3 0-7.9 2.7-9.2 6.5 2.1-1.3 4.7-1.6 7-.6 1.9.8 3.2 2.4 3.5 4.3.2 1.2-.1 2.4-.8 3.3-.6.8-1.6 1.2-2.6 1.1-1-.1-1.8-.8-2.1-1.7-.2-.7.1-1.5.7-1.9.4-.3 1-.3 1.4 0-.1-.9-.9-1.6-1.9-1.6-1.2 0-2.2 1-2.3 2.2-.2 1.9 1.1 3.7 3 4.1 2.5.5 5-.7 6.2-2.9 1.3 1.2 2.9 1.8 4.6 1.8 1 0 1.9-.2 2.7-.6-1.8-1.4-2.8-3.6-2.8-6 0-5-3.3-8.1-7.4-8.1z"
+          />
+          <circle cx="14.2" cy="11.8" r="2.1" fill="#FF642D" />
+        </svg>
+      );
+
+    case 'upgrad':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-label="upGrad">
+          <rect x="1.5" y="1.5" width="21" height="21" fill="#EE2C3C" />
+          <path
+            fill="#FFFFFF"
+            d="M7.5 7.5v5.8c0 2.2 1.4 3.7 3.6 3.7s3.6-1.5 3.6-3.7V7.5h-2.2v5.7c0 1.1-.6 1.7-1.4 1.7s-1.4-.6-1.4-1.7V7.5H7.5zM16.2 14.8h2.2v2.1h-2.2z"
+          />
+        </svg>
+      );
+
+    case 'skillindia':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-label="Skill India & Reliance">
+          <path fill="#FF9933" d="M3 5h18l-3 4H6L3 5z" />
+          <path fill="#00529B" d="M6 10.5h12l-2 3H8l-2-3z" />
+          <path fill="#138808" d="M8.5 15.5h7L12 20.5l-3.5-5z" />
+        </svg>
+      );
+
+    case 'uniathena':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-label="UniAthena">
+          <path
+            fill="#C9241B"
+            d="M12 2L2 6.5 12 11l10-4.5L12 2zm-6 7.8v6.2c0 2.4 2.7 4.5 6 4.5s6-2.1 6-4.5V9.8l-6 2.7-6-2.7z"
+          />
+        </svg>
       );
 
     default:
       return (
-        <div className="w-2.5 h-2.5 rounded-full bg-[#A34D3E] dark:bg-[#C76654]" />
+        <div className="w-2.5 h-2.5 bg-[#C9241B]" />
       );
   }
 };

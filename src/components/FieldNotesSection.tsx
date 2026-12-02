@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, Clock } from 'lucide-react';
-import { motion } from 'motion/react';
 import { FIELD_NOTES_ARTICLES, Article } from '../data/articles.ts';
+import { usePortal } from './PortalTransition.tsx';
 
 interface FieldNotesSectionProps {
   onSelectArticle: (article: Article) => void;
@@ -12,137 +11,132 @@ export const FieldNotesSection: React.FC<FieldNotesSectionProps> = ({
   onSelectArticle,
   articles = FIELD_NOTES_ARTICLES,
 }) => {
-  // Filter out any drafts and the jargony article requested for removal
-  const publishedArticles = articles.filter(
-    (a) => a.status === 'PUBLISHED' && a.id !== 'narrative-scaffolding-human-rights-journalism'
-  );
+  const { triggerPortal } = usePortal();
+  const publishedArticles = articles.filter((a) => a.status === 'PUBLISHED');
 
   const featured = publishedArticles[0];
   const recents = publishedArticles.slice(1);
 
-  return (
-    <section id="writing" className="py-14 md:py-20 border-b border-[#D8D2C7] dark:border-[#383632] scroll-mt-20">
-      <div className="max-w-[1600px] mx-auto px-6 sm:px-10 md:px-14 lg:px-20">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8"
-        >
-          <h2 className="font-spartan text-4xl sm:text-5xl md:text-6xl font-black text-[#242421] dark:text-[#F5F2EB] tracking-tight uppercase leading-none">
-            ARTICLE
-          </h2>
-        </motion.div>
+  const handleOpenArticle = (article: Article) => {
+    triggerPortal(article.headline, () => onSelectArticle(article), 'ESSAY');
+  };
 
-        {/* Featured Article Spotlight */}
-        {featured && (
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-12"
+  return (
+    <section
+      id="writing"
+      className="relative z-10 py-20 md:py-28 bg-[var(--bg-gallery)] border-b border-[var(--border-hairline)] scroll-mt-16"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
+        {/* Clean Section Header */}
+        <div className="pb-6 mb-12 border-b border-[var(--border-hairline)]">
+          <h2
+            className="font-display font-bold text-[var(--text-ink)]"
+            style={{
+              fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
+              lineHeight: 0.94,
+              letterSpacing: '-0.035em',
+            }}
           >
-            <div className="text-xs font-mono uppercase tracking-widest text-[#242421] dark:text-[#F5F2EB] mb-2.5 font-bold">
-              Featured Inscription
+            <em className="font-serif italic font-normal text-[#C9241B]">
+              Writing
+            </em>
+          </h2>
+        </div>
+
+        {/* Featured Essay Block (0px Surface with Left 3px Crimson Accent Edge) */}
+        {featured && (
+          <div className="mb-14">
+            <div className="micro-label text-[var(--text-muted)] mb-3">
+              FEATURED ESSAY
             </div>
             <article
-              onClick={() => onSelectArticle(featured)}
-              className="p-7 sm:p-10 border border-[#D8D2C7] dark:border-[#383632] bg-white/40 dark:bg-[#242421]/30 hover:border-[#242421] dark:hover:border-[#F5F2EB] transition-colors cursor-pointer group"
+              onClick={() => handleOpenArticle(featured)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleOpenArticle(featured);
+                }
+              }}
               tabIndex={0}
               role="button"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') onSelectArticle(featured);
-              }}
               aria-label={`Read featured essay: ${featured.title}`}
+              className="group cursor-pointer bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] p-7 sm:p-10 hover:border-[var(--text-ink)] hover:border-l-[#C9241B] transition-colors focus-visible:outline-2 focus-visible:outline-[#C9241B]"
             >
-              <div className="flex items-center gap-3 text-xs font-mono text-[#77766F] dark:text-[#9E9C94] mb-3">
-                <span>{featured.category}</span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {featured.readingTimeMinutes} min read
-                </span>
+              <div className="flex flex-wrap items-center gap-3 micro-label text-[var(--text-muted)] mb-4">
+                <span className="text-[#C9241B]">{featured.category}</span>
+                <span>/</span>
+                <span>{featured.readingTimeMinutes} MIN READ</span>
+                <span>/</span>
+                <span>BY {featured.author.toUpperCase()}</span>
               </div>
 
-              <h3 className="font-spartan text-3xl sm:text-4xl md:text-5xl font-bold text-[#242421] dark:text-[#F5F2EB] group-hover:opacity-80 transition-opacity tracking-tight leading-tight mb-3 uppercase">
+              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-[1.04] mb-4 max-w-4xl">
                 {featured.headline}
               </h3>
 
-              <p className="font-sans text-base sm:text-lg text-[#242421]/80 dark:text-[#F5F2EB]/80 leading-relaxed font-light mb-6 max-w-3xl">
+              <p className="font-sans text-base sm:text-lg text-[var(--text-muted)] leading-relaxed mb-6 max-w-3xl">
                 {featured.subtitle}
               </p>
 
               {featured.pullQuote && (
-                <div className="p-5 mb-6 border-l-2 border-[#242421] dark:border-[#F5F2EB] bg-[#242421]/5 dark:bg-[#F5F2EB]/5 font-serif italic text-base sm:text-lg text-[#242421] dark:text-[#F5F2EB]">
+                <blockquote className="p-5 mb-6 border-l-2 border-[#C9241B] bg-[var(--bg-gallery)] font-serif italic text-lg sm:text-xl text-[var(--text-ink)]">
                   &ldquo;{featured.pullQuote}&rdquo;
-                </div>
+                </blockquote>
               )}
 
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#77766F] dark:text-[#9E9C94]">Author: {featured.author}</span>
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#242421] dark:text-[#F5F2EB] group-hover:translate-x-1 transition-transform">
-                  <span>Read Full Essay</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+              <div className="pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between micro-label">
+                <span className="text-[var(--text-muted)]">{featured.publishedAt}</span>
+                <span className="text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
+                  READ FULL ESSAY ↗
                 </span>
               </div>
             </article>
-          </motion.div>
+          </div>
         )}
 
-        {/* Recent Articles Grid */}
-        <div className="space-y-4">
-          <div className="text-xs font-mono uppercase tracking-widest text-[#77766F] dark:text-[#9E9C94] mb-4">
-            Recent Inquiries & Archive ({recents.length})
-          </div>
+        {/* Remaining Essays in Clean Full-Width Hairline Rows */}
+        {recents.length > 0 && (
+          <div>
+            <div className="border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+              {recents.map((article) => (
+                <article
+                  key={article.id}
+                  onClick={() => handleOpenArticle(article)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenArticle(article);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Read article: ${article.title}`}
+                  className="py-7 group cursor-pointer flex flex-col md:flex-row md:items-end justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#C9241B]"
+                >
+                  <div className="max-w-3xl">
+                    <div className="flex items-center gap-3 micro-label text-[var(--text-muted)] mb-2">
+                      <span className="text-[#C9241B]">{article.category}</span>
+                      <span>/</span>
+                      <span>{article.readingTimeMinutes} MIN READ</span>
+                    </div>
 
-          <div className="divide-y divide-[#D8D2C7]/60 dark:divide-[#383632]/60 border-y border-[#D8D2C7] dark:border-[#383632]">
-            {recents.map((article, index) => (
-              <motion.article
-                key={article.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                onClick={() => onSelectArticle(article)}
-                className="py-6 group cursor-pointer flex flex-col md:flex-row md:items-baseline justify-between gap-4"
-                tabIndex={0}
-                role="button"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') onSelectArticle(article);
-                }}
-                aria-label={`Read article: ${article.title}`}
-              >
-                <div className="max-w-3xl">
-                  <div className="flex items-center gap-3 text-xs font-mono text-[#77766F] dark:text-[#9E9C94] mb-1.5">
-                    <span className="font-semibold text-[#242421] dark:text-[#F5F2EB]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{article.readingTimeMinutes} min</span>
+                    <h4 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-tight mb-1.5">
+                      {article.title}
+                    </h4>
+
+                    <p className="font-sans text-sm sm:text-base text-[var(--text-muted)]">
+                      {article.subtitle}
+                    </p>
                   </div>
 
-                  <h4 className="font-spartan text-2xl sm:text-3xl font-bold text-[#242421] dark:text-[#F5F2EB] group-hover:opacity-80 transition-opacity tracking-tight leading-snug mb-1.5 uppercase">
-                    {article.title}
-                  </h4>
-
-                  <p className="font-sans text-sm sm:text-base text-[#242421]/75 dark:text-[#F5F2EB]/75 font-light leading-relaxed line-clamp-2">
-                    {article.subtitle}
-                  </p>
-                </div>
-
-                <div className="shrink-0 text-xs font-mono text-[#242421] dark:text-[#F5F2EB] inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  <span>Read</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </div>
-              </motion.article>
-            ))}
+                  <div className="shrink-0 micro-label text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
+                    READ ↗
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

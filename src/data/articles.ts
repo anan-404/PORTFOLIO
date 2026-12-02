@@ -4,7 +4,7 @@ export interface Article {
   title: string;
   headline: string;
   subtitle: string;
-  category: 'BRAND ARCHITECTURE' | 'EDITORIAL STORYTELLING' | 'CONTENT STRATEGY' | 'CULTURE & BEHAVIOUR';
+  category: 'BRAND STRATEGY' | 'EDITORIAL STORYTELLING' | 'CONTENT STRATEGY' | 'CULTURE & BEHAVIOUR';
   publishedAt: string;
   readingTimeMinutes: number;
   coverImageUrl?: string;
@@ -24,7 +24,7 @@ export const FIELD_NOTES_ARTICLES: Article[] = [
     title: 'What is Branding in 2026? What I’ve Learned Over 2 Years of Trying to Figure It Out.',
     headline: 'What is Branding in 2026? What I’ve Learned Over 2 Years of Trying to Figure It Out.',
     subtitle: 'Why a strong brand goes far beyond a pretty visual identity—from positioning and brand personality to archetypes, the brand ladder, and earning real trust in an AI-saturated market.',
-    category: 'BRAND ARCHITECTURE',
+    category: 'BRAND STRATEGY',
     publishedAt: 'November 20, 2026',
     readingTimeMinutes: 6,
     author: 'Anand',
@@ -164,7 +164,7 @@ If these past two years have taught me anything, it's that building a brand isn'
     title: 'The Fallacy of Frictionless Brand Strategy',
     headline: 'The Fallacy of Frictionless Brand Strategy',
     subtitle: 'Why the relentless pursuit of cognitive ease is hollowing out brand affinity and eroding commercial distinctiveness.',
-    category: 'BRAND ARCHITECTURE',
+    category: 'BRAND STRATEGY',
     publishedAt: 'October 14, 2024',
     readingTimeMinutes: 5,
     author: 'Anand',
@@ -202,9 +202,9 @@ If your brand stands for something defensible, do not fear asking your audience 
   {
     id: 'narrative-scaffolding-human-rights-journalism',
     slug: 'narrative-scaffolding-human-rights-journalism',
-    title: 'Narrative Scaffolding in Human Rights Journalism',
-    headline: 'Narrative Scaffolding in Human Rights Journalism',
-    subtitle: 'Structuring complex investigative reportage to resist digital amnesia and honor subject dignity.',
+    title: 'Structuring Human Rights Journalism',
+    headline: 'Structuring Human Rights Journalism',
+    subtitle: 'Writing investigative reporting to resist short-lived outrage and honor subject dignity.',
     category: 'EDITORIAL STORYTELLING',
     publishedAt: 'August 28, 2024',
     readingTimeMinutes: 7,
@@ -212,28 +212,28 @@ If your brand stands for something defensible, do not fear asking your audience 
     pullQuote: 'When documenting human vulnerability, ethical distance is not indifference; it is the discipline of refusing to exploit trauma for fleeting algorithmic reach.',
     tags: ['Human Rights', 'Editorial Writing', 'Investigative Media'],
     status: 'PUBLISHED',
-    seoTitle: 'Narrative Scaffolding in Human Rights Journalism — Anand',
-    seoDescription: 'An exploration of architectural principles for sustainable, ethical human rights storytelling and long-form investigative prose.',
+    seoTitle: 'Structuring Human Rights Journalism — Anand',
+    seoDescription: 'How to write ethical, lasting human rights storytelling and long-form investigative reporting.',
     body: `### The Crisis of Ephemeral Outrage
 
-The algorithmic distribution of human rights storytelling suffers from an acute systemic vulnerability: it treats systemic state violence, displacement, and institutional failure as fleeting pulses of outrage.
+The algorithmic distribution of human rights storytelling suffers from a basic flaw: it treats systemic state violence, displacement, and institutional failure as fleeting pulses of outrage.
 
-A crisis occurs; content creators produce fast, emotionally charged video reels; social media feeds surge with indignation for forty-eight hours; then the algorithm rotates to the next spectacle. The underlying legal, economic, and human realities remain unresolved.
+A crisis occurs; creators produce fast, emotionally charged video reels; social feeds surge with anger for forty-eight hours; then the algorithm rotates to the next spectacle. The underlying legal, economic, and human realities remain unresolved.
 
-For writers and researchers dedicated to humanitarian documentation, the challenge is not generating attention—it is engineering **durability**.
+For writers and researchers dedicated to humanitarian documentation, the challenge is not getting attention—it is building **durability**.
 
-### The Three Scaffolds of Investigative Storytelling
+### The Three Foundations of Investigative Storytelling
 
-To build an editorial vehicle capable of surviving the twenty-four-hour news cycle, stories must be constructed upon three architectural pillars:
+To build editorial work that outlasts a twenty-four-hour news cycle, stories need three clear foundations:
 
 1. **Systemic Context Over Personal Melodrama**:
-   Focusing exclusively on individual pathos can inadvertently absolve the institutional machinery responsible for the harm. An effective investigative monograph links personal testimony directly to administrative statutes, budgetary allocations, and corporate supply chains.
+   Focusing exclusively on individual pathos can let the institutions responsible for the harm off the hook. An effective investigative report links personal testimony directly to administrative statutes, budgets, and supply chains.
 
-2. **Ethical Provenance and Source Sovereignty**:
-   Subjects of humanitarian distress should never be treated as decorative background actors in an author's personal essay. Quotations must preserve linguistic cadence, transcripts must be verifiable, and subjects must have clarity regarding how their testimony will be preserved.
+2. **Ethical Sourcing and Respect**:
+   Subjects of humanitarian distress should never be treated as decorative background characters in an author's personal essay. Quotations must preserve each speaker's voice, transcripts must be verifiable, and subjects must know how their words will be preserved.
 
-3. **Archival Typography and Document Formats**:
-   The medium dictates the perceived permanence of the truth. Reading a report in a disposable social carousel signals transience. Presenting that same report in a disciplined, typographic publication format—with footnotes, archival cross-references, and indexed dates—signals historical authority.
+3. **Clear Typography and Document Formats**:
+   The medium signals how permanent the truth feels. Reading a report in a disposable social carousel feels fleeting. Presenting that same report in a clean, typographic publication format—with sources, cross-references, and clear dates—carries historical weight.
 
 ### The Responsibility of the Editor
 
@@ -258,7 +258,7 @@ Editorial writing is fundamentally an act of stewardship. In a culture saturated
 
 Every year, enterprise B2B organizations spend millions producing PDFs that are downloaded once, skimmed for ten seconds, and promptly discarded. The internal marketing meetings blame "short executive attention spans" and propose converting the next whitepaper into an infographic or a TikTok video.
 
-This diagnosis is fundamentally incorrect.
+This assumption is completely wrong.
 
 Enterprise decision-makers—CEOs, Chief Technology Officers, institutional portfolio managers—regularly read four-hundred-page regulatory filings, eight-hundred-page technical blueprints, and dense academic journals. Their attention spans are not broken.
 

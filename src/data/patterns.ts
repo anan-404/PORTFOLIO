@@ -15,7 +15,7 @@ export const DESIGN_PATTERNS: DesignPattern[] = [
     title: 'Peripheral Awareness & Cognitive Offloading',
     category: 'Cognitive',
     principle: 'High-stakes tools must respect human working memory limits (Miller’s 7±2 law). Critical state should be perceivable in the user’s peripheral vision without requiring focal fixation.',
-    whenToUse: 'Acoustic engineering consoles, trading floors, clinical diagnostic cockpits.',
+    whenToUse: 'Acoustic engineering consoles, trading floors, clinical monitoring screens.',
     iterativeImpact: 'Reduces mental fatigue by 35–45% during continuous 8-hour operator shifts.',
     caseStudyRefId: 'aura-os'
   },

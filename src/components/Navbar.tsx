@@ -1,157 +1,141 @@
-import React, { useEffect, useState } from 'react';
-import { Sun, Moon, ArrowLeft, Lock } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface NavbarProps {
   currentPath: string;
   onNavigate: (path: string) => void;
-  darkMode: boolean;
-  onToggleDarkMode: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  currentPath,
-  onNavigate,
-  darkMode,
-  onToggleDarkMode,
-}) => {
-  const [scrolled, setScrolled] = useState(false);
+export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [spinAngle, setSpinAngle] = useState(0);
+  const { theme, motionEnabled } = useThemeMotion();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const handleLogoEnter = () => {
+    if (motionEnabled) {
+      setSpinAngle((prev) => prev + 360);
+    }
+  };
 
-  const isCaseStudy = currentPath.startsWith('/work/');
-  const isArticle = currentPath.startsWith('/writing/');
-  const isStudio = currentPath === '/studio';
+  const handleNavClick = (path: string) => {
+    setMobileMenuOpen(false);
+    onNavigate(path);
+  };
+
+  const navLinks = [
+    { label: 'WORK', path: '/#work', active: currentPath.startsWith('/work') },
+    { label: 'WRITING', path: '/#writing', active: currentPath.startsWith('/writing') },
+    { label: 'ABOUT', path: '/#about', active: false },
+  ];
+
+  const isStudio = theme === 'studio';
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#F5F2EB]/92 dark:bg-[#1D1C19]/92 backdrop-blur-md border-b border-[#D8D2C7]/60 dark:border-[#383632]/60 py-3.5 shadow-2xs'
-          : 'bg-[#F5F2EB]/70 dark:bg-[#1D1C19]/70 backdrop-blur-xs border-b border-transparent py-5'
-      }`}
-    >
-      <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 md:px-14 lg:px-20 flex items-center justify-between gap-6">
-        {/* Zone 1: Clean Typographic Monogram "a." (no circle, no extra text) */}
-        <div className="flex items-center gap-3">
-          {isCaseStudy || isArticle || isStudio ? (
-            <button
-              onClick={() => onNavigate('/')}
-              className="group flex items-center gap-2 text-[#242421] dark:text-[#F5F2EB] hover:opacity-75 transition-opacity cursor-pointer focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#242421]"
-              aria-label="Return to Anand portfolio homepage"
-            >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-              <span className="font-serif italic text-2xl font-normal tracking-tight">a.</span>
-              <span className="sr-only">Anand</span>
-              <span className="text-xs font-mono text-[#77766F] dark:text-[#9E9C94] hidden sm:inline ml-1">
-                / Index
-              </span>
-            </button>
-          ) : (
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
+    <header className="sticky top-0 z-40 h-16 bg-[var(--bg-gallery)]/95 backdrop-blur-sm border-b border-[var(--border-hairline)] transition-colors duration-200">
+      <div className="w-full max-w-7xl mx-auto h-full px-6 sm:px-8 md:px-12 flex items-center justify-between gap-6">
+        {/* Left: Engraved Metallic "A" Mark with 360deg hover spin */}
+        <div className="flex items-center [perspective:600px]">
+          <button
+            type="button"
+            onClick={() => handleNavClick('/')}
+            onMouseEnter={handleLogoEnter}
+            data-cursor="expand"
+            className="flex items-center cursor-pointer focus-visible:outline-hidden group"
+            aria-label="Anand Gupta — Return Home"
+          >
+            <motion.img
+              src="/logo-a.png"
+              alt="Anand Gupta Monogram"
+              animate={{ rotateY: motionEnabled ? spinAngle : 0 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                filter: isStudio
+                  ? 'brightness(1.3) contrast(1.08) drop-shadow(0 0 8px rgba(250, 250, 250, 0.25))'
+                  : 'contrast(1.05) drop-shadow(0 1px 4px rgba(17, 17, 17, 0.18))',
               }}
-              className="text-[#242421] dark:text-[#F5F2EB] hover:opacity-75 transition-opacity focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#242421]"
-              aria-label="Anand - Home"
-            >
-              <span className="font-serif italic text-2xl sm:text-3xl font-normal tracking-tight inline-block select-none">
-                a.
-              </span>
-              <span className="sr-only">Anand</span>
-            </a>
-          )}
+              className="h-10 w-auto object-contain will-change-transform select-none"
+              draggable={false}
+            />
+          </button>
         </div>
 
-        {/* Zone 2: Clean Navigation Links (no numbers) */}
-        <nav
-          className="hidden md:flex items-center gap-7 text-xs font-sans font-medium uppercase tracking-wider text-[#77766F] dark:text-[#9E9C94]"
-          aria-label="Main navigation"
-        >
-          <button
-            onClick={() => onNavigate('/#about')}
-            className={`hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/#about' ? 'text-[#242421] dark:text-[#F5F2EB] font-semibold' : ''
-            }`}
-          >
-            About
-          </button>
-
-          <button
-            onClick={() => onNavigate('/#thinking')}
-            className={`hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/#thinking' ? 'text-[#242421] dark:text-[#F5F2EB] font-semibold' : ''
-            }`}
-          >
-            Thinking
-          </button>
-
-          <button
-            onClick={() => onNavigate('/#work')}
-            className={`hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/#work' || currentPath.startsWith('/work/') ? 'text-[#242421] dark:text-[#F5F2EB] font-semibold' : ''
-            }`}
-          >
-            Work
-          </button>
-
-          <button
-            onClick={() => onNavigate('/#writing')}
-            className={`hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap ${
-              currentPath === '/#writing' || currentPath.startsWith('/writing/') ? 'text-[#242421] dark:text-[#F5F2EB] font-semibold' : ''
-            }`}
-          >
-            Article
-          </button>
-
-          <button
-            onClick={() => onNavigate('/#credentials')}
-            className="hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Credentials
-          </button>
-
-          <button
-            onClick={() => onNavigate('/#contact')}
-            className="hover:text-[#242421] dark:hover:text-[#F5F2EB] transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Contact
-          </button>
+        {/* Center: DM Sans Micro-Label Navigation Links with sliding hairline underline */}
+        <nav className="hidden md:flex items-center gap-10" aria-label="Primary Navigation">
+          {navLinks.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => handleNavClick(item.path)}
+              className={`group relative micro-label py-1 cursor-pointer transition-colors ${
+                item.active
+                  ? 'text-[#C9241B]'
+                  : 'text-[var(--text-ink)] hover:text-[#C9241B]'
+              }`}
+            >
+              <span>{item.label}</span>
+              <span
+                className={`absolute left-0 right-0 bottom-0 h-[1px] bg-[#C9241B] origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  item.active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          ))}
         </nav>
 
-        {/* Zone 3: Studio Link + Dark Mode Switch */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: LET'S TALK Anchor */}
+        <div className="hidden md:flex items-center gap-6">
           <button
-            onClick={() => onNavigate('/studio')}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded transition-colors cursor-pointer border ${
-              isStudio
-                ? 'bg-[#242421] text-[#F5F2EB] border-[#242421] dark:bg-[#F5F2EB] dark:text-[#242421] dark:border-[#F5F2EB]'
-                : 'text-[#77766F] dark:text-[#9E9C94] border-[#D8D2C7] dark:border-[#383632] hover:text-[#242421] dark:hover:text-[#F5F2EB]'
-            }`}
-            title="Private Writing Studio (CMS)"
-            aria-label="Private Writing Studio"
+            type="button"
+            onClick={() => handleNavClick('/#contact')}
+            className="group relative font-sans text-xs font-bold uppercase tracking-[0.1em] text-[var(--text-ink)] hover:text-[#C9241B] transition-colors py-1 cursor-pointer"
           >
-            <Lock className="w-3 h-3" />
-            <span className="hidden sm:inline">Studio</span>
+            <span>LET&apos;S TALK</span>
+            <span
+              className="absolute left-0 right-0 bottom-0 h-[1px] bg-[#C9241B] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              aria-hidden="true"
+            />
           </button>
+        </div>
 
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-3">
           <button
-            onClick={onToggleDarkMode}
-            className="p-2 text-[#77766F] dark:text-[#9E9C94] hover:text-[#242421] dark:hover:text-[#F5F2EB] hover:bg-[#D8D2C7]/30 dark:hover:bg-[#383632]/50 rounded transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#242421]"
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="p-2 border border-[var(--border-hairline)] text-[var(--text-ink)] hover:border-[#C9241B] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
           >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
+
+      {/* Sharp 0px Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-gallery)] px-6 py-6 flex flex-col gap-4">
+          {navLinks.map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => handleNavClick(item.path)}
+              className="text-left micro-label py-2 border-b border-[var(--border-hairline)] text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer"
+            >
+              {item.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => handleNavClick('/#contact')}
+            className="text-left micro-label font-bold py-2 text-[#C9241B] cursor-pointer"
+          >
+            LET&apos;S TALK →
+          </button>
+        </div>
+      )}
     </header>
   );
 };

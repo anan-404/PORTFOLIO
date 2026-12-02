@@ -1,101 +1,110 @@
 import React, { useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { SocialLinkGroup } from './SocialIcons.tsx';
+import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface HeroProps {
   onExploreWork: () => void;
-  onExploreWriting: () => void;
+  onExploreWriting?: () => void;
+  onContact: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onExploreWork }) => {
-  const heroRef = useRef<HTMLElement>(null);
+export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { motionEnabled } = useThemeMotion();
+
   const { scrollYProgress } = useScroll({
-    target: heroRef,
+    target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  // Smooth parallax & fade transition as user scrolls past the Hero
-  const y = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
 
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="pt-28 sm:pt-32 md:pt-36 pb-12 md:pb-16 overflow-hidden"
+      ref={sectionRef}
+      className="relative z-10 min-h-[calc(100vh-4rem)] flex flex-col justify-between pt-5 pb-0 border-b border-[var(--border-hairline)] bg-transparent overflow-x-clip"
     >
-      <motion.div
-        style={{ y, opacity }}
-        className="max-w-[1600px] mx-auto px-6 sm:px-10 md:px-14 lg:px-20"
-      >
-        <div>
-          {/* Greeting in DM Sans */}
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="font-sans text-sm sm:text-base font-normal text-[#77766F] dark:text-[#9E9C94] mb-2 block tracking-wide"
-          >
-            Hello, I am
-          </motion.span>
+      <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex-1 flex flex-col justify-between">
 
-          {/* Main Display Heading: Anand in League Spartan Bold & Blocky */}
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="font-spartan font-black text-7xl sm:text-8xl md:text-9xl lg:text-[9.5rem] xl:text-[11rem] tracking-tight text-[#242421] dark:text-[#F5F2EB] leading-[0.88] mb-5 select-none uppercase"
-          >
-            Anand
-          </motion.h1>
-
-          {/* Professional Descriptor in League Spartan */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs sm:text-sm md:text-base font-spartan tracking-widest text-[#242421] dark:text-[#F5F2EB] font-bold uppercase mb-6"
-          >
-            CONTENT STRATEGIST · WRITER
-          </motion.div>
-
-          {/* Core Introduction in DM Sans */}
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="font-sans text-lg sm:text-xl md:text-2xl text-[#242421]/90 dark:text-[#F5F2EB]/90 leading-relaxed font-light mb-8 max-w-4xl text-balance"
-          >
-            Content strategist who overthinks the small details so your audience doesn&apos;t have to. 
-            Turning research, audience insights, and messy brand goals into sharp, readable stories with purpose, personality, and zero corporate fluff.
-          </motion.p>
-
-          {/* Actions & Social Media Integration (all border lines removed per request) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap items-center gap-6 sm:gap-8 pt-2"
-          >
-            <button
-              onClick={onExploreWork}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 text-xs sm:text-sm font-spartan font-bold uppercase tracking-wider bg-[#242421] hover:bg-[#242421]/85 text-[#F5F2EB] dark:bg-[#F5F2EB] dark:hover:bg-[#F5F2EB]/85 dark:text-[#242421] rounded-xs transition-colors cursor-pointer shadow-xs"
+        {/* Center Asymmetric 12-Column Grid — Tight Above-the-Fold Composition */}
+        <div className="my-auto py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+          {/* Left (7 cols): Controlled Mixed-Case Bricolage Grotesque + Newsreader Italic Headline */}
+          <div className="lg:col-span-7">
+            <h1
+              className="font-display font-bold text-[var(--text-ink)] select-none"
+              style={{
+                fontSize: 'clamp(2.6rem, 4.7vw, 4.6rem)',
+                lineHeight: 0.98,
+                letterSpacing: '-0.035em',
+              }}
             >
-              <span>Selected Work</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </button>
+              Social strategy built for your{' '}
+              <em className="font-serif italic font-normal text-[#C9241B] pr-1">
+                Brand Goals
+              </em>{' '}
+              and{' '}
+              <em className="font-serif italic font-normal">
+                Lasting Trust.
+              </em>
+            </h1>
+          </div>
 
-            {/* Social Icons in Hero */}
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-spartan font-bold text-[#77766F] dark:text-[#9E9C94] uppercase tracking-wider">
-                Connect:
-              </span>
-              <SocialLinkGroup />
+          {/* Right (5 cols): Positioned Cleanly Alongside Headline (Zero Top-Right Void) */}
+          <div className="lg:col-span-5 flex flex-col items-start gap-6 lg:pb-1">
+            <p className="font-sans text-[19px] sm:text-[21px] leading-[1.35] font-normal text-[var(--text-ink)]">
+              I audit where your brand stands, align your guidelines with your content pillars, and build an organic presence that earns genuine retention and community.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-8">
+              <button
+                type="button"
+                onClick={onExploreWork}
+                className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
+              >
+                SEE THE WORK ↓
+              </button>
+
+              <button
+                type="button"
+                onClick={onContact}
+                className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[#C9241B] hover:underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                LET&apos;S CONNECT →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Edge-to-Edge Monumental Wordmark + Role Baseline */}
+      <div className="w-full overflow-hidden pt-2 sm:pt-3">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col md:flex-row md:items-end md:justify-between gap-3 md:gap-6">
+          <motion.div
+            style={
+              motionEnabled
+                ? { y: wordmarkY, scale: wordmarkScale, transformOrigin: 'bottom left' }
+                : undefined
+            }
+            className="font-display font-extrabold uppercase text-[var(--text-ink)] select-none will-change-transform"
+          >
+            <div
+              style={{
+                fontSize: 'clamp(4.2rem, 15.5vw, 13.5rem)',
+                lineHeight: 0.82,
+                letterSpacing: '-0.05em',
+              }}
+            >
+              ANAND
             </div>
           </motion.div>
+
+          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.015em] text-[var(--text-ink)] md:pb-3 md:text-right shrink-0">
+            CONTENT &amp; SOCIAL MEDIA STRATEGIST
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

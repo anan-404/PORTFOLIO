@@ -179,7 +179,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
             </button>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-3xl font-normal mb-3">
+          <h2 className="font-sans text-2xl sm:text-3xl font-bold mb-3">
             Administrator Gateway
           </h2>
 
@@ -237,7 +237,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
 
   // If AUTHENTICATED, show full writing studio
   return (
-    <div className="pt-28 md:pt-36 pb-32 max-w-[1600px] mx-auto px-6 sm:px-10 md:px-14 lg:px-20">
+    <div className="pt-28 md:pt-36 pb-32 max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
       {/* Studio Banner & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#D8D2C7] dark:border-[#383632] mb-10">
         <div className="flex items-center gap-3">
@@ -289,7 +289,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
         /* Article Editor & Live Preview */
         <div className="space-y-8 animate-in fade-in duration-200">
           <div className="flex items-center justify-between pb-4 border-b border-[#D8D2C7] dark:border-[#383632]">
-            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#242421] dark:text-[#F5F2EB]">
+            <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#242421] dark:text-[#F5F2EB]">
               {isCreatingNew ? 'Create New Field Note' : `Editing: ${editingArticle?.title}`}
             </h2>
 
@@ -330,7 +330,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
                     type="text"
                     value={formData.title || ''}
                     onChange={(e) => handleTitleChange(e.target.value)}
-                    placeholder="e.g. The Architecture of Moral Conviction"
+                    placeholder="e.g. Why Strong Brands Earn Trust"
                     className="w-full px-4 py-3 font-serif text-2xl bg-white dark:bg-[#242421] border border-[#D8D2C7] dark:border-[#383632] rounded-xs text-[#242421] dark:text-[#F5F2EB]"
                   />
                 </div>
@@ -412,7 +412,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
                     className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-[#242421] border border-[#D8D2C7] dark:border-[#383632] rounded-xs text-[#242421] dark:text-[#F5F2EB]"
                   >
                     <option value="CONTENT STRATEGY">CONTENT STRATEGY</option>
-                    <option value="BRAND ARCHITECTURE">BRAND ARCHITECTURE</option>
+                    <option value="BRAND STRATEGY">BRAND STRATEGY</option>
                     <option value="EDITORIAL STORYTELLING">EDITORIAL STORYTELLING</option>
                     <option value="CULTURE & BEHAVIOUR">CULTURE & BEHAVIOUR</option>
                   </select>
@@ -530,7 +530,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
         /* Article Table / Inventory */
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-3xl font-normal text-[#242421] dark:text-[#F5F2EB]">
+            <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#242421] dark:text-[#F5F2EB]">
               Articles & Manuscripts ({articles.length})
             </h2>
             <div className="text-xs font-mono text-[#77766F] dark:text-[#9E9C94]">
