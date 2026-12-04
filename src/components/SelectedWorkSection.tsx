@@ -1,86 +1,94 @@
-import React from 'react';
-import { SELECTED_PROJECTS, ProjectEntry } from '../data/projects.ts';
+import type { MouseEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { SELECTED_PROJECTS, type ProjectEntry } from '../data/projects.ts';
 import { usePortal } from './PortalTransition.tsx';
+import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface SelectedWorkSectionProps {
   onSelectProject: (project: ProjectEntry) => void;
 }
 
 const DISPLAY_TITLES: Record<string, string> = {
-  'vee-group': 'Vee Group', 'the-trace': 'The Trace India',
-  'roman-xii': 'Roman XII', 'shree-girl-economics': 'Shree — Girl Economics',
-};
-const METRIC_LABELS: Record<string, string> = {
-  'Organic Reach': 'reach', 'Save & Share Rate': 'save & share',
-  'Inbound Inquiries': 'inbound leads', 'Completion Rate': 'completion',
-  'Subscriber Growth': 'subscribers', 'Avg. Read Time': 'read time',
-  'MoM Views (7.4K → 32K)': 'views', 'Non-Follower (+398% Discovery)': 'non-followers',
-  'Paid Ad Spend (100% Organic)': 'ad spend', '90d Views (18 Reels)': '90-day views',
-  'Accounts Reached': 'reached', '4-Pillar Launch Slate': 'launch slate',
+  'vee-group': 'Vee Group',
+  'the-trace': 'The Trace India',
+  'roman-xii': 'Roman XII',
+  'shree-girl-economics': 'Shree — Girl Economics',
+  'digital-experiences': 'Digital Experiences',
+  'personal-brand-systems': 'Personal Brand Systems',
 };
 
-export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({ onSelectProject }) => {
+export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProps) {
   const { triggerPortal } = usePortal();
-  const handleOpenProject = (project: ProjectEntry) => {
-    triggerPortal(DISPLAY_TITLES[project.id] || project.title,
-      () => onSelectProject(project), `CASE STUDY ${project.number}`);
-  };
+  const { motionEnabled } = useThemeMotion();
+
+  function openProject(event: MouseEvent<HTMLAnchorElement>, project: ProjectEntry, title: string) {
+    if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) {
+      onSelectProject(project);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    triggerPortal(title, () => onSelectProject(project), undefined, 'crimson');
+  }
+
   return (
-    <section id="work" className="relative z-10 py-16 md:py-20 scroll-mt-16">
+    <section id="work" className="relative z-10 py-16 md:py-20 scroll-mt-16"
+      aria-labelledby="selected-work-title" data-motion={motionEnabled ? 'on' : 'off'}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
-        <div className="work-section-heading">
-          <h2 className="font-display font-bold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
-            Selected <em className="font-serif font-normal text-[var(--accent-crimson)]">Work</em>
-          </h2>
-        </div>
-        <div className="work-index">
-          {SELECTED_PROJECTS.slice(0, 4).map((project) => {
-            const title = DISPLAY_TITLES[project.id] || project.title;
+        <h2 id="selected-work-title"
+          className="mb-6 md:mb-8 font-display font-extrabold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
+          Selected <em className="font-serif font-normal text-[var(--accent-crimson)]">Work</em>
+        </h2>
+
+        <ol className="work-index" role="list">
+          {SELECTED_PROJECTS.map(project => {
+            const title = DISPLAY_TITLES[project.id] ?? project.title;
             const isShree = project.id === 'shree-girl-economics';
+            const service = isShree ? project.subtitle : project.id === 'vee-group' ? 'Founder content'
+              : project.id === 'roman-xii' ? project.roles[1] : project.roles[0];
+            // Shree's views and reach describe the baseline used for the strategy.
+            const metric = isShree ? undefined : project.metrics[0];
             return (
-              <article key={project.id} className="work-row group" role="button" tabIndex={0}
-                aria-label={`Open case study: ${title}`}
-                onClick={() => handleOpenProject(project)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault(); handleOpenProject(project);
-                  }
-                }}>
-                <div className="work-row-title">
-                  <span className="work-category">{isShree ? 'Creator strategy' : project.categoryTag}</span>
-                  <h3 className="font-display">{title}</h3>
-                  <span className="work-open">Read case study</span>
-                </div>
-                <div className="work-row-summary">
-                  <p>{project.hook}</p>
-                  <div className="work-inline-metrics">
-                    {project.metrics.map((metric) => (
-                      <span key={metric.label}><strong>{metric.value}</strong>
-                        <span>{METRIC_LABELS[metric.label] || metric.label}</span>
-                      </span>
-                    ))}
+              <li key={project.id}>
+                <a href={`#work/${project.slug}`} className="work-row" data-cursor="crimson"
+                  aria-labelledby={`work-title-${project.slug} work-action-${project.slug}`}
+                  onPointerEnter={event => {
+                    if (event.pointerType === 'mouse') event.currentTarget.dataset.mouseHover = 'true';
+                  }}
+                  onPointerLeave={event => {
+                    if (event.pointerType === 'mouse') delete event.currentTarget.dataset.mouseHover;
+                  }}
+                  onClick={event => openProject(event, project, title)}>
+                  <span className="work-number" aria-hidden="true">{project.number}</span>
+                  <div className="work-copy">
+                    <h3 id={`work-title-${project.slug}`}>{title}</h3>
+                    <div className="work-details">
+                      <p>{project.clientType ?? project.categoryTag}{service && <> <span aria-hidden="true">/</span> {service}</>}</p>
+                      {metric && <p className="work-metric"><strong>{metric.value}</strong> {metric.label}</p>}
+                    </div>
                   </div>
-                </div>
-                <div data-cursor="view" className="work-preview work-preview--glass">
-                  <div className="work-glass-ambient" aria-hidden="true" />
-                  <div className="work-preview-image">
-                    {isShree ? (
-                      <div className="work-shree-cover">
-                        <span>CREATOR PLAYBOOK</span>
-                        <strong className="font-display">Girl<br /><em className="font-serif">Economics</em></strong>
-                        <span>4 pillars · 15 reels</span>
-                      </div>
-                    ) : (
-                      <img src={project.image} alt={title} loading="lazy" decoding="async"
-                        className={project.id === 'roman-xii' ? 'work-image-cover' : project.id === 'vee-group' ? 'work-image-contain work-image-logo' : 'work-image-contain'} />
-                    )}
-                  </div>
-                </div>
-              </article>
+                  {(project.image || isShree) && (
+                    <div className="work-artwork" aria-hidden="true">
+                      {isShree ? (
+                        <div className="work-shree-cover"><span>Girl<br /><em>Economics</em></span></div>
+                      ) : (
+                        <img src={project.image} alt="" loading="lazy" decoding="async" />
+                      )}
+                    </div>
+                  )}
+                  <span className="work-action">
+                    <span id={`work-action-${project.slug}`}>Case study</span>
+                    <ArrowRight size={20} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                </a>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );
-};
+}

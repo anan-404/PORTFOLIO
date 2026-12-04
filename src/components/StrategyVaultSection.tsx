@@ -85,6 +85,12 @@ export const StrategyVaultSection: React.FC = () => {
             <div
               key={item.id}
               onClick={() => handleOpenPlaybook(item)}
+              onPointerEnter={event => {
+                if (event.pointerType === 'mouse') event.currentTarget.dataset.mouseHover = 'true';
+              }}
+              onPointerLeave={event => {
+                if (event.pointerType === 'mouse') delete event.currentTarget.dataset.mouseHover;
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -94,16 +100,16 @@ export const StrategyVaultSection: React.FC = () => {
               tabIndex={0}
               role="button"
               aria-label={`Inspect playbook: ${item.brand}`}
-              className="index-row group cursor-pointer transition-colors duration-200 hover:bg-[#C9241B] focus-visible:outline-2 focus-visible:outline-[#C9241B]"
+              className="index-row cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C9241B]"
             >
-              <div className="py-7 sm:py-9 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[14px]">
+              <div className="py-7 sm:py-9 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
                 {/* Left 5 Columns: Complete Unclipped Title in Bricolage Grotesque */}
                 <div className="lg:col-span-5 flex items-baseline gap-3.5">
-                  <span className="micro-label text-[#C9241B] group-hover:text-[#FAFAFA] transition-colors shrink-0">
+                  <span className="vault-row-accent micro-label text-[#C9241B] transition-colors shrink-0">
                     {item.num}
                   </span>
                   <h3
-                    className="font-display font-bold uppercase text-[#C9241B] group-hover:text-[#FAFAFA] transition-colors"
+                    className="vault-row-accent font-display font-bold uppercase text-[#C9241B] transition-colors"
                     style={{
                       fontSize: 'clamp(1.6rem, 3.1vw, 2.75rem)',
                       lineHeight: 1.02,
@@ -116,16 +122,16 @@ export const StrategyVaultSection: React.FC = () => {
 
                 {/* Right 7 Columns: Category + Diagnosis + Metrics */}
                 <div className="lg:col-span-7 flex flex-col gap-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 micro-label text-[#C9241B] group-hover:text-[#FAFAFA] transition-colors">
+                  <div className="vault-row-accent flex flex-wrap items-center justify-between gap-2 micro-label text-[#C9241B] transition-colors">
                     <span>
                       {item.badge} — {item.handle}
                     </span>
                     <span>INSPECT →</span>
                   </div>
-                  <p className="font-sans text-sm sm:text-base text-[var(--text-ink)] group-hover:text-[#FAFAFA]/90 leading-snug transition-colors">
+                  <p className="vault-row-description font-sans text-sm sm:text-base text-[var(--text-ink)] leading-snug transition-colors">
                     {item.diagnosis}
                   </p>
-                  <div className="micro-label text-[var(--text-muted)] group-hover:text-[#FAFAFA]/80 pt-1 transition-colors">
+                  <div className="vault-row-metrics micro-label text-[var(--text-muted)] pt-1 transition-colors">
                     {item.metrics[0]} • {item.metrics[1]}
                   </div>
                 </div>

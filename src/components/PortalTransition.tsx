@@ -3,8 +3,10 @@ import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
+type CurtainSurface = 'charcoal' | 'crimson';
+
 interface PortalContextValue {
-  triggerPortal: (label: string, onSwap: () => void, categoryLabel?: string) => void;
+  triggerPortal: (label: string, onSwap: () => void, categoryLabel?: string, surface?: CurtainSurface) => void;
   isTransitioning: boolean;
 }
 
@@ -18,6 +20,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const { motionEnabled } = useThemeMotion();
   const [phase, setPhase] = useState<PortalPhase>('idle');
   const [label, setLabel] = useState<string>('');
+  const [surface, setSurface] = useState<CurtainSurface>('charcoal');
   const [mounted, setMounted] = useState(false);
 
   const isTransitioningRef = useRef(false);
@@ -32,7 +35,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   const triggerPortal = useCallback(
-    (nextLabel: string, onSwap: () => void, _categoryLabel?: string) => {
+    (nextLabel: string, onSwap: () => void, _categoryLabel?: string, nextSurface: CurtainSurface = 'charcoal') => {
       if (isTransitioningRef.current) return;
 
       if (!motionEnabled) {
@@ -46,6 +49,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       document.body.style.overflow = 'hidden';
 
       setLabel(nextLabel);
+      setSurface(nextSurface);
       setPhase('rising');
 
       // Stage 1 -> Stage 2 (320ms): Curtain at full coverage; swap DOM + reset scroll cleanly
@@ -133,7 +137,8 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
                 duration: 0.32,
                 ease: CURTAIN_EASE,
               }}
-              className="portal-arch film-grain fixed inset-0 bg-[#0D0D0E] flex items-center justify-center will-change-transform"
+              className="portal-arch film-grain fixed inset-0 flex items-center justify-center will-change-transform"
+              style={{ backgroundColor: surface === 'crimson' ? 'var(--accent-crimson)' : '#0D0D0E' }}
             >
               {/* Stage 2: Clean Centered Title */}
               <motion.div

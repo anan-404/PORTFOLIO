@@ -1,106 +1,214 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { designCategories, designSeries, type DesignSeries } from '../data/design';
+import { useThemeMotion } from '../context/ThemeMotionContext';
+import { MuseumExhibition, type ExhibitionOrigin } from './MuseumExhibition';
+import './museum.css';
 
 const filters = ['Highlights', ...designCategories] as const;
-const imageRoot = '/assets/design';
+const modes = ['Gallery', 'Index'] as const;
+const preferenceKey = 'design-archive-view';
 
-function SeriesViewer({ series, onClose }: { series: DesignSeries; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const count = series.plates.length;
-  const step = (direction: number) => setIndex(i => (i + direction + count) % count);
-  const close = () => {
-    dialog.current?.close();
-    onClose();
-  };
+function readView() {
+  try {
+    return localStorage.getItem(preferenceKey) === 'Index' ? 'Index' : 'Gallery';
+  } catch {
+    return 'Gallery';
+  }
+}
 
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    element.showModal();
-    return () => element.close();
-  }, []);
+function readExhibition() {
+  const match = window.location.hash.match(/^#design\/([^/]+)$/);
+  return designSeries.find(project => project.slug === match?.[1]) ?? null;
+}
 
-  return (
-    <dialog ref={dialog} className="design-viewer" data-lenis-prevent
-      aria-labelledby="design-viewer-title" onCancel={event => { event.preventDefault(); close(); }}
-      onClick={event => { if (event.target === event.currentTarget) close(); }}
-      onKeyDown={event => {
-        if (count > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-          event.preventDefault();
-          step(event.key === 'ArrowLeft' ? -1 : 1);
-        }
-      }}>
-      <div className="design-viewer-sheet">
-        <header className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm text-[var(--text-muted)]">{series.format}</p>
-            <h3 id="design-viewer-title" className="font-display font-bold text-2xl sm:text-3xl">{series.title}</h3>
-          </div>
-          <button type="button" autoFocus onClick={close} className="design-viewer-button" aria-label="Close artwork"><X size={21} /></button>
-        </header>
-        <div className="design-viewer-image" style={{ backgroundColor: series.mat }}>
-          <img src={`${imageRoot}/${series.slug}-${index + 1}.webp`} alt={series.plates[index]} />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p className="max-w-prose flex-1 basis-64 text-base leading-snug">{series.note}</p>
-          {count > 1 && (
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => step(-1)} className="design-viewer-button" aria-label="Previous image"><ChevronLeft size={20} /></button>
-              <span className="min-w-10 text-center text-sm tabular-nums" aria-live="polite" aria-atomic="true">{index + 1} / {count}</span>
-              <button type="button" onClick={() => step(1)} className="design-viewer-button" aria-label="Next image"><ChevronRight size={20} /></button>
-            </div>
-          )}
-        </div>
-      </div>
-    </dialog>
-  );
+function exhibitionFilter(project: DesignSeries): (typeof filters)[number] {
+  const saved = window.history.state?.designExhibition?.filter;
+  if (saved === project.category || (saved === 'Highlights' && project.featured)) return saved;
+  return project.category;
 }
 
 export function DesignGallery() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>('Highlights');
-  const [active, setActive] = useState<DesignSeries | null>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-  const selection = designSeries.filter(series => filter === 'Highlights' ? series.featured : series.category === filter);
+  const { motionEnabled } = useThemeMotion();
+  const [mode, setMode] = useState<(typeof modes)[number]>(readView);
+  const [filter, setFilter] = useState<(typeof filters)[number]>(() => {
+    const project = readExhibition();
+    return project ? exhibitionFilter(project) : 'Highlights';
+  });
+  const [preview, setPreview] = useState<DesignSeries | null>(null);
+  const [activeSlug, setActiveSlug] = useState(() => readExhibition()?.slug ?? null);
+  const section = useRef<HTMLElement>(null);
+  const firstIndexProject = useRef<HTMLButtonElement>(null);
+  const backPending = useRef(false);
+  const directReturn = useRef(false);
+  const origin = useRef<ExhibitionOrigin>(null);
+  const opener = useRef<{ button: HTMLButtonElement; scroll: number } | null>(null);
+  const selection = designSeries.filter(series =>
+    filter === 'Highlights' ? series.featured : series.category === filter
+  );
+
+  const active = selection.findIndex(project => project.slug === activeSlug);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const project = readExhibition();
+      const state = window.history.state?.designExhibition;
+      if (project && state && !opener.current) {
+        const button = section.current?.querySelector<HTMLButtonElement>(
+          `[data-project="${state.originSlug}"] button`
+        );
+        if (button) opener.current = { button, scroll: state.scroll };
+      }
+      origin.current = null;
+      backPending.current = false;
+      if (project) setFilter(exhibitionFilter(project));
+      setActiveSlug(project?.slug ?? null);
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (activeSlug !== null) return;
+    if (directReturn.current) {
+      directReturn.current = false;
+      section.current?.scrollIntoView({ behavior: 'instant' });
+      section.current?.querySelector('h2')?.focus({ preventScroll: true });
+    }
+    if (!opener.current) return;
+    const { button, scroll } = opener.current;
+    opener.current = null;
+    if (window.scrollY !== scroll) window.scrollTo({ top: scroll, behavior: 'instant' });
+    button.focus({ preventScroll: true });
+  }, [activeSlug]);
+
+  function changeMode(next: typeof mode) {
+    setPreview(null);
+    setMode(next);
+    try {
+      localStorage.setItem(preferenceKey, next);
+    } catch {
+      // The current session can still switch views when storage is unavailable.
+    }
+  }
+
+  function openProject(button: HTMLButtonElement, index: number) {
+    const image = button.querySelector('img');
+    const bounds = image?.getBoundingClientRect();
+    origin.current = image?.complete && image.naturalWidth && bounds?.width
+      ? { bounds, src: image.currentSrc }
+      : null;
+    opener.current = { button, scroll: window.scrollY };
+    setPreview(null);
+    const project = selection[index];
+    const archiveState = { ...window.history.state, designArchiveReturn: true };
+    window.history.replaceState(archiveState, '');
+    window.history.pushState({
+      designExhibition: { filter, originSlug: project.slug, scroll: window.scrollY },
+    }, '', `#design/${project.slug}`);
+    setActiveSlug(project.slug);
+  }
+
+  function closeProject() {
+    if (window.history.state?.designExhibition) {
+      if (!backPending.current) {
+        backPending.current = true;
+        window.history.back();
+      }
+      return;
+    }
+    window.history.replaceState(null, '', '#design');
+    directReturn.current = true;
+    setActiveSlug(null);
+  }
+
+  function changeProject(index: number) {
+    const project = selection[index];
+    window.history.replaceState(window.history.state, '', `#design/${project.slug}`);
+    setActiveSlug(project.slug);
+  }
 
   return (
-    <section id="design" aria-labelledby="design-title" className="scroll-mt-16 py-14 md:py-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4 mb-7">
-          <h2 id="design-title" className="font-display font-bold text-[clamp(2.4rem,4.8vw,4rem)] tracking-[-0.035em] leading-none">
-            Design <em className="font-serif font-normal text-[var(--accent-crimson)]">Archive</em>
-          </h2>
-          <div role="group" aria-label="Filter design collections" className="flex flex-wrap gap-x-5 gap-y-1">
-            {filters.map(name => (
-              <button type="button" key={name} aria-pressed={filter === name} aria-controls="design-selection"
-                className="design-filter" onClick={() => setFilter(name)}>{name}</button>
-            ))}
+    <section ref={section} id="design" className="museum" aria-labelledby="design-title" data-motion={motionEnabled ? 'on' : 'off'}>
+      <div className="museum-shell">
+        <header className="museum-header">
+          <h2 id="design-title" tabIndex={-1}>Design Archive</h2>
+          <div className="museum-controls">
+            <div className="museum-modes" role="group" aria-label="Archive view">
+              {modes.map(name => (
+                <button type="button" key={name} aria-pressed={mode === name} aria-controls="design-selection"
+                  onClick={() => changeMode(name)}>{name}</button>
+              ))}
+            </div>
+            <div className="museum-filters" role="group" aria-label="Filter design projects">
+              {filters.map(name => (
+                <button type="button" key={name} aria-pressed={filter === name} aria-controls="design-selection"
+                  onClick={() => { setPreview(null); setFilter(name); }}>{name}</button>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        <div id="design-selection">
+          {mode === 'Index' && selection.length > 0 && (
+            <div className="museum-index-lead">
+              <button type="button" onClick={() => {
+                const first = firstIndexProject.current;
+                const animate = motionEnabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                first?.focus({ preventScroll: true });
+                first?.scrollIntoView({ block: 'start', behavior: animate ? 'smooth' : 'instant' });
+              }}>
+                Explore Projects <span aria-hidden="true">↓</span>
+              </button>
+            </div>
+          )}
+          <div key={mode} className={mode === 'Gallery' ? 'museum-gallery museum-layout' : 'museum-index museum-layout'}>
+            <ul className="museum-projects" aria-label={filter}>
+              {selection.map((series, index) => {
+                const { cover, plates } = series;
+                return (
+                  <li key={series.slug} className="museum-project" data-project={series.slug}>
+                    <button ref={mode === 'Index' && index === 0 ? firstIndexProject : undefined}
+                      type="button" className="museum-entry" data-cursor={mode === 'Gallery' ? 'view' : undefined} aria-haspopup="dialog"
+                      aria-label={series.title} aria-describedby={mode === 'Gallery' ? `art-${series.slug}` : undefined}
+                      onClick={event => openProject(event.currentTarget, index)}
+                      onPointerEnter={event => {
+                        if (mode === 'Index' && event.pointerType === 'mouse' &&
+                          window.matchMedia('(min-width: 1050px) and (hover: hover) and (pointer: fine)').matches) {
+                          setPreview(series);
+                        }
+                      }}
+                      onPointerLeave={() => { if (mode === 'Index') setPreview(null); }}>
+                      <span className="museum-cover">
+                        <img id={`art-${series.slug}`} src={cover.src} alt={cover.alt} width={cover.width} height={cover.height}
+                          srcSet={mode === 'Gallery' ? `${cover.src} ${cover.width}w, ${plates[0].src} ${plates[0].width}w` : undefined}
+                          sizes={mode === 'Gallery' ? '(max-width: 599px) 90vw, (max-width: 1049px) 45vw, (max-width: 1530px) 37vw, 520px' : undefined}
+                          loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                      </span>
+                      <span className="museum-name">{series.title}</span>
+                      {mode === 'Index' && <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {mode === 'Index' && (
+              <div className="museum-preview" aria-hidden="true">
+                {preview && <img src={preview.cover.src} alt="" width={preview.cover.width} height={preview.cover.height} />}
+              </div>
+            )}
           </div>
         </div>
-        <div id="design-selection" className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 lg:gap-x-8 gap-y-8 items-start">
-          {selection.map(series => (
-            <button type="button" key={series.slug} onClick={event => {
-              opener.current = event.currentTarget;
-              setActive(series);
-            }} aria-haspopup="dialog"
-              aria-label={`View ${series.title}`} className="design-entry group text-left">
-              <span className="design-mount" style={{ aspectRatio: series.coverRatio, backgroundColor: series.mat }}>
-                <img src={`${imageRoot}/${series.slug}-cover.webp`} alt={series.plates[0]} loading="lazy" decoding="async" />
-              </span>
-              <span className="mt-3 flex justify-between items-center gap-2">
-                <span className="font-display font-bold text-xl lg:text-2xl tracking-tight">{series.title}</span>
-                <Maximize2 size={16} aria-hidden="true" className="text-[var(--text-muted)] shrink-0" />
-              </span>
-              <span className="block text-sm text-[var(--text-muted)]">{series.format} · {series.plates.length} {series.plates.length === 1 ? 'image' : 'images'}</span>
-            </button>
-          ))}
-        </div>
       </div>
-      {active && <SeriesViewer series={active} onClose={() => {
-        setActive(null);
-        opener.current?.focus({ preventScroll: true });
-      }} />}
+
+      {active >= 0 && (
+        <MuseumExhibition projects={selection} active={active} origin={origin.current} motionEnabled={motionEnabled}
+          onProjectChange={changeProject} onClose={closeProject} />
+      )}
     </section>
   );
 }

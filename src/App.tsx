@@ -119,6 +119,7 @@ function PortfolioShell() {
       hash !== '#home' &&
       hash !== '#' &&
       hash !== '#studio' &&
+      hash !== '#design' &&
       !hash.includes('/')
     ) {
       isInitialLoad.current = false;
@@ -186,9 +187,12 @@ function PortfolioShell() {
       setSelectedArticle(null);
       setCurrentRoute(`/${hash}`);
       const sectionId = hash.replace('#', '');
-      window.setTimeout(() => {
-        smoothScrollTo(sectionId);
-      }, 60);
+      // The archive restores the originating artwork and scroll after its exhibition closes.
+      if (!window.history.state?.designArchiveReturn) {
+        window.setTimeout(() => {
+          smoothScrollTo(sectionId);
+        }, 60);
+      }
       return;
     }
 

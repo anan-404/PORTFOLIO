@@ -1,3 +1,5 @@
+import personalBrandImage from '../assets/images/hero_editorial_workspace_1794399898402.jpg';
+
 export interface CaseStudyMetric {
   value: string;
   trend: '↑' | '↓';
@@ -593,7 +595,7 @@ export const SELECTED_PROJECTS: ProjectEntry[] = [
     clientType: 'Founders & Executives',
     year: '2023 to 2025',
     aspectRatio: 'portrait',
-    image: '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
+    image: personalBrandImage,
     metrics: [
       { value: '3.5x', trend: '↑', label: 'Audience Growth' },
       { value: '60%', trend: '↓', label: 'Drafting Time' },
@@ -619,7 +621,7 @@ export const SELECTED_PROJECTS: ProjectEntry[] = [
           id: 'pbs-vis-1',
           type: 'static',
           aspectRatio: '16/9',
-          mediaUrl: '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
+          mediaUrl: personalBrandImage,
           caption: 'Editorial Operating Desk: Studio environment configured for founder audio-video interviews.',
           altText: 'Editorial workspace and audio recording setup',
         },
@@ -646,7 +648,7 @@ export const SELECTED_PROJECTS: ProjectEntry[] = [
       ],
     },
     galleryImages: [
-      '/src/assets/images/hero_editorial_workspace_1794399898402.jpg',
+      personalBrandImage,
     ],
   },
 ];

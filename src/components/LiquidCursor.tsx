@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
@@ -27,19 +27,17 @@ export const LiquidCursor: React.FC = () => {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    const isCoarsePointer =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(pointer: coarse)').matches;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('liquid-cursor-active', motionEnabled && visible);
+    return () => root.classList.remove('liquid-cursor-active');
+  }, [motionEnabled, visible]);
 
-    if (!motionEnabled || isCoarsePointer) {
-      document.documentElement.classList.remove('liquid-cursor-active');
+  useEffect(() => {
+    if (!motionEnabled) {
       setVisible(false);
       return;
     }
-
-    document.documentElement.classList.add('liquid-cursor-active');
 
     let targetX = -100;
     let targetY = -100;
@@ -103,19 +101,26 @@ export const LiquidCursor: React.FC = () => {
         }
         initialized = true;
       }
+      if (!rafId) rafId = requestAnimationFrame(tick);
       setVisible(true);
       updateModeFromTarget(el);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      syncPosition(e.clientX, e.clientY, e.target);
-    };
-
-    const handlePointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') {
+        initialized = false;
+        setVisible(false);
+        return;
+      }
       syncPosition(e.clientX, e.clientY, e.target);
     };
 
     const handlePointerOver = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      if (!initialized) {
+        handlePointerMove(e);
+        return;
+      }
       updateModeFromTarget(e.target);
     };
 
@@ -135,12 +140,13 @@ export const LiquidCursor: React.FC = () => {
         e.clientX >= window.innerWidth ||
         e.clientY >= window.innerHeight
       ) {
+        initialized = false;
         setVisible(false);
       }
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerdown', handlePointerMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
     document.addEventListener('pointerover', handlePointerOver, { passive: true });
     document.documentElement.addEventListener('mouseleave', handleDocumentMouseLeave, {
@@ -194,19 +200,16 @@ export const LiquidCursor: React.FC = () => {
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      rafId = initialized ? requestAnimationFrame(tick) : 0;
     };
-
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerdown', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('pointerover', handlePointerOver);
       document.documentElement.removeEventListener('mouseleave', handleDocumentMouseLeave);
-      document.documentElement.classList.remove('liquid-cursor-active');
     };
   }, [motionEnabled]);
 
