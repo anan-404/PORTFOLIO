@@ -136,7 +136,7 @@ export function DesignGallery() {
     <section ref={section} id="design" className="museum" aria-labelledby="design-title" data-motion={motionEnabled ? 'on' : 'off'}>
       <div className="museum-shell">
         <header className="museum-header">
-          <h2 id="design-title" tabIndex={-1}>Design Archive</h2>
+          <h2 id="design-title" tabIndex={-1}>Design <em>Archive</em></h2>
           <div className="museum-controls">
             <div className="museum-modes" role="group" aria-label="Archive view">
               {modes.map(name => (

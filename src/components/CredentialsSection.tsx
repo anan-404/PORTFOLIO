@@ -136,7 +136,7 @@ export const CredentialsSection: React.FC = () => {
       </div>
 
       {/* Compact Small-Line Bento Strip Moving Left to Right */}
-      <div className="w-full border-y border-[var(--border-hairline)] bg-[var(--bg-bone)]/75 py-4 overflow-hidden">
+      <div className="credentials-strip w-full border-y border-[var(--border-hairline)] bg-[var(--bg-bone)]/75 py-4 overflow-hidden">
         <div
           className={
             motionEnabled

@@ -19,9 +19,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="relative z-10 py-8 bg-[var(--bg-charcoal)] film-grain border-t border-white/15 text-[#A1A1AA]">
+    <footer className="portfolio-band relative z-10 py-8 film-grain border-t border-[var(--border-hairline)]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="micro-label text-[#A1A1AA] text-center sm:text-left">
+        <div className="micro-label text-[var(--text-muted)] text-center sm:text-left">
           © {new Date().getFullYear()} ANAND GUPTA — CONTENT &amp; SOCIAL MEDIA STRATEGIST.
         </div>
 
@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 micro-label text-[#FAFAFA] hover:text-[#C9241B] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 micro-label hover:text-[#C9241B] transition-colors cursor-pointer"
             aria-label="Back to top of page"
           >
             <span>TOP OF PAGE</span>
@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 window.location.hash = '#studio';
               }
             }}
-            className="text-white/25 hover:text-[#C9241B] transition-colors p-1 cursor-pointer"
+            className="text-[var(--text-muted)] hover:text-[#C9241B] transition-colors p-1 cursor-pointer"
             title="Studio"
             aria-label="Studio Access"
           >

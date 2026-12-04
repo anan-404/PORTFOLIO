@@ -1,0 +1,267 @@
+.weather-toggle {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 640px) {
+  .weather-toggle { right: 1.5rem; bottom: 1.5rem; width: 88px; height: 52px; }
+}
+.weather-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.weather-toggle__art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 100 / 55;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 3px 9px #0005;
+  pointer-events: none;
+}
+.weather-toggle__scene, .weather-toggle__mask {
+  position: absolute;
+  inset: 0;
+}
+.weather-toggle__scene {
+  overflow: hidden;
+  opacity: 0;
+  background: var(--scene-bg);
+}
+.weather-toggle__scene--day {
+  --scene-bg: #008fe4;
+  --image-left: -10.9%;
+  --image-top: -47.3%;
+  --image-width: 122.6%;
+  --image-height: 199.7%;
+  --orb-mask: radial-gradient(ellipse 24% 48% at 29% 40%, #000 43%, transparent 92%);
+}
+.weather-toggle__scene--night {
+  --scene-bg: #081022;
+  --image-left: -10.7%;
+  --image-top: -61.6%;
+  --image-width: 123.8%;
+  --image-height: 226.4%;
+  --orb-mask: radial-gradient(ellipse 21% 45% at 73% 41%, #000 48%, transparent 94%);
+}
+.weather-toggle[data-mode='day'] .weather-toggle__scene--day,
+.weather-toggle[data-mode='night'] .weather-toggle__scene--night { opacity: 1; }
+.weather-toggle__image {
+  position: absolute;
+  display: block;
+  left: var(--image-left);
+  top: var(--image-top);
+  width: var(--image-width);
+  height: var(--image-height);
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+}
+.weather-toggle__mask--orb { mask-image: var(--orb-mask); }
+.weather-toggle__mask--bolt {
+  mask-image: radial-gradient(ellipse 20% 24% at 27% 77%, #000 24%, transparent 94%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weather-toggle[data-motion='on'] .weather-toggle__art { transition: transform 160ms ease; }
+  .weather-toggle[data-motion='on']:active .weather-toggle__art { transform: scale(.96); }
+  .weather-toggle[data-motion='on'] .weather-toggle__scene { transition: opacity 200ms ease; }
+  .weather-toggle[data-motion='on'][data-mode='day'] .weather-toggle__scene--day .weather-toggle__orb,
+  .weather-toggle[data-motion='on'][data-mode='night'] .weather-toggle__scene--night .weather-toggle__orb {
+    animation: weather-orb-drift 2.3s ease-in-out both;
+  }
+  .weather-toggle[data-motion='on'][data-mode='night'] .weather-toggle__mask--bolt {
+    animation: weather-bolt-pulse 1.45s ease-out both;
+  }
+  .weather-toggle[data-motion='on'][data-mode='day']:is(:hover, :focus-visible) .weather-toggle__scene--day .weather-toggle__orb,
+  .weather-toggle[data-motion='on'][data-mode='night']:is(:hover, :focus-visible) .weather-toggle__scene--night .weather-toggle__orb {
+    animation-name: weather-orb-drift-interact;
+  }
+  .weather-toggle[data-motion='on'][data-mode='night']:is(:hover, :focus-visible) .weather-toggle__mask--bolt {
+    animation-name: weather-bolt-pulse-interact;
+  }
+}
+@keyframes weather-orb-drift {
+  0%, 100% { transform: translateY(0); }
+  48% { transform: translateY(-1.8px); }
+}
+@keyframes weather-orb-drift-interact {
+  0%, 100% { transform: translateY(0); }
+  48% { transform: translateY(-1.8px); }
+}
+@keyframes weather-bolt-pulse {
+  0%, 38%, 85%, 100% { opacity: 0; }
+  52% { opacity: .44; }
+}
+@keyframes weather-bolt-pulse-interact {
+  0%, 38%, 85%, 100% { opacity: 0; }
+  52% { opacity: .44; }
+}
+@media (forced-colors: active) {
+  .weather-toggle { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  .weather-toggle__art { display: none; }
+  .weather-toggle::after { content: 'Day'; }
+  .weather-toggle[data-mode='night']::after { content: 'Night'; }
+}
+
+/* The original scenes remain untouched at rest. This layer only exists during travel. */
+.weather-toggle__travel {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 52% 103%, var(--horizon) 0%, transparent 74%),
+    linear-gradient(176deg, #22254c 0%, var(--middle) 64%, #201c37 100%);
+  box-shadow: inset 0 0 0 1px #ecd6ff42, inset 0 -5px 11px #15132d77;
+  animation: weather-twilight 640ms linear both;
+  --horizon: #ffa44e;
+  --middle: #b45482;
+  --from: 29%;
+  --to: 73%;
+}
+.weather-toggle__travel--dawn {
+  --horizon: #ffc080;
+  --middle: #8a72ac;
+  --from: 73%;
+  --to: 29%;
+}
+.weather-toggle__travel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 27% 17% at 10% 67%,#babada55 0%,transparent 97%),
+    radial-gradient(ellipse 36% 18% at 87% 42%,#f3c6e757 0%,transparent 96%),
+    radial-gradient(ellipse 28% 12% at 77% 75%,#4338539c 0%,transparent 96%);
+}
+.weather-toggle__traveler {
+  position: absolute;
+  top: 45%;
+  left: var(--from);
+  width: 36%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 9px #ffd09795;
+  overflow: hidden;
+  animation: weather-slide 640ms cubic-bezier(.45,.1,.45,1) both;
+}
+.weather-toggle__traveler > span { position:absolute; inset:0; background-image:var(--art); background-repeat:no-repeat; }
+.weather-toggle__traveler-sun {
+  background-size: 490% 490%;
+  background-position: 28.5% 45.5%;
+}
+.weather-toggle__traveler-moon {
+  background-size: 298% 298%;
+  background-position: 76% 44.5%;
+  animation: weather-orb-to-moon 640ms ease-in-out both;
+}
+.weather-toggle__travel--dawn .weather-toggle__traveler-moon { animation-direction: reverse; }
+@keyframes weather-twilight {
+  0%, 100% {opacity:0}
+  21%, 79% {opacity:1}
+}
+@keyframes weather-slide {
+  0% {left:var(--from);top:46%}
+  52% {top:37%}
+  100% {left:var(--to);top:46%}
+}
+@keyframes weather-orb-to-moon {
+  0%, 35% {opacity:0}
+  67%, 100% {opacity:1}
+}
+@media(prefers-reduced-motion:reduce) { .weather-toggle__travel {display:none} }
+
+/* A continuous roll: paint the destination beneath the last frames, not after them. */
+.weather-toggle__travel {
+  --roll-angle: 1turn;
+  animation: weather-twilight 800ms linear both;
+}
+.weather-toggle__travel--dawn { --roll-angle: -1turn; }
+.weather-toggle__travel::after {
+  content:'';
+  position:absolute;
+  z-index:0;
+  inset:0;
+  background:linear-gradient(175deg,#131932,#362044 61%,#81475d);
+  animation: weather-sky-turn 800ms linear both;
+}
+.weather-toggle__travel--dawn::after { animation-direction:reverse; }
+.weather-toggle__traveler {
+  z-index:1;
+  top:48%;
+  animation: weather-roll 800ms cubic-bezier(.36,.15,.42,.95) both;
+  box-shadow:0 0 0 1px #ffe9bd87,0 2px 5px #241424aa,0 0 9px #ffd09777;
+}
+.weather-toggle__traveler-sun {
+  animation:weather-roll-face 800ms linear both;
+}
+.weather-toggle__traveler-moon {
+  animation:weather-roll-face 800ms linear reverse both;
+}
+.weather-toggle__travel--dawn .weather-toggle__traveler-sun {animation-direction:reverse}
+.weather-toggle__travel--dawn .weather-toggle__traveler-moon {animation-direction:normal}
+.weather-toggle:has(.weather-toggle__travel) .weather-toggle__scene {
+  transition:none;
+}
+.weather-toggle:has(.weather-toggle__travel:not(.weather-toggle__travel--dawn)) .weather-toggle__scene--night,
+.weather-toggle:has(.weather-toggle__travel--dawn) .weather-toggle__scene--day {
+  animation:weather-roll-arrival 800ms linear both;
+}
+.weather-toggle:has(.weather-toggle__travel:not(.weather-toggle__travel--dawn)) .weather-toggle__scene--day,
+.weather-toggle:has(.weather-toggle__travel--dawn) .weather-toggle__scene--night {
+  animation:weather-roll-arrival 800ms linear reverse both;
+  animation-name:weather-roll-departure;
+}
+@keyframes weather-roll {
+  0% {left:var(--from); transform:translate(-50%,-50%) rotate(0turn) scaleX(1)}
+  44% {transform:translate(-50%,-53%) rotate(calc(var(--roll-angle) * .44)) scaleX(.91)}
+  52% {transform:translate(-50%,-52%) rotate(calc(var(--roll-angle) * .52)) scaleX(.76)}
+  62% {transform:translate(-50%,-51%) rotate(calc(var(--roll-angle) * .62)) scaleX(.96)}
+  100% {left:var(--to); transform:translate(-50%,-50%) rotate(var(--roll-angle)) scaleX(1)}
+}
+@keyframes weather-roll-face {
+  0%, 46% {opacity:1}
+  54%, 100% {opacity:0}
+}
+@keyframes weather-twilight {
+  0%, 100% {opacity:0}
+  16%, 86% {opacity:1}
+}
+@keyframes weather-sky-turn {
+  0%, 52% {opacity:0}
+  94%, 100% {opacity:1}
+}
+@keyframes weather-roll-arrival {
+  0%, 72% {opacity:0}
+  73%, 100% {opacity:1}
+}
+@keyframes weather-roll-departure {
+  0%, 27% {opacity:0}
+  28%, 100% {opacity:1}
+}
+
+.weather-toggle { touch-action:pan-y; cursor:grab; }
+.weather-toggle[data-dragging] { cursor:grabbing; }
+.weather-toggle[data-dragging] .weather-toggle__art { transform:none; transition:none; }
+.weather-toggle[data-scrub] .weather-toggle__travel::after,
+.weather-toggle[data-scrub] :is(.weather-toggle__travel,.weather-toggle__traveler,.weather-toggle__traveler > span,.weather-toggle__scene) {
+  animation-play-state:paused;
+  animation-delay:var(--weather-scrub);
+}
+.weather-toggle[data-scrub] .weather-toggle__traveler { animation-timing-function:linear; }

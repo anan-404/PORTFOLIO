@@ -35,11 +35,11 @@ export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProp
   }
 
   return (
-    <section id="work" className="relative z-10 py-16 md:py-20 scroll-mt-16"
+    <section id="work" className="relative z-10 py-12 md:py-16 scroll-mt-16"
       aria-labelledby="selected-work-title" data-motion={motionEnabled ? 'on' : 'off'}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         <h2 id="selected-work-title"
-          className="mb-6 md:mb-8 font-display font-extrabold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
+          className="mb-5 md:mb-6 font-display font-extrabold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
           Selected <em className="font-serif font-normal text-[var(--accent-crimson)]">Work</em>
         </h2>
 
@@ -70,15 +70,6 @@ export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProp
                       {metric && <p className="work-metric"><strong>{metric.value}</strong> {metric.label}</p>}
                     </div>
                   </div>
-                  {(project.image || isShree) && (
-                    <div className="work-artwork" aria-hidden="true">
-                      {isShree ? (
-                        <div className="work-shree-cover"><span>Girl<br /><em>Economics</em></span></div>
-                      ) : (
-                        <img src={project.image} alt="" loading="lazy" decoding="async" />
-                      )}
-                    </div>
-                  )}
                   <span className="work-action">
                     <span id={`work-action-${project.slug}`}>Case study</span>
                     <ArrowRight size={20} strokeWidth={1.6} aria-hidden="true" />

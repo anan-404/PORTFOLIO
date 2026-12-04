@@ -4,44 +4,36 @@ import { usePortal } from './PortalTransition.tsx';
 
 interface VaultItem {
   id: PlaybookId;
-  num: string;
   badge: string;
   brand: string;
   handle: string;
   diagnosis: string;
-  metrics: [string, string];
 }
 
 const VAULT_ITEMS: VaultItem[] = [
   {
     id: 'bookipi',
-    num: '(1)',
     badge: 'GLOBAL SAAS • AU → INDIA TRANSCREATION',
     brand: 'Bookipi',
     handle: '@bookipi',
     diagnosis:
       'Refocusing a 10.1K-follower Australian invoicing app from geo-locked AI pins to Indian soloists & export freelancers.',
-    metrics: ['North Star: 7-Day First Invoice', '3 Matched-Pair Scripts'],
   },
   {
     id: 'yws',
-    num: '(2)',
     badge: 'B2B AGENCY • INBOUND PIPELINE',
     brand: 'Young Web Solutions',
     handle: '@youngwebsolutions.agency',
     diagnosis:
       'Fixing a 3.9/10 storefront where 63.6% of posts were uploaded in one day, turning 200+ global builds into qualified retainer DMs.',
-    metrics: ['3 Buyer Funnels (AUDIT / PARTNER / SOFTWARE)', 'Live Lead Flow PLG'],
   },
   {
     id: 'konversa',
-    num: '(3)',
     badge: 'EDTECH • ORGANIC ENQUIRY ENGINE',
     brand: 'Konversa Global',
     handle: '@konversa.in',
     diagnosis:
       '32-page audit, 7-day 70/20/10 entertainment-first calendar, and commission-based creator playbook for Germany study-abroad.',
-    metrics: ['24-Post Audit', '17% → 40% TOFU Rebalance'],
   },
 ];
 
@@ -104,10 +96,7 @@ export const StrategyVaultSection: React.FC = () => {
             >
               <div className="py-7 sm:py-9 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
                 {/* Left 5 Columns: Complete Unclipped Title in Bricolage Grotesque */}
-                <div className="lg:col-span-5 flex items-baseline gap-3.5">
-                  <span className="vault-row-accent micro-label text-[#C9241B] transition-colors shrink-0">
-                    {item.num}
-                  </span>
+                <div className="lg:col-span-5">
                   <h3
                     className="vault-row-accent font-display font-bold uppercase text-[#C9241B] transition-colors"
                     style={{
@@ -120,7 +109,7 @@ export const StrategyVaultSection: React.FC = () => {
                   </h3>
                 </div>
 
-                {/* Right 7 Columns: Category + Diagnosis + Metrics */}
+                {/* Right 7 Columns: Category and diagnosis */}
                 <div className="lg:col-span-7 flex flex-col gap-1.5">
                   <div className="vault-row-accent flex flex-wrap items-center justify-between gap-2 micro-label text-[#C9241B] transition-colors">
                     <span>
@@ -131,9 +120,6 @@ export const StrategyVaultSection: React.FC = () => {
                   <p className="vault-row-description font-sans text-sm sm:text-base text-[var(--text-ink)] leading-snug transition-colors">
                     {item.diagnosis}
                   </p>
-                  <div className="vault-row-metrics micro-label text-[var(--text-muted)] pt-1 transition-colors">
-                    {item.metrics[0]} • {item.metrics[1]}
-                  </div>
                 </div>
               </div>
             </div>

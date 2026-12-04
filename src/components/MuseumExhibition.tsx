@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { DesignSeries } from '../data/design';
 
 export type ExhibitionOrigin = { bounds: DOMRect; src: string } | null;
@@ -19,11 +19,12 @@ export function MuseumExhibition({ projects, active, origin, motionEnabled, onPr
   const stage = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const pan = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const pan = useRef<{ pointerId: number; x: number; y: number; left: number; top: number } | null>(null);
+  const zoomPoint = useRef({ x: .5, y: .5 });
+  const suppressClick = useRef(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [artwork, setArtwork] = useState({ slug: projects[active].slug, index: 0 });
   const [zoom, setZoom] = useState(false);
-  const [info, setInfo] = useState(false);
   const project = projects[active];
   const index = artwork.slug === project.slug ? artwork.index : 0;
   const image = project.plates[index];
@@ -100,9 +101,32 @@ export function MuseumExhibition({ projects, active, origin, motionEnabled, onPr
   useLayoutEffect(() => {
     const frame = viewport.current;
     if (!frame) return;
-    frame.scrollLeft = zoom ? (frame.scrollWidth - frame.clientWidth) / 2 : 0;
-    frame.scrollTop = zoom ? (frame.scrollHeight - frame.clientHeight) / 2 : 0;
-  }, [zoom, image.src, size]);
+    const { x, y } = zoomPoint.current;
+    frame.scrollLeft = zoom ? (frame.scrollWidth - image.width) / 2 + image.width * x - frame.clientWidth / 2 : 0;
+    frame.scrollTop = zoom ? (frame.scrollHeight - image.height) / 2 + image.height * y - frame.clientHeight / 2 : 0;
+  }, [zoom, image.width, image.height, size]);
+
+  function toggleZoom(event: MouseEvent<HTMLButtonElement>) {
+    if (event.detail > 0 && suppressClick.current) return;
+    if (!zoom) {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      zoomPoint.current = event.detail === 0 ? { x: .5, y: .5 } : {
+        x: (event.clientX - bounds.left) / bounds.width,
+        y: (event.clientY - bounds.top) / bounds.height,
+      };
+    }
+    setZoom(!zoom);
+  }
+
+  function movePan(event: PointerEvent<HTMLButtonElement>) {
+    const start = pan.current;
+    if (start?.pointerId !== event.pointerId) return;
+    const x = event.clientX - start.x;
+    const y = event.clientY - start.y;
+    if (!suppressClick.current && Math.hypot(x, y) < 5) return;
+    suppressClick.current = true;
+    viewport.current?.scrollTo(start.left - x, start.top - y);
+  }
 
   function stepArtwork(direction: number) {
     const next = index + direction;
@@ -114,18 +138,25 @@ export function MuseumExhibition({ projects, active, origin, motionEnabled, onPr
   function stepProject(direction: number) {
     const next = active + direction;
     if (!projects[next]) return;
-    setInfo(false);
     setZoom(false);
     setArtwork({ slug: projects[next].slug, index: 0 });
     onProjectChange(next);
   }
+
+  const artworkImage = (fittedWidth > 0 || zoom) && (
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} draggable={false}
+      srcSet={!zoom && index === 0 && fittedWidth
+        ? `${project.cover.src} ${project.cover.width}w, ${image.src} ${image.width}w`
+        : undefined}
+      sizes={fittedWidth ? `${fittedWidth}px` : undefined}
+      style={{ width: zoom ? image.width : fittedWidth, height: zoom ? image.height : fittedHeight }} />
+  );
 
   return (
     <dialog ref={dialog} className="museum-exhibition" data-lenis-prevent aria-labelledby="museum-project-title"
       onCancel={event => {
         event.preventDefault();
         if (zoom) setZoom(false);
-        else if (info) setInfo(false);
         else onClose();
       }}
       onKeyDown={event => {
@@ -134,30 +165,24 @@ export function MuseumExhibition({ projects, active, origin, motionEnabled, onPr
         if (zoom && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
           event.preventDefault();
           viewport.current?.scrollBy(direction * 48, event.key === 'ArrowUp' ? -48 : event.key === 'ArrowDown' ? 48 : 0);
-        } else if (direction && !info && count > 1) {
+        } else if (direction && count > 1) {
           event.preventDefault();
           stepArtwork(direction);
         }
       }}>
       <header className="museum-top">
         <button ref={back} type="button" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" /> Back to Archive</button>
-        <div className="museum-tools">
-          {(canZoom || zoom) && (
-            <button type="button" aria-pressed={zoom} aria-label="Zoom artwork" onClick={() => setZoom(!zoom)}>
-              {zoom ? <Minus size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />} Zoom
-            </button>
-          )}
-          {project.note && (
-            <button type="button" aria-expanded={info} aria-controls="museum-info" onClick={() => setInfo(!info)}>Info</button>
-          )}
-        </div>
       </header>
 
       <div ref={stage} className="museum-stage">
         <div ref={viewport} className="museum-stage-viewport" data-zoom={zoom}
+          onPointerDownCapture={event => {
+            if (event.isPrimary) suppressClick.current = false;
+          }}
           onTouchStart={event => {
+            if (event.touches.length > 1) suppressClick.current = true;
             const touch = event.touches[0];
-            swipe.current = !zoom && !info && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+            swipe.current = !zoom && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
           }}
           onTouchCancel={() => { swipe.current = null; }}
           onTouchEnd={event => {
@@ -167,30 +192,32 @@ export function MuseumExhibition({ projects, active, origin, motionEnabled, onPr
             const touch = event.changedTouches[0];
             const x = touch.clientX - start.x;
             const y = touch.clientY - start.y;
-            if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5) stepArtwork(x < 0 ? 1 : -1);
-          }}
-          onPointerDown={event => {
-            if (!zoom || event.pointerType === 'touch' || event.button !== 0) return;
-            const frame = event.currentTarget;
-            pan.current = { x: event.clientX, y: event.clientY, left: frame.scrollLeft, top: frame.scrollTop };
-            frame.setPointerCapture(event.pointerId);
-          }}
-          onPointerMove={event => {
-            const start = pan.current;
-            if (!start || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-            event.currentTarget.scrollTo(start.left + start.x - event.clientX, start.top + start.y - event.clientY);
-          }}
-          onLostPointerCapture={() => { pan.current = null; }}>
+            if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5) {
+              suppressClick.current = true;
+              stepArtwork(x < 0 ? 1 : -1);
+            }
+          }}>
           <div className="museum-stage-mat" key={image.src}>
-            {(fittedWidth > 0 || zoom) && <img src={image.src} alt={image.alt} width={image.width} height={image.height} draggable={false}
-              srcSet={!zoom && index === 0 && fittedWidth
-                ? `${project.cover.src} ${project.cover.width}w, ${image.src} ${image.width}w`
-                : undefined}
-              sizes={fittedWidth ? `${fittedWidth}px` : undefined}
-              style={{ width: zoom ? image.width : fittedWidth, height: zoom ? image.height : fittedHeight }} />}
+            {canZoom || zoom ? (
+              <button type="button" className="museum-zoom-target" aria-label={zoom ? 'Zoom out of artwork' : 'Zoom in on artwork'}
+                onClick={toggleZoom}
+                onPointerDown={event => {
+                  const frame = viewport.current;
+                  if (!frame || !zoom || event.pointerType === 'touch' || event.button !== 0) return;
+                  pan.current = {
+                    pointerId: event.pointerId, x: event.clientX, y: event.clientY,
+                    left: frame.scrollLeft, top: frame.scrollTop,
+                  };
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                }}
+                onPointerMove={movePan}
+                onPointerUp={movePan}
+                onLostPointerCapture={() => { pan.current = null; }}>
+                {artworkImage}
+              </button>
+            ) : artworkImage}
           </div>
         </div>
-        <aside id="museum-info" className="museum-info" hidden={!info}>{project.note}</aside>
       </div>
 
       <footer className="museum-bottom">

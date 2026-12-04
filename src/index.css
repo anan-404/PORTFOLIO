@@ -102,7 +102,7 @@ body {
 .method-headline {
   width: 100%;
   padding: .14em 0;
-  color: #FAFAFA;
+  color: var(--text-ink);
   text-align: left;
   cursor: pointer;
 }
@@ -125,7 +125,7 @@ body {
   top: .12em;
   width: max(1px, .024em);
   height: .82em;
-  background: #FAFAFA;
+  background: var(--text-ink);
   opacity: 0;
 }
 .method-cursor[data-visible="true"] { animation: method-blink 620ms step-end infinite; }
@@ -199,6 +199,14 @@ html.liquid-cursor-active .index-row {
   position: relative;
   z-index: 1;
 }
+
+.portfolio-band { background-color: var(--bg-gallery); }
+[data-theme="studio"] .portfolio-band { background-color: var(--bg-charcoal); }
+[data-theme="paper"] .portfolio-band.film-grain::before { content: none; }
+[data-theme="paper"] .credentials-strip { background-color: var(--bg-gallery); }
+
+.contact-email { background-color: var(--bg-gallery); }
+[data-theme="studio"] .contact-email { background-color: rgb(255 255 255 / .03); }
 
 /* ============================================================================
    SWISS CORNER-DOT CTA BUTTON (.dot-cta)
@@ -378,11 +386,11 @@ html.lenis body {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 2ch minmax(0, 1fr) minmax(0, 24%) auto;
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(.9rem, 2.5vw, 2.375rem);
-  min-height: clamp(11.25rem, 15.3vw, 13.75rem);
-  padding: 1rem clamp(1.5rem, 2.8vw, 2.5rem);
+  min-height: clamp(8.5rem, 11vw, 10.5rem);
+  padding: .75rem clamp(1.25rem, 2.4vw, 2.25rem);
   color: var(--text-ink);
   text-decoration: none;
   scroll-margin-top: 4.5rem;
@@ -424,8 +432,8 @@ html.lenis body {
 .work-details {
   display: grid;
   gap: .3rem;
-  min-height: 3.15rem;
-  margin-top: .55rem;
+  min-height: 2.55rem;
+  margin-top: .4rem;
   font: 400 .9rem/1.25 var(--font-sans);
   opacity: 0;
   visibility: hidden;
@@ -441,42 +449,7 @@ html.lenis body {
   font: 700 1.05rem/1 var(--font-display);
 }
 
-.work-artwork {
-  position: relative;
-  grid-column: 3;
-  display: grid;
-  place-items: center;
-  height: clamp(8rem, 12.8vw, 11rem);
-  pointer-events: none;
-  visibility: hidden;
-  clip-path: inset(0 0 0 100%);
-  opacity: 0;
-  transition: clip-path 420ms var(--work-ease), opacity 420ms var(--work-ease), visibility 420ms;
-}
-
-.work-artwork img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-
-.work-shree-cover {
-  display: grid;
-  place-content: center;
-  width: 100%;
-  height: 100%;
-  padding: .85rem;
-  background: var(--accent-oxblood);
-  color: var(--work-active-ink);
-  font: 700 clamp(1.3rem, 2.6vw, 2.6rem)/.88 var(--font-display);
-  letter-spacing: -.025em;
-}
-
-.work-shree-cover em { font: italic 400 1em/.9 var(--font-serif); }
-
 .work-action {
-  grid-column: 4;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -490,7 +463,6 @@ html.lenis body {
 .work-row:is(:focus-visible, [data-mouse-hover="true"]) { color: var(--work-active-ink); }
 .work-row:is(:focus-visible, [data-mouse-hover="true"])::before { clip-path: inset(0); }
 .work-row:is(:focus-visible, [data-mouse-hover="true"]) .work-details { opacity: 1; visibility: visible; transform: none; }
-.work-row:is(:focus-visible, [data-mouse-hover="true"]) .work-artwork { opacity: 1; visibility: visible; clip-path: inset(0); }
 .work-row:is(:focus-visible, [data-mouse-hover="true"]) .work-action svg { transform: translateX(4px); }
 
 /* Keep the existing cursor compact over the project links. */
@@ -502,7 +474,6 @@ html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g > circle:
 #strategy-vault .index-row[data-mouse-hover="true"] > div { transform: translateX(14px); }
 #strategy-vault .index-row[data-mouse-hover="true"] .vault-row-accent { color: #fafafa; }
 #strategy-vault .index-row[data-mouse-hover="true"] .vault-row-description { color: rgba(250, 250, 250, .9); }
-#strategy-vault .index-row[data-mouse-hover="true"] .vault-row-metrics { color: rgba(250, 250, 250, .8); }
 
 @media (max-width: 1000px) {
   .work-row { gap: 1rem; padding-inline: 1rem; }
@@ -511,15 +482,13 @@ html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g > circle:
 
 @media (max-width: 700px) {
   .work-row {
-    grid-template-columns: 2ch minmax(0, 1fr) auto;
-    min-height: 7.75rem;
+    min-height: 6.5rem;
     gap: .65rem;
     padding: .8rem .25rem;
   }
   .work-copy h3 { font-size: clamp(1.3rem, 5.1vw, 2.75rem); letter-spacing: -.035em; }
   .work-details { min-height: 0; margin-top: .35rem; font-size: .75rem; }
-  .work-artwork { display: none; }
-  .work-action { grid-column: 3; gap: .35rem; }
+  .work-action { gap: .35rem; }
   .work-number, .work-action { font-size: .6875rem; }
   .work-action svg { width: 16px; height: 16px; }
 }
