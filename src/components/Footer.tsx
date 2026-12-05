@@ -1,5 +1,7 @@
 import React from 'react';
-import { ArrowUp, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import { EditorialLettermark } from './EditorialLettermark.tsx';
+import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 import { usePortal } from './PortalTransition.tsx';
 
 interface FooterProps {
@@ -8,13 +10,14 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { triggerPortal } = usePortal();
+  const { motionEnabled } = useThemeMotion();
 
   const scrollToTop = () => {
     const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number) => void } }).__lenis;
     if (lenis) {
       lenis.scrollTo(0);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: motionEnabled ? 'smooth' : 'instant' });
     }
   };
 
@@ -25,15 +28,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           © {new Date().getFullYear()} ANAND GUPTA — CONTENT &amp; SOCIAL MEDIA STRATEGIST.
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="portfolio-footer-actions flex items-center gap-6">
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 micro-label hover:text-[#C9241B] transition-colors cursor-pointer"
-            aria-label="Back to top of page"
+            className="inline-grid h-11 w-11 place-items-center cursor-pointer transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+            aria-label="Back to top of page" title="Back to top"
           >
-            <span>TOP OF PAGE</span>
-            <ArrowUp className="w-3.5 h-3.5" />
+            <EditorialLettermark className="h-6 w-6" />
           </button>
 
           <button

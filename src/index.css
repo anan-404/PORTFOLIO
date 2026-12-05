@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./archivo.css";
 
 /* Satoshi by Deni Anggara / Indian Type Foundry. See public/fonts/satoshi/FFL.txt. */
 @font-face {
@@ -18,8 +19,8 @@
 }
 
 @theme {
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-display-black: "Archivo Black", "Archivo", system-ui, -apple-system, sans-serif;
   --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
   --font-mono: "Satoshi", system-ui, -apple-system, sans-serif;
 }
@@ -30,7 +31,7 @@
 :root,
 html[data-theme="paper"] {
   color-scheme: light;
-  --bg-gallery: #FAFAFA;
+  --bg-gallery: #EDE7DB;
   --bg-surface: #FFFFFF;
   --bg-charcoal: #111111;
   --bg-concrete: #E4E3DF;
@@ -74,7 +75,7 @@ html[data-theme="studio"] {
 }
 
 /* ============================================================================
-   BASE TYPOGRAPHY ("CULTURAL STRATEGIST" TRIAD)
+   BASE TYPOGRAPHY ("CULTURAL STRATEGIST")
    ============================================================================ */
 html {
   font-family: var(--font-sans);
@@ -109,15 +110,12 @@ body {
 .method-headline:focus-visible { outline: 2px solid #C9241B; outline-offset: 6px; }
 .method-word { display: inline-block; flex: none; }
 .method-tail, .method-measure-tail { display: inline-flex; align-items: baseline; flex: none; }
-.method-insert, .method-measure em {
+.method-insert {
   position: relative;
   display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
   color: #C9241B;
 }
-.method-insert[data-typed="true"], .method-measure em { margin-right: .19em; }
+.method-insert[data-typed="true"], .method-measure .method-insert { margin-right: .19em; }
 .method-insert::before { content: "\200b"; }
 .method-cursor {
   position: absolute;
@@ -424,7 +422,7 @@ html.lenis body {
 .work-copy { min-width: 0; }
 
 .work-copy h3 {
-  font: 700 clamp(2rem, 4.15vw, 4.5rem)/.98 var(--font-display);
+  font: 400 clamp(2rem, 4.15vw, 4.5rem)/.98 var(--font-display-black);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -573,4 +571,54 @@ html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g > circle:
   .editorial-cover { max-height: 360px; }
   .editorial-prose { width: 100%; max-width: none; }
   .editorial-vault-snapshot { gap: 1.5rem 1rem; }
+}
+
+/* Homepage section rhythm: keep internal index rules and let related sections flow. */
+#main-content > .portfolio-band:not(#contact) {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(2.25rem, 3.6vw, 3rem);
+}
+
+#main-content > #work {
+  padding-block: clamp(2.25rem, 4vw, 3rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+#main-content > #design {
+  padding-block: clamp(2.5rem, 4.25vw, 3.25rem) clamp(2rem, 3.5vw, 3rem);
+}
+
+#main-content > #strategy-vault {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 2.75vw, 2.25rem);
+}
+
+#main-content > #writing {
+  padding-block: clamp(2.25rem, 4vw, 3.25rem) clamp(2rem, 3.5vw, 3rem);
+  border-block-end: 0;
+}
+
+#main-content > #about {
+  padding-block: clamp(2.75rem, 4vw, 3.5rem) clamp(1.75rem, 3vw, 2.5rem);
+}
+
+#main-content > #credentials {
+  padding-block-end: clamp(1.75rem, 3vw, 2.5rem);
+  border-block-end: 0;
+}
+
+#main-content > #credentials .credentials-intro {
+  margin-block-start: 0;
+  padding-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  border-block-start: 0;
+}
+
+#main-content > #contact {
+  padding-block: clamp(3.5rem, 6vw, 4.75rem);
+}
+
+[data-theme="paper"] #main-content > :is(#home, .portfolio-band:not(#contact)) {
+  border-block-end: 0;
+}
+
+[data-theme="paper"] #main-content > #contact,
+[data-theme="paper"] #main-content > #credentials .credentials-strip {
+  border-block-width: 0;
 }

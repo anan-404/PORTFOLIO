@@ -182,10 +182,10 @@ export const ShreeCaseStudyView: React.FC<ShreeCaseStudyViewProps> = ({
         <div className="editorial-surface editorial-reading-layout">
           <EditorialMasthead
       eyebrow={project.categoryTag + ' / CASE STUDY'}
-      title={<>Shree <em className="font-serif font-normal">Girl Economics</em></>}
+      title={<>Shree <em className="not-italic font-medium">Girl Economics</em></>}
       intro={project.hook}
       metadata={<><span>{project.clientType || project.category}</span>{project.year && <span>{project.year}</span>}</>}
-      media={<blockquote className="editorial-pullquote font-serif italic">A peer lens for 17–25 Indian women.<span className="block font-sans not-italic text-sm text-[var(--text-muted)] mt-5">Psychology · Culture · Identity · Mechanics</span></blockquote>}
+      media={<blockquote className="editorial-pullquote font-sans">A peer lens for 17–25 Indian women.<span className="block text-sm text-[var(--text-muted)] mt-5">Psychology · Culture · Identity · Mechanics</span></blockquote>}
     ><div className="editorial-metrics">
   {project.metrics.map((metric) => (
     <div key={metric.label}><strong className="font-display">{metric.value}</strong><span>{metric.label}</span></div>

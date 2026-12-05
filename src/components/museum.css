@@ -24,15 +24,14 @@
 }
 
 .museum-header h2 {
-  font: 800 clamp(2.45rem, 8vw, 7rem)/.98 var(--font-display);
+  font: 400 clamp(2.45rem, 8vw, 7rem)/.98 var(--font-display-black);
   letter-spacing: -.045em;
   margin-block-end: clamp(1rem, 3vw, 2.5rem);
 }
 
-.museum-header h2 em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+.museum-header h2 span {
+  font-family: var(--font-display);
+  font-weight: 500;
 }
 
 .museum-controls {
@@ -110,8 +109,7 @@
   grid-column: 10 / span 3;
   margin-block-start: clamp(1rem, 3vw, 3.25rem);
 }
-.museum-gallery .museum-project[data-project="acid-lettering"],
-.museum-gallery .museum-project[data-project="shampoo-still-life"] {
+.museum-gallery .museum-project[data-project="t-shirt-designs"] {
   grid-column: 6 / span 4;
 }
 .museum-gallery .museum-project[data-project="roman-xii-denim"]:first-child {
@@ -261,25 +259,25 @@ html:has(.museum-exhibition[open]) { overflow: hidden; scrollbar-gutter: stable;
 
 .museum-stage { position: relative; min-width: 0; min-height: 0; }
 .museum-stage-viewport { position: absolute; inset: 0; overflow: hidden; }
-.museum-stage-viewport[data-zoom="false"] { touch-action: pan-y pinch-zoom; }
-.museum-stage-viewport[data-zoom="true"] { overflow: auto; overscroll-behavior: contain; }
+.museum-stage-viewport { touch-action: pan-y pinch-zoom; }
 
 .museum-stage-mat {
   display: grid;
   place-items: center;
-  width: max-content;
-  height: max-content;
-  min-width: 100%;
-  min-height: 100%;
+  width: 100%;
+  height: 100%;
   animation: museum-plate-in 240ms var(--museum-ease) both;
 }
 
-.museum-stage-mat img { max-width: none; object-fit: contain; }
+.museum-stage-mat img {
+  max-width: none;
+  object-fit: contain;
+  transition: width 250ms var(--museum-ease), height 250ms var(--museum-ease);
+}
 
 .museum-zoom-target { padding: 0; }
 .museum-zoom-target:focus-visible { outline-offset: -3px; }
 [data-zoom="true"] .museum-zoom-target { --museum-zoom-cursor: zoom-out; }
-[data-zoom="true"] .museum-zoom-target:active { --museum-zoom-cursor: grabbing; }
 
 .museum-flight {
   position: fixed;
@@ -333,7 +331,7 @@ html.liquid-cursor-active .museum-exhibition .museum-zoom-target img {
 
 @media (max-width: 699px) {
   .museum-controls { display: block; }
-  .museum-filters { overflow-x: auto; scrollbar-width: thin; padding-inline: 2px; }
+  .museum-filters { flex-wrap: wrap; column-gap: clamp(.65rem, 3vw, 1.2rem); }
   .museum-modes { border-block-end: 1px solid var(--museum-divider); }
   .museum-exhibition[open] { padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right)); }
   .museum-bottom { grid-template-columns: minmax(0, 1fr) auto; }
@@ -364,4 +362,83 @@ html.liquid-cursor-active .museum-exhibition .museum-zoom-target img {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Keep the archive in sight as the selected artwork opens above it. */
+.museum-project[data-exhibition-source="true"] .museum-cover { visibility: hidden; }
+
+.museum-exhibition[open] {
+  background: transparent;
+  color: #f7f2e9;
+}
+
+.museum-exhibition::backdrop {
+  background: rgb(16 14 13 / .72);
+  animation: museum-veil-in 360ms var(--museum-ease) both;
+}
+@keyframes museum-veil-in { from { opacity: 0; } to { opacity: 1; } }
+
+.museum-exhibition .museum-stage {
+  width: min(100%, 96rem);
+  height: 100%;
+  align-self: center;
+  justify-self: center;
+  animation: none;
+}
+.museum-stage-fit {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, 86vw, 67rem);
+  height: min(68dvh, 100%);
+  pointer-events: none;
+}
+.museum-exhibition:has(.museum-flight) .museum-stage { animation: none; }
+.museum-exhibition:has(.museum-flight) .museum-stage-mat { visibility: hidden; }
+.museum-flight { z-index: 2; }
+.museum-stage-mat img { box-shadow: 0 14px 40px rgb(0 0 0 / .22); }
+
+.museum-exhibition .museum-artwork-nav {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: min(100%, calc(var(--art-width, 100%) + 7rem));
+  transform: translateX(-50%);
+  justify-content: space-between;
+  pointer-events: none;
+  transition: width 250ms var(--museum-ease);
+}
+#design .museum-exhibition .museum-artwork-nav button {
+  pointer-events: auto;
+  border-radius: 50% !important;
+  background: #f3ede2;
+  color: #171513;
+  box-shadow: 0 2px 12px rgb(0 0 0 / .22);
+}
+.museum-exhibition .museum-artwork-nav button[aria-disabled="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.museum-exhibition .museum-artwork-nav button:focus-visible,
+.museum-exhibition .museum-top button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.museum-exhibition .museum-top { justify-content: space-between; gap: .25rem; flex-wrap: wrap; }
+.museum-artwork-groups { display: flex; gap: clamp(.5rem, 2vw, 1.5rem); align-items: center; }
+#design .museum-artwork-groups button { color: #f7f2e9; opacity: .72; text-underline-offset: .4em; }
+#design .museum-artwork-groups button[aria-pressed="true"],
+#design .museum-artwork-groups button:hover { opacity: 1; text-decoration: underline; }
+.museum-exhibition .museum-bottom { border: 0; }
+.museum-exhibition button[aria-disabled="true"] { color: #d8cec4; }
+.museum-artwork-count {
+  grid-column: 2;
+  grid-row: 1;
+  color: #eee7dc;
+  font: 650 .8125rem / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 699px) {
+  .museum-stage-fit { width: calc(100% - 2rem); height: min(75dvh, 93%); }
 }

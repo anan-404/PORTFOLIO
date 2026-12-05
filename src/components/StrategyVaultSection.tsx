@@ -54,7 +54,7 @@ export const StrategyVaultSection: React.FC = () => {
         {/* Clean Section Header */}
         <div className="pb-6 mb-10">
           <h2
-            className="font-display font-bold text-[var(--text-ink)] mb-3"
+            className="font-display-black font-normal text-[var(--text-ink)] mb-3"
             style={{
               fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
               lineHeight: 0.94,
@@ -62,9 +62,9 @@ export const StrategyVaultSection: React.FC = () => {
             }}
           >
             Strategy{' '}
-            <em className="font-serif italic font-normal text-[#C9241B]">
+            <span className="text-[#C9241B]">
               Vault
-            </em>
+            </span>
           </h2>
           <p className="font-sans text-sm sm:text-base text-[var(--text-muted)] max-w-xl">
             Account audits, market adaptations, and short-form scripts built before launch.
@@ -95,7 +95,7 @@ export const StrategyVaultSection: React.FC = () => {
               className="index-row cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#C9241B]"
             >
               <div className="py-7 sm:py-9 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
-                {/* Left 5 Columns: Complete Unclipped Title in Bricolage Grotesque */}
+                {/* Left 5 Columns: Complete Unclipped Title in Archivo */}
                 <div className="lg:col-span-5">
                   <h3
                     className="vault-row-accent font-display font-bold uppercase text-[#C9241B] transition-colors"

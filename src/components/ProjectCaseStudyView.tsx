@@ -257,7 +257,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                     The Result
                   </h2>
                   <div className="p-6 bg-[var(--bg-bone)]">
-                    <p className="font-serif italic text-lg sm:text-xl text-[var(--text-ink)] leading-relaxed">
+                    <p className="font-sans text-lg sm:text-xl text-[var(--text-ink)] leading-relaxed">
                       {project.narrative.result}
                     </p>
                   </div>
@@ -357,7 +357,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                               <div className="micro-label text-[var(--text-muted)] mb-1">
                                 OPENING HOOK
                               </div>
-                              <p className="font-serif italic text-base sm:text-lg text-[var(--text-ink)]">
+                              <p className="font-sans text-base sm:text-lg text-[var(--text-ink)]">
                                 &ldquo;{script.hook}&rdquo;
                               </p>
                             </div>

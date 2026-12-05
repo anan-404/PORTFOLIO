@@ -16,7 +16,6 @@ export const LiquidCursor: React.FC = () => {
   const [visible, setVisible] = useState(false);
 
   const outerRef = useRef<HTMLDivElement | null>(null);
-  const gooGroupRef = useRef<SVGGElement | null>(null);
   const nodeRefs = useRef<Array<SVGCircleElement | null>>([]);
   const viewTextPosRef = useRef<HTMLDivElement | null>(null);
 
@@ -43,11 +42,17 @@ export const LiquidCursor: React.FC = () => {
     let targetY = -100;
     let initialized = false;
     let leadScale = 1;
+    let cursorVisible = false;
+    let needsHitTest = false;
+    let lastPaint = 0;
+    let lastTarget: EventTarget | null = null;
 
     const nodes = NODE_SIZES.map(() => ({ x: -100, y: -100 }));
     let rafId = 0;
 
     const updateModeFromTarget = (el: EventTarget | null) => {
+      if (lastTarget === el) return;
+      lastTarget = el;
       if (!(el instanceof Element)) {
         if (modeRef.current !== 'rest') {
           modeRef.current = 'rest';
@@ -91,6 +96,14 @@ export const LiquidCursor: React.FC = () => {
       }
     };
 
+    const schedule = () => {
+      if (!rafId && !document.hidden) rafId = requestAnimationFrame(tick);
+    };
+    const show = (next: boolean) => {
+      if (cursorVisible === next) return;
+      cursorVisible = next;
+      setVisible(next);
+    };
     const syncPosition = (x: number, y: number, el: EventTarget | null) => {
       targetX = x;
       targetY = y;
@@ -101,15 +114,15 @@ export const LiquidCursor: React.FC = () => {
         }
         initialized = true;
       }
-      if (!rafId) rafId = requestAnimationFrame(tick);
-      setVisible(true);
+      show(true);
       updateModeFromTarget(el);
+      schedule();
     };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') {
         initialized = false;
-        setVisible(false);
+        show(false);
         return;
       }
       syncPosition(e.clientX, e.clientY, e.target);
@@ -122,14 +135,14 @@ export const LiquidCursor: React.FC = () => {
         return;
       }
       updateModeFromTarget(e.target);
+      schedule();
     };
 
     // Keep hover state & crimson blend accurate when user scrolls without moving mouse
     const handleScroll = () => {
       if (!initialized) return;
-      setVisible(true);
-      const underPointer = document.elementFromPoint(targetX, targetY);
-      updateModeFromTarget(underPointer);
+      needsHitTest = true;
+      schedule();
     };
 
     // Only hide when pointer genuinely leaves browser viewport bounds (prevents ViewTransition / scroll flicker)
@@ -141,7 +154,7 @@ export const LiquidCursor: React.FC = () => {
         e.clientY >= window.innerHeight
       ) {
         initialized = false;
-        setVisible(false);
+        show(false);
       }
     };
 
@@ -153,26 +166,26 @@ export const LiquidCursor: React.FC = () => {
       passive: true,
     });
 
-    const tick = () => {
+    const tick = (now: number) => {
+      rafId = 0;
       if (!document.hidden && initialized) {
+        if (needsHitTest) {
+          needsHitTest = false;
+          updateModeFromTarget(document.elementFromPoint(targetX, targetY));
+        }
+        const step = lastPaint ? Math.min(2, (now - lastPaint) / (1000 / 60)) : 1;
+        lastPaint = now;
+        const blend = (amount: number) => 1 - (1 - amount) ** step;
         const activeMode = modeRef.current;
 
         // Node 0 (lead): tightly lerps (0.38) toward mouse coordinates
-        nodes[0].x += (targetX - nodes[0].x) * 0.38;
-        nodes[0].y += (targetY - nodes[0].y) * 0.38;
+        nodes[0].x += (targetX - nodes[0].x) * blend(0.38);
+        nodes[0].y += (targetY - nodes[0].y) * blend(0.38);
 
         // Node 0 scale target: 18px rest -> 54px expand (3.0x) -> 68px view (3.778x)
         const targetLeadScale =
           activeMode === 'view' ? 68 / 18 : activeMode === 'expand' ? 54 / 18 : 1;
-        leadScale += (targetLeadScale - leadScale) * 0.2;
-
-        if (gooGroupRef.current) {
-          if (activeMode === 'view') {
-            gooGroupRef.current.removeAttribute('filter');
-          } else {
-            gooGroupRef.current.setAttribute('filter', 'url(#liquid-goo)');
-          }
-        }
+        leadScale += (targetLeadScale - leadScale) * blend(0.2);
 
         const leadEl = nodeRefs.current[0];
         if (leadEl) {
@@ -181,14 +194,14 @@ export const LiquidCursor: React.FC = () => {
           )})`;
         }
 
-        if (viewTextPosRef.current) {
+        if (activeMode === 'view' && viewTextPosRef.current) {
           viewTextPosRef.current.style.transform = `translate3d(${nodes[0].x}px, ${nodes[0].y}px, 0) translate(-50%, -50%)`;
         }
 
         // Nodes 1-6 (trail): cascade lerp 0.32 -> 0.24 in rest; tuck smoothly into Node 0 when expanded
         for (let i = 1; i < nodes.length; i++) {
           const leader = activeMode === 'rest' ? nodes[i - 1] : nodes[0];
-          const lerp = activeMode === 'rest' ? TRAIL_LERPS[i - 1] : 0.55;
+          const lerp = blend(activeMode === 'rest' ? TRAIL_LERPS[i - 1] : 0.55);
           nodes[i].x += (leader.x - nodes[i].x) * lerp;
           nodes[i].y += (leader.y - nodes[i].y) * lerp;
 
@@ -198,9 +211,11 @@ export const LiquidCursor: React.FC = () => {
             trailEl.style.transform = `translate3d(${nodes[i].x}px, ${nodes[i].y}px, 0) scale(${trailScale})`;
           }
         }
+        const settling = Math.abs(leadScale - targetLeadScale) > .002 ||
+          nodes.some(node => Math.abs(node.x - targetX) > .1 || Math.abs(node.y - targetY) > .1);
+        if (settling) schedule();
+        else lastPaint = 0;
       }
-
-      rafId = initialized ? requestAnimationFrame(tick) : 0;
     };
 
     return () => {
@@ -253,7 +268,7 @@ export const LiquidCursor: React.FC = () => {
           </filter>
         </defs>
 
-        <g ref={gooGroupRef} filter={mode === 'view' ? undefined : 'url(#liquid-goo)'}>
+        <g filter={mode === 'view' ? undefined : 'url(#liquid-goo)'}>
           {NODE_SIZES.map((size, idx) => (
             <circle
               key={idx}

@@ -44,7 +44,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             <h2
-              className="font-display font-bold"
+              className="font-display-black font-normal"
               style={{
                 fontSize: 'clamp(2.4rem, 5vw, 4.4rem)',
                 lineHeight: 0.96,
@@ -52,9 +52,9 @@ export const ContactSection: React.FC = () => {
               }}
             >
               Have something worth{' '}
-              <em className="font-serif italic font-normal text-[#C9241B]">
+              <span className="text-[#C9241B]">
                 thinking
-              </em>{' '}
+              </span>{' '}
               about?
             </h2>
 

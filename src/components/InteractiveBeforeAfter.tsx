@@ -18,7 +18,7 @@ export const InteractiveBeforeAfter: React.FC<InteractiveBeforeAfterProps> = ({ 
             <GitCommit className="w-3.5 h-3.5" />
             <span>Iterative Evolution Audit</span>
           </div>
-          <h4 className="font-serif text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-100">
+          <h4 className="font-display text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-100">
             Formative Prototype vs. Shipped Architecture
           </h4>
         </div>
@@ -71,7 +71,7 @@ export const InteractiveBeforeAfter: React.FC<InteractiveBeforeAfterProps> = ({ 
               <span>Phase 02 / Early Exploration</span>
             </div>
 
-            <h5 className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 mb-2">
+            <h5 className="font-display text-lg font-semibold text-stone-900 dark:text-stone-100 mb-2">
               {evolution.initialTitle}
             </h5>
 
@@ -114,7 +114,7 @@ export const InteractiveBeforeAfter: React.FC<InteractiveBeforeAfterProps> = ({ 
               <span>Phase 05 / Production Shipped Artifact</span>
             </div>
 
-            <h5 className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 mb-2">
+            <h5 className="font-display text-lg font-semibold text-stone-900 dark:text-stone-100 mb-2">
               {evolution.refinedTitle}
             </h5>
 

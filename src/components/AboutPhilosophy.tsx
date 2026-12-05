@@ -13,7 +13,7 @@ export const AboutPhilosophy: React.FC = () => {
           {/* Left 5 Columns: Display headline and slowly changing portraits */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-8">
             <h2
-              className="font-display font-bold text-[var(--text-ink)]"
+              className="font-display-black font-normal text-[var(--text-ink)]"
               style={{
                 fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
                 lineHeight: 0.96,
@@ -21,23 +21,23 @@ export const AboutPhilosophy: React.FC = () => {
               }}
             >
               Content with a purpose, a{' '}
-              <em className="font-serif italic font-normal text-[#C9241B] pr-1">
+              <span className="text-[#C9241B] pr-1">
                 Personality
-              </em>
+              </span>
               , and something interesting to say.
             </h2>
 
             <AboutPhotoCarousel />
           </div>
 
-          {/* Right 7 Columns: Satoshi Bio Copy, Newsreader Pull Quote & 2-Col Hairline Grid */}
+          {/* Right 7 Columns: Satoshi Bio Copy, Pull Quote & 2-Col Hairline Grid */}
           <div className="lg:col-span-7 space-y-8 lg:pt-2">
             <p className="font-sans text-lg sm:text-xl text-[var(--text-ink)] leading-relaxed">
               I am a Content and Social Media Strategist with a soft spot for good ideas and an obsession with the thinking behind them. I turn research, audience insights, and brand goals into content that has a purpose, a personality, and something interesting to say.
             </p>
 
-            {/* Sharp 2px Crimson Left-Bordered Pull Quote in Newsreader */}
-            <blockquote className="pl-6 py-2 border-l-2 border-[#C9241B] font-serif italic text-xl sm:text-2xl text-[var(--text-ink)] leading-snug">
+            {/* Sharp 2px Crimson Left-Bordered Pull Quote */}
+            <blockquote className="pl-6 py-2 border-l-2 border-[#C9241B] font-sans text-xl sm:text-2xl text-[var(--text-ink)] leading-snug">
               &ldquo;I ask questions, overthink the details, and believe the internet has enough content that nobody asked for.&rdquo;
             </blockquote>
 

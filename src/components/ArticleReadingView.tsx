@@ -34,7 +34,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        triggerPortal('Writing', onBackToWriting, 'WRITING');
+        triggerPortal('Journal', onBackToWriting, 'JOURNAL');
       }
     };
 
@@ -84,7 +84,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         return (
           <h3
             key={i}
-            className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[var(--text-ink)] mt-12 mb-4"
+            className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[var(--text-ink)] mt-12 mb-4"
           >
             {trimmed.replace('### ', '')}
           </h3>
@@ -95,7 +95,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         return (
           <h2
             key={i}
-            className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mt-14 mb-5 pt-6"
+            className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)] mt-14 mb-5 pt-6"
           >
             {trimmed.replace('## ', '')}
           </h2>
@@ -111,7 +111,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
               return (
                 <li
                   key={idx}
-                  className="font-serif text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.68]"
+                  className="text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.68]"
                 >
                   {renderInlineFormatting(cleanText)}
                 </li>
@@ -124,7 +124,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       return (
         <p
           key={i}
-          className="font-serif text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.72] my-6"
+          className="text-lg sm:text-[19px] text-[var(--text-ink)]/90 leading-[1.72] my-6"
         >
           {renderInlineFormatting(trimmed)}
         </p>
@@ -156,7 +156,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => triggerPortal('Writing', onBackToWriting)}
+            onClick={() => triggerPortal('Journal', onBackToWriting)}
             className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
             <button
               type="button"
-              onClick={() => triggerPortal('Writing', onBackToWriting)}
+              onClick={() => triggerPortal('Journal', onBackToWriting)}
               className="micro-label text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer transition-colors"
             >
               CLOSE ×
@@ -197,16 +197,13 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
           className="editorial-surface editorial-reading-layout"
         >
           <EditorialMasthead
-  eyebrow={article.category}
-  title={article.headline}
-  intro={article.subtitle}
-  metadata={<><span>By {article.author}</span><span>{article.publishedAt}</span><span>{article.readingTimeMinutes} min read</span></>}
-  media={article.coverImageUrl
-    ? <img src={article.coverImageUrl} alt={article.title} className="editorial-cover" />
-    : article.pullQuote && <blockquote className="editorial-pullquote font-serif italic">&ldquo;{article.pullQuote}&rdquo;</blockquote>}
-/>
+            title={article.headline}
+            media={article.coverImageUrl
+              ? <img src={article.coverImageUrl} alt={article.title} className="editorial-cover" />
+              : article.pullQuote && <blockquote className="editorial-pullquote font-sans">&ldquo;{article.pullQuote}&rdquo;</blockquote>}
+          />
 
-          <div className="editorial-prose">
+          <div className="editorial-prose font-sans">
 
 
             <div>{renderFormattedBody(article.body)}</div>
@@ -214,11 +211,11 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
             <footer className="mt-16 pt-8 flex items-center justify-between gap-4">
               <button
                 type="button"
-                onClick={() => triggerPortal('Writing', onBackToWriting, 'WRITING')}
+                onClick={() => triggerPortal('Journal', onBackToWriting, 'JOURNAL')}
                 className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>RETURN TO WRITING</span>
+                <span>RETURN TO JOURNAL</span>
               </button>
 
               <span className="micro-label text-[var(--text-muted)]">

@@ -30,25 +30,22 @@ export const FieldNotesSection: React.FC<FieldNotesSectionProps> = ({
         {/* Clean Section Header */}
         <div className="pb-6 mb-12 border-b border-[var(--border-hairline)]">
           <h2
-            className="font-display font-bold text-[var(--text-ink)]"
+            className="font-display-black font-normal text-[var(--text-ink)]"
             style={{
               fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
               lineHeight: 0.94,
               letterSpacing: '-0.035em',
             }}
           >
-            <em className="font-serif italic font-normal text-[#C9241B]">
-              Writing
-            </em>
+            <span className="text-[#C9241B]">
+              Journal
+            </span>
           </h2>
         </div>
 
         {/* Featured Essay Block (0px Surface with Left 3px Crimson Accent Edge) */}
         {featured && (
           <div className="mb-14">
-            <div className="micro-label text-[var(--text-muted)] mb-3">
-              FEATURED ESSAY
-            </div>
             <article
               onClick={() => handleOpenArticle(featured)}
               onKeyDown={(e) => {
@@ -59,36 +56,15 @@ export const FieldNotesSection: React.FC<FieldNotesSectionProps> = ({
               }}
               tabIndex={0}
               role="button"
-              aria-label={`Read featured essay: ${featured.title}`}
+              aria-label={`Read essay: ${featured.headline}`}
               className="group cursor-pointer bg-[var(--bg-surface)] border border-[var(--border-hairline)] border-l-[3px] border-l-[#C9241B] p-7 sm:p-10 hover:border-[var(--text-ink)] hover:border-l-[#C9241B] transition-colors focus-visible:outline-2 focus-visible:outline-[#C9241B]"
             >
-              <div className="flex flex-wrap items-center gap-3 micro-label text-[var(--text-muted)] mb-4">
-                <span className="text-[#C9241B]">{featured.category}</span>
-                <span>/</span>
-                <span>{featured.readingTimeMinutes} MIN READ</span>
-                <span>/</span>
-                <span>BY {featured.author.toUpperCase()}</span>
-              </div>
-
               <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.03em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-[1.04] mb-4 max-w-4xl">
                 {featured.headline}
               </h3>
 
-              <p className="font-sans text-base sm:text-lg text-[var(--text-muted)] leading-relaxed mb-6 max-w-3xl">
-                {featured.subtitle}
-              </p>
-
-              {featured.pullQuote && (
-                <blockquote className="p-5 mb-6 border-l-2 border-[#C9241B] bg-[var(--bg-gallery)] font-serif italic text-lg sm:text-xl text-[var(--text-ink)]">
-                  &ldquo;{featured.pullQuote}&rdquo;
-                </blockquote>
-              )}
-
-              <div className="pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between micro-label">
-                <span className="text-[var(--text-muted)]">{featured.publishedAt}</span>
-                <span className="text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
-                  READ FULL ESSAY ↗
-                </span>
+              <div className="micro-label text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
+                READ FULL ESSAY ↗
               </div>
             </article>
           </div>
@@ -110,24 +86,12 @@ export const FieldNotesSection: React.FC<FieldNotesSectionProps> = ({
                   }}
                   tabIndex={0}
                   role="button"
-                  aria-label={`Read article: ${article.title}`}
-                  className="py-7 group cursor-pointer flex flex-col md:flex-row md:items-end justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#C9241B]"
+                  aria-label={`Read essay: ${article.title}`}
+                  className="py-7 group cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-[#C9241B]"
                 >
-                  <div className="max-w-3xl">
-                    <div className="flex items-center gap-3 micro-label text-[var(--text-muted)] mb-2">
-                      <span className="text-[#C9241B]">{article.category}</span>
-                      <span>/</span>
-                      <span>{article.readingTimeMinutes} MIN READ</span>
-                    </div>
-
-                    <h4 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-tight mb-1.5">
-                      {article.title}
-                    </h4>
-
-                    <p className="font-sans text-sm sm:text-base text-[var(--text-muted)]">
-                      {article.subtitle}
-                    </p>
-                  </div>
+                  <h3 className="max-w-3xl font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors leading-tight">
+                    {article.title}
+                  </h3>
 
                   <div className="shrink-0 micro-label text-[var(--text-ink)] group-hover:text-[#C9241B] transition-colors">
                     READ ↗

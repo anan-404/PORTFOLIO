@@ -105,7 +105,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
             <span>Archival Dossier // {study.year}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-stone-900 dark:text-stone-50 tracking-tight leading-[1.12] mb-6 text-balance">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-stone-900 dark:text-stone-50 tracking-tight leading-[1.12] mb-6 text-balance">
             {study.title}
           </h1>
 
@@ -346,7 +346,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
                       <span className="uppercase tracking-wider">Phase: {art.phase}</span>
                       <ZoomIn className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
-                    <h3 className="font-serif text-base font-semibold text-stone-900 dark:text-stone-100 mb-2 group-hover:text-stone-700 dark:group-hover:text-stone-300 transition-colors">
+                    <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100 mb-2 group-hover:text-stone-700 dark:group-hover:text-stone-300 transition-colors">
                       {art.title}
                     </h3>
                     <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed line-clamp-3">
@@ -390,11 +390,11 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
 
             {/* Client Testimonial */}
             <div className="p-8 border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/60 rounded-lg">
-              <blockquote className="font-serif text-lg sm:text-xl italic text-stone-800 dark:text-stone-200 leading-relaxed mb-6">
+              <blockquote className="font-display text-lg sm:text-xl italic text-stone-800 dark:text-stone-200 leading-relaxed mb-6">
                 "{study.clientQuote.quote}"
               </blockquote>
               <div className="flex items-center gap-3 text-xs font-mono">
-                <div className="w-8 h-8 rounded-full bg-stone-300 dark:bg-stone-700 flex items-center justify-center font-serif font-bold text-stone-800 dark:text-stone-200">
+                <div className="w-8 h-8 rounded-full bg-stone-300 dark:bg-stone-700 flex items-center justify-center font-display font-bold text-stone-800 dark:text-stone-200">
                   {study.clientQuote.author[0]}
                 </div>
                 <div>
@@ -419,7 +419,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
                 <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
                 <span>Previous Case Study</span>
               </div>
-              <div className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 truncate">
+              <div className="font-display text-lg font-semibold text-stone-900 dark:text-stone-100 truncate">
                 {prevStudy.title}
               </div>
             </button>
@@ -432,7 +432,7 @@ export const CaseStudyDetail: React.FC<CaseStudyDetailProps> = ({
                 <span>Next Case Study</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </div>
-              <div className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 truncate">
+              <div className="font-display text-lg font-semibold text-stone-900 dark:text-stone-100 truncate">
                 {nextStudy.title}
               </div>
             </button>

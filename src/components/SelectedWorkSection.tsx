@@ -39,8 +39,8 @@ export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProp
       aria-labelledby="selected-work-title" data-motion={motionEnabled ? 'on' : 'off'}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         <h2 id="selected-work-title"
-          className="mb-5 md:mb-6 font-display font-extrabold tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
-          Selected <em className="font-serif font-normal text-[var(--accent-crimson)]">Work</em>
+          className="mb-5 md:mb-6 font-display-black font-normal tracking-[-0.035em] text-[clamp(2.4rem,4.8vw,4rem)] leading-none">
+          Selected <span className="text-[var(--accent-crimson)]">Work</span>
         </h2>
 
         <ol className="work-index" role="list">

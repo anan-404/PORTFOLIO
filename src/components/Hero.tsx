@@ -2,6 +2,15 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
+// Pair-specific optical adjustments on top of the wordmark's display tracking.
+const wordmarkLetters = [
+  { letter: 'A', kern: '0' },
+  { letter: 'N', kern: '-.016em' },
+  { letter: 'A', kern: '-.018em' },
+  { letter: 'N', kern: '-.015em' },
+  { letter: 'D', kern: '-.030em' },
+];
+
 interface HeroProps {
   onExploreWork: () => void;
   onExploreWriting?: () => void;
@@ -30,30 +39,28 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
 
         {/* Center Asymmetric 12-Column Grid — Tight Above-the-Fold Composition */}
         <div className="my-auto py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          {/* Left (7 cols): Controlled Mixed-Case Bricolage Grotesque + Newsreader Italic Headline */}
+          {/* Left (7 cols): Controlled mixed-case display headline */}
           <div className="lg:col-span-7">
             <h1
-              className="font-display font-bold text-[var(--text-ink)] select-none"
+              className="font-display-black font-normal text-[var(--text-ink)] select-none"
               style={{
                 fontSize: 'clamp(2.6rem, 4.7vw, 4.6rem)',
                 lineHeight: 0.98,
-                letterSpacing: '-0.035em',
+                letterSpacing: '-0.048em',
+                fontKerning: 'normal',
               }}
             >
               Social strategy built for your{' '}
-              <em className="font-serif italic font-normal text-[var(--accent-crimson)] pr-1">
+              <span className="text-[var(--accent-crimson)] pr-1">
                 Brand Goals
-              </em>{' '}
-              and{' '}
-              <em className="font-serif italic font-normal">
-                Lasting Trust.
-              </em>
+              </span>{' '}
+              and Lasting Trust.
             </h1>
           </div>
 
           {/* Right (5 cols): Positioned Cleanly Alongside Headline (Zero Top-Right Void) */}
           <div className="lg:col-span-5 flex flex-col items-start gap-6 lg:pb-1">
-            <p className="font-sans text-[19px] sm:text-[21px] leading-[1.35] font-normal text-[var(--text-ink)]">
+            <p className="font-sans text-[19px] sm:text-[21px] leading-[1.35] tracking-[-0.012em] font-normal text-[var(--text-ink)]">
               I audit where your brand stands, align your guidelines with your content pillars, and build an organic presence that earns genuine retention and community.
             </p>
 
@@ -61,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
               <button
                 type="button"
                 onClick={onExploreWork}
-                className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[var(--text-ink)] hover:text-[var(--accent-crimson)] transition-colors cursor-pointer"
+                className="font-sans text-[12px] font-bold uppercase tracking-[0.095em] text-[var(--text-ink)] hover:text-[var(--accent-crimson)] transition-colors cursor-pointer"
               >
                 SEE THE WORK ↓
               </button>
@@ -69,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
               <button
                 type="button"
                 onClick={onContact}
-                className="font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)] hover:text-[var(--accent-crimson)] hover:underline underline-offset-4 transition-colors cursor-pointer"
+                className="font-sans text-[12px] font-semibold uppercase tracking-[0.095em] text-[var(--text-muted)] hover:text-[var(--accent-crimson)] hover:underline underline-offset-4 transition-colors cursor-pointer"
               >
                 LET&apos;S CONNECT →
               </button>
@@ -87,20 +94,25 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
                 ? { y: wordmarkY, scale: wordmarkScale, transformOrigin: 'bottom left' }
                 : undefined
             }
-            className="font-display font-extrabold uppercase text-[var(--text-ink)] select-none will-change-transform"
+            className="font-display-black font-normal uppercase text-[var(--text-ink)] select-none will-change-transform"
           >
-            <div
+            <div className="hero-wordmark whitespace-nowrap"
               style={{
                 fontSize: 'clamp(4.2rem, 15.5vw, 13.5rem)',
                 lineHeight: 0.82,
                 letterSpacing: '-0.05em',
               }}
             >
-              ANAND
+              <span className="sr-only">ANAND</span>
+              <span aria-hidden="true" className="inline-flex">
+                {wordmarkLetters.map(({ letter, kern }, index) => (
+                  <span key={index} style={{ marginInlineStart: kern }}>{letter}</span>
+                ))}
+              </span>
             </div>
           </motion.div>
 
-          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.015em] text-[var(--text-ink)] pb-16 md:pb-5 md:pr-20 lg:pr-24 md:text-right shrink-0">
+          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.027em] text-[var(--text-ink)] pb-16 md:pb-5 md:pr-20 lg:pr-24 md:text-right min-w-0">
             CONTENT &amp; SOCIAL MEDIA STRATEGIST
           </div>
         </div>

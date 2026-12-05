@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import './how-i-think.css';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 const WORKFLOW_STEPS = [
@@ -23,23 +24,152 @@ const WORKFLOW_STEPS = [
 const EDITORIAL_PRINCIPLES = [
   {
     index: '01',
-    title: 'GOOD IDEAS BEAT LOUD NOISE',
+    title: 'Good ideas beat loud noise.',
     description:
       'Brands that chase 10-second algorithmic trends usually burn out fast. Good content earns genuine authority by respecting the reader’s intelligence and offering something smart to chew on.',
   },
   {
     index: '02',
-    title: 'SIMPLE WORDS, CLEAR THINKING',
+    title: 'Simple words, clear thinking.',
     description:
       'Corporate jargon is usually a disguise for having nothing to say. If an idea cannot be explained in plain, punchy English over coffee, it is not ready to publish.',
   },
   {
     index: '03',
-    title: 'GIVE PEOPLE A REASON TO CARE',
+    title: 'Give people a reason to care.',
     description:
       'Every piece of content should have a purpose, a personality, and an honest point of view. If it feels like homework to read, nobody is going to remember it.',
   },
 ];
+
+const EDITORIAL_LEDE = 'Good content is not an accident. It comes from genuine empathy, sharp questions, and a refusal to be boring.';
+
+const READING_BEAT = 3;
+const readingCopy: Array<{ lead?: string; text: string }> = [
+  { text: EDITORIAL_LEDE },
+  ...EDITORIAL_PRINCIPLES.map(({ title, description }) => ({ lead: title, text: description })),
+];
+const wordsIn = (text: string) => text.trim().split(/\s+/);
+const readingScore = readingCopy.reduce<Array<{ lead?: string; text: string; start: number; end: number }>>(
+  (score, paragraph) => {
+    const start = score.length ? score[score.length - 1].end + READING_BEAT : 0;
+    const count = wordsIn(paragraph.text).length + (paragraph.lead ? wordsIn(paragraph.lead).length : 0);
+    score.push({ ...paragraph, start, end: start + count });
+    return score;
+  }, [],
+);
+const readingLength = readingScore[readingScore.length - 1].end;
+
+function ReadingParagraph({ text, lead, start, className }: {
+  text: string;
+  lead?: string;
+  start: number;
+  className?: string;
+}) {
+  const leadingWords = lead ? wordsIn(lead) : [];
+  const renderWords = (items: string[], offset: number) => items.map((word, index) => (
+    <React.Fragment key={index}>
+      {offset + index > 0 ? ' ' : null}
+      <span className="how-i-think__word"
+        style={{ '--word-start': (start + offset + index) / readingLength } as React.CSSProperties}>
+        {word}
+      </span>
+    </React.Fragment>
+  ));
+  return (
+    <p className={className}>
+      {lead && <strong>{renderWords(leadingWords, 0)}</strong>}
+      {renderWords(wordsIn(text), leadingWords.length)}
+    </p>
+  );
+}
+
+function ThinkHeading({ enabled }: { enabled: boolean }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    const element = heading.current;
+    if (!element || !enabled || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          element.dataset.thinkSpark = 'waiting';
+        } else if (entry.intersectionRatio >= .65 && element.dataset.thinkSpark !== 'lit') {
+          element.dataset.thinkSpark = 'lit';
+        }
+      }
+    }, { threshold: [0, .65] });
+    element.dataset.thinkSpark = 'waiting';
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      delete element.dataset.thinkSpark;
+    };
+  }, [enabled]);
+
+  return (
+    <h2 ref={heading} id="how-i-think-title" className="how-i-think__title" aria-label="How I Think">
+      How I <span className="think-idea" aria-hidden="true">Th<span className="think-idea__stem">&#305;<svg
+        className="think-idea__bulb" viewBox="0 0 32 42" aria-hidden="true" focusable="false">
+        <path d="M16 1C7.9 1 2 7.1 2 14.6c0 5.2 2.7 8.4 5.1 11.5 1.8 2.2 2.6 4.1 2.9 6.1h12c.3-2 1.1-3.9 2.9-6.1 2.4-3.1 5.1-6.3 5.1-11.5C30 7.1 24.1 1 16 1Z" />
+        <rect x="9" y="34" width="14" height="3" rx="1.5" />
+        <rect x="10" y="39" width="12" height="2.5" rx="1.25" />
+      </svg></span>nk</span>
+    </h2>
+  );
+}
+
+function ReadingArticle({ enabled }: { enabled: boolean }) {
+  const article = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = article.current;
+    const first = element?.querySelector('.how-i-think__lede');
+    if (!element || !first) return;
+    if (!enabled) return;
+    let frame = 0;
+    let lastProgress = -1;
+    element.dataset.readingMotion = 'true';
+    const update = () => {
+      frame = 0;
+      const top = first.getBoundingClientRect().top;
+      const length = element.getBoundingClientRect().bottom - top;
+      const height = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (height * .88 - top) / (height * .46 + length)));
+      // Keep the reading reveal reversible without invalidating offscreen text on every scroll frame.
+      if (lastProgress !== progress) {
+        lastProgress = progress;
+        element.style.setProperty('--reading-progress', String(progress));
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(element);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      delete element.dataset.readingMotion;
+      element.style.removeProperty('--reading-progress');
+    };
+  }, [enabled]);
+
+  return (
+    <article ref={article} id="how-i-think" className="how-i-think" aria-labelledby="how-i-think-title"
+      style={{ '--reading-rate': readingLength * 1.35 } as React.CSSProperties}>
+      <ThinkHeading enabled={enabled} />
+      <ReadingParagraph {...readingScore[0]} className="how-i-think__lede" />
+      <div className="how-i-think__body">
+        {readingScore.slice(1).map((paragraph) => <ReadingParagraph key={paragraph.start} {...paragraph} />)}
+      </div>
+    </article>
+  );
+}
 
 export const WorkflowPrinciplesBand: React.FC = () => {
   const headline = useRef<HTMLButtonElement>(null);
@@ -154,7 +284,7 @@ export const WorkflowPrinciplesBand: React.FC = () => {
             </button>
           </h2>
           <span ref={measurement} className="method-measure" aria-hidden="true">
-            <span>Audit.</span><span>Align.</span><span className="method-measure-tail"><em>Experiment.</em><span>Execute.</span></span>
+            <span>Audit.</span><span>Align.</span><span className="method-measure-tail"><span className="method-insert">Experiment.</span><span>Execute.</span></span>
           </span>
           <div id={detailsId} className="method-details" data-open={expanded} inert={!expanded}>
             <div className="method-details-inner">
@@ -169,52 +299,7 @@ export const WorkflowPrinciplesBand: React.FC = () => {
           </div>
         </div>
 
-        {/* Part 2: Editorial Principles */}
-        <div className="pt-16 border-t border-[var(--border-hairline)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <h2
-              className="font-display font-bold mb-5"
-              style={{
-                fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)',
-                lineHeight: 0.94,
-                letterSpacing: '-0.035em',
-              }}
-            >
-              How I{' '}
-              <em className="font-serif italic font-normal text-[#C9241B]">
-                Think
-              </em>
-            </h2>
-            <p className="font-sans text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-md">
-              Good content is not an accident. It comes from genuine empathy, sharp questions, and a refusal to be boring.
-            </p>
-          </div>
-
-          <div className="lg:col-span-7 border-t border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
-            {EDITORIAL_PRINCIPLES.map((pr) => (
-              <div
-                key={pr.index}
-                className="py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
-              >
-                <div className="md:col-span-2">
-                  <span className="micro-label text-[#C9241B]">
-                    {pr.index}
-                  </span>
-                </div>
-                <div className="md:col-span-4">
-                  <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] leading-tight">
-                    {pr.title}
-                  </h3>
-                </div>
-                <div className="md:col-span-6">
-                  <p className="font-sans text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                    {pr.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ReadingArticle enabled={!instant} />
       </div>
     </section>
   );

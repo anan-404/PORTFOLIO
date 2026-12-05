@@ -140,7 +140,7 @@ export const MethodologyExplorer: React.FC<MethodologyExplorerProps> = ({ onSele
                       </span>
                     )}
                   </div>
-                  <div className={`font-serif text-base sm:text-lg font-semibold ${
+                  <div className={`font-display text-base sm:text-lg font-semibold ${
                     isActive ? 'text-stone-900 dark:text-stone-50' : 'text-stone-700 dark:text-stone-300'
                   }`}>
                     {stage.title}
@@ -157,7 +157,7 @@ export const MethodologyExplorer: React.FC<MethodologyExplorerProps> = ({ onSele
               <span>100% Deterministic Standards</span>
             </div>
 
-            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 mb-4">
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 mb-4">
               {stages[activeStageIndex].title}
             </h3>
 
@@ -205,7 +205,7 @@ export const MethodologyExplorer: React.FC<MethodologyExplorerProps> = ({ onSele
                 <Layers className="w-4 h-4" />
                 <span>Pattern Codex</span>
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 tracking-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-100 tracking-tight">
                 Design Thinking Architectural Patterns
               </h3>
             </div>
@@ -240,7 +240,7 @@ export const MethodologyExplorer: React.FC<MethodologyExplorerProps> = ({ onSele
                     <span className="uppercase tracking-wider">{pat.category} Pattern</span>
                   </div>
 
-                  <h4 className="font-serif text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">
+                  <h4 className="font-display text-lg font-semibold text-stone-900 dark:text-stone-100 mb-3">
                     {pat.title}
                   </h4>
 

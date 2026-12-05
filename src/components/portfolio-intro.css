@@ -1,0 +1,99 @@
+html.portfolio-intro-active { overflow: hidden; }
+
+.portfolio-intro {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--text-ink);
+  background: var(--bg-gallery);
+  animation: portfolio-intro-fade 540ms ease-in-out 4150ms both;
+}
+
+.portfolio-intro__wash, .portfolio-intro__wash i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portfolio-intro__wash i {
+  background:
+    radial-gradient(ellipse at 46% 79%, color-mix(in srgb, var(--accent-crimson) 8%, transparent), transparent 66%),
+    radial-gradient(ellipse at 84% 18%, color-mix(in srgb, var(--accent-crimson) 3%, transparent), transparent 60%);
+  opacity: 0;
+  animation: portfolio-intro-wash var(--beat-length, 1490ms) ease var(--beat-start, 0ms) both;
+}
+
+.portfolio-intro__titles {
+  position: relative;
+  display: grid;
+  width: min(88vw, 1100px);
+  place-items: center;
+  text-align: center;
+}
+.portfolio-intro__titles p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.88rem, 4.45vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+  opacity: 0;
+  animation: portfolio-intro-beat var(--beat-length, 1490ms) linear var(--beat-start, 0ms) both;
+}
+.portfolio-intro__titles p:nth-child(2), .portfolio-intro__wash i:nth-child(2) { --beat-start: 1450ms; }
+.portfolio-intro__titles p:nth-child(3), .portfolio-intro__wash i:nth-child(3) {
+  --beat-start: 2900ms;
+  --beat-length: 1440ms;
+  animation-fill-mode: both;
+}
+.portfolio-intro__titles span {
+  display: inline-block;
+  padding: .05em .07em;
+  background: linear-gradient(90deg, var(--text-ink) 0 40%, var(--accent-crimson) 49%, transparent 59% 100%);
+  background-size: 245% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  color: transparent;
+  animation: portfolio-intro-sweep 570ms var(--ease-swiss) var(--beat-start, 0ms) both;
+}
+.portfolio-intro__skip {
+  position: absolute;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  padding: .8rem 1rem;
+  min-height: 44px;
+  color: var(--text-muted);
+  font: 600 .68rem/1.35 var(--font-sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.portfolio-intro__skip:is(:hover, :focus-visible) { color: var(--text-ink); }
+.portfolio-intro__skip:focus-visible { outline: 1px solid currentColor; outline-offset: -3px; }
+
+@keyframes portfolio-intro-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes portfolio-intro-beat {
+  0% { opacity: 0; transform: translateY(4px); }
+  14%, 84% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes portfolio-intro-wash {
+  0% { opacity: 0; }
+  28%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes portfolio-intro-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-intro { display: none; }
+}

@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
+import { flushSync } from 'react-dom';
+import { useNavigationInk, type NavOrigin } from './components/useNavigationInk.ts';
 import { ThemeMotionProvider, useThemeMotion } from './context/ThemeMotionContext.tsx';
 import { PortalProvider } from './components/PortalTransition.tsx';
 import { LiquidCursor } from './components/LiquidCursor.tsx';
-import { ThemeTogglePill } from './components/ThemeTogglePill.tsx';
 import { Navbar } from './components/Navbar.tsx';
+import { ThemeTogglePill } from './components/ThemeTogglePill.tsx';
+import { PortfolioIntro } from './components/PortfolioIntro.tsx';
 import { Hero } from './components/Hero.tsx';
 import { WorkflowPrinciplesBand } from './components/WorkflowPrinciplesBand.tsx';
 import { SelectedWorkSection } from './components/SelectedWorkSection.tsx';
@@ -21,8 +24,25 @@ import { WritingStudioView } from './components/WritingStudioView.tsx';
 import { SELECTED_PROJECTS, ProjectEntry } from './data/projects.ts';
 import { FIELD_NOTES_ARTICLES, Article } from './data/articles.ts';
 
+function getHeaderScrollTop(target: HTMLElement) {
+  const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
+  return window.scrollY + target.getBoundingClientRect().top - headerHeight;
+}
+
+function jumpToScrollTop(top: number) {
+  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo({ top, behavior: 'instant' });
+}
+
+const sectionScrollMotion = {
+  duration: .72,
+  easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+};
+
 function PortfolioShell() {
   const { motionEnabled } = useThemeMotion();
+  const playNavigationInk = useNavigationInk();
 
   // Articles state with localStorage caching for persistence across studio edits
   const [articles, setArticles] = useState<Article[]>(() => {
@@ -57,11 +77,11 @@ function PortfolioShell() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Wheel input uses lerp; timed easing is reserved for section links.
+      lerp: 0.08,
+      wheelMultiplier: 0.9,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      syncTouch: false,
     });
 
     let animationFrameId = 0;
@@ -87,7 +107,7 @@ function PortfolioShell() {
 
       if (typeof target === 'number') {
         if (lenis && motionEnabled) {
-          lenis.scrollTo(target, { duration: 1.1 });
+          lenis.scrollTo(target, sectionScrollMotion);
         } else {
           window.scrollTo({ top: target, behavior: scrollBehavior });
         }
@@ -97,7 +117,7 @@ function PortfolioShell() {
       const el = document.getElementById(target);
       if (el) {
         if (lenis && motionEnabled) {
-          lenis.scrollTo(el, { offset: -64, duration: 1.1 });
+          lenis.scrollTo(el, { offset: -64, ...sectionScrollMotion });
         } else {
           el.scrollIntoView({ behavior: scrollBehavior });
         }
@@ -189,7 +209,14 @@ function PortfolioShell() {
       const sectionId = hash.replace('#', '');
       // The archive restores the originating artwork and scroll after its exhibition closes.
       if (!window.history.state?.designArchiveReturn) {
+        const fromHeader = window.history.state?.primaryNavigation === true;
         window.setTimeout(() => {
+          if (window.location.hash !== hash) return;
+          if (fromHeader) {
+            const target = document.getElementById(sectionId);
+            if (target) jumpToScrollTop(getHeaderScrollTop(target));
+            return;
+          }
           smoothScrollTo(sectionId);
         }, 60);
       }
@@ -199,6 +226,12 @@ function PortfolioShell() {
     setSelectedProject(null);
     setSelectedArticle(null);
     setCurrentRoute('/');
+    if (!hash && window.history.state?.primaryNavigation === true) {
+      const top = window.history.state.primaryScrollTop ?? 0;
+      window.requestAnimationFrame(() => {
+        if (!window.location.hash && window.location.pathname === pathname) jumpToScrollTop(top);
+      });
+    }
   }, [articles, smoothScrollTo]);
 
   useEffect(() => {
@@ -279,6 +312,51 @@ function PortfolioShell() {
     }
   };
 
+  const handlePrimaryNavigate = (path: string, label: string, origin: NavOrigin, keyboard: boolean) => {
+    const home = path === '/';
+    if (!home && !path.startsWith('/#')) {
+      handleNavigate(path);
+      return;
+    }
+    const id = home ? 'main-content' : path.slice(2);
+    const hash = home ? '' : '#' + id;
+    if (window.location.pathname === '/' && window.location.hash === hash) {
+      const sectionTop = document.getElementById(id)?.getBoundingClientRect().top;
+      if (home ? window.scrollY < 2
+        : sectionTop !== undefined && sectionTop >= 0 && sectionTop < 100) return;
+    }
+
+    playNavigationInk(label, origin, () => {
+      const { pathname, search } = window.location;
+      if (pathname !== '/' || window.location.hash !== hash) {
+        if (pathname === '/' && !window.location.hash) {
+          window.history.replaceState({
+            ...window.history.state,
+            primaryNavigation: true,
+            primaryScrollTop: window.scrollY,
+          }, '');
+        }
+        window.history.pushState({ primaryNavigation: true }, '', '/' + (pathname === '/' ? search : '') + hash);
+      }
+      flushSync(() => {
+        setSelectedProject(null);
+        setSelectedArticle(null);
+        setCurrentRoute(path);
+      });
+      const target = document.getElementById(id);
+      if (!target) return;
+      jumpToScrollTop(home ? 0 : getHeaderScrollTop(target));
+      if (keyboard || document.activeElement === document.body) {
+        const heading = target.querySelector<HTMLElement>(home ? 'h1' : 'h2') ?? target;
+        if (!heading.hasAttribute('tabindex')) {
+          heading.tabIndex = -1;
+          heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
+        }
+        heading.focus({ preventScroll: true });
+      }
+    });
+  };
+
   const handleSaveArticle = (savedArticle: Article) => {
     setArticles((prev) => {
       const existingIdx = prev.findIndex((a) => a.id === savedArticle.id);
@@ -313,7 +391,7 @@ function PortfolioShell() {
       <LiquidCursor />
 
       {/* Sticky Swiss Navbar */}
-      <Navbar currentPath={currentRoute} onNavigate={handleNavigate} />
+      <Navbar currentPath={currentRoute} onNavigate={handlePrimaryNavigate} />
 
       <main id="main-content" className="relative z-10">
         {selectedProject ? (
@@ -373,8 +451,8 @@ function PortfolioShell() {
       {/* Matte Charcoal Footer */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* Fixed Bottom-Right Radial Theme Toggle Pill */}
       <ThemeTogglePill />
+
     </div>
   );
 }
@@ -383,7 +461,9 @@ export default function App() {
   return (
     <ThemeMotionProvider>
       <PortalProvider>
-        <PortfolioShell />
+        <PortfolioIntro>
+          <PortfolioShell />
+        </PortfolioIntro>
       </PortalProvider>
     </ThemeMotionProvider>
   );

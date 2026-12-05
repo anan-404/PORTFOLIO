@@ -118,9 +118,9 @@ export const CredentialsSection: React.FC = () => {
       className="relative z-10 pb-16 md:pb-24 bg-transparent border-b border-[var(--border-hairline)] scroll-mt-16 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
-        <div className="mt-14 pt-12 border-t border-[var(--border-hairline)] mb-8">
+        <div className="credentials-intro mb-8">
           <h2
-            className="font-display font-bold text-[var(--text-ink)]"
+            className="font-display-black font-normal text-[var(--text-ink)]"
             style={{
               fontSize: 'clamp(1.85rem, 3.4vw, 2.8rem)',
               lineHeight: 0.96,
@@ -128,9 +128,9 @@ export const CredentialsSection: React.FC = () => {
             }}
           >
             Continued Learning &amp;{' '}
-            <em className="font-serif italic font-normal text-[#C9241B]">
+            <span className="text-[#C9241B]">
               Skilling
-            </em>
+            </span>
           </h2>
         </div>
       </div>

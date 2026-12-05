@@ -19,7 +19,9 @@ function readView() {
 
 function readExhibition() {
   const match = window.location.hash.match(/^#design\/([^/]+)$/);
-  return designSeries.find(project => project.slug === match?.[1]) ?? null;
+  const slug = match?.[1];
+  const canonicalSlug = slug === 'acid-lettering' || slug === 'legacy' ? 't-shirt-designs' : slug;
+  return designSeries.find(project => project.slug === canonicalSlug) ?? null;
 }
 
 function exhibitionFilter(project: DesignSeries): (typeof filters)[number] {
@@ -136,7 +138,7 @@ export function DesignGallery() {
     <section ref={section} id="design" className="museum" aria-labelledby="design-title" data-motion={motionEnabled ? 'on' : 'off'}>
       <div className="museum-shell">
         <header className="museum-header">
-          <h2 id="design-title" tabIndex={-1}>Design <em>Archive</em></h2>
+          <h2 id="design-title" tabIndex={-1}>Design <span>Archive</span></h2>
           <div className="museum-controls">
             <div className="museum-modes" role="group" aria-label="Archive view">
               {modes.map(name => (
@@ -171,7 +173,8 @@ export function DesignGallery() {
               {selection.map((series, index) => {
                 const { cover, plates } = series;
                 return (
-                  <li key={series.slug} className="museum-project" data-project={series.slug}>
+                  <li key={series.slug} className="museum-project" data-project={series.slug}
+                    data-exhibition-source={activeSlug && window.history.state?.designExhibition?.originSlug === series.slug ? true : undefined}>
                     <button ref={mode === 'Index' && index === 0 ? firstIndexProject : undefined}
                       type="button" className="museum-entry" data-cursor={mode === 'Gallery' ? 'view' : undefined} aria-haspopup="dialog"
                       aria-label={series.title} aria-describedby={mode === 'Gallery' ? `art-${series.slug}` : undefined}

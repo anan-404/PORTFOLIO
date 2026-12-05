@@ -247,7 +247,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
         <div className="editorial-surface space-y-12">
           <EditorialMasthead
       eyebrow="STRATEGY PLAYBOOK / EDTECH"
-      title={<>Konversa Global <em className="font-serif font-normal">Organic Growth &amp; Creator Playbook</em></>}
+      title={<>Konversa Global <em className="not-italic font-medium">Organic Growth &amp; Creator Playbook</em></>}
       intro="Instagram audit, funnel rebuild, 7-day calendar & creator scripting across a 32-page strategy deck."
       metadata={<span>Konversa Global · @konversa.in</span>}
       media={<a href="/assets/Konversa_Global_Instagram_Strategy.pdf" download className="editorial-download">Download the 32-page strategy deck (PDF)</a>}
@@ -432,7 +432,7 @@ export const KonversaCaseStudyView: React.FC<KonversaCaseStudyViewProps> = ({
                                 <div className="micro-label text-[var(--text-muted)] mb-1">
                                   OPENING HOOK
                                 </div>
-                                <p className="font-serif italic text-sm sm:text-base text-[var(--text-ink)]">
+                                <p className="font-sans text-sm sm:text-base text-[var(--text-ink)]">
                                   {item.hook}
                                 </p>
                               </div>

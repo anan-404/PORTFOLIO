@@ -1,4 +1,4 @@
-export const designCategories = ['Posters & lettering', 'Fashion & product', 'Metal studies'] as const;
+export const designCategories = ['Brand & Product', 'Chrome Design'] as const;
 
 type DesignCategory = (typeof designCategories)[number];
 
@@ -17,15 +17,16 @@ export interface DesignSeries {
   featured?: boolean;
   cover: DesignImage;
   plates: DesignImage[];
+  artworkGroups?: { title: string; start: number }[];
 }
 
-// Each series has a small cover and numbered full-size plates in public/assets/design.
+// Keep gallery covers lightweight. Serve full-resolution plates in the viewer without cropping or downsampling.
 export const designSeries: DesignSeries[] = [
   {
     slug: 'halos-and-horns',
     title: 'Halos and Horns',
-    category: 'Posters & lettering',
-    note: 'The walking figure crosses the oversized headline. The second piece strips the identity down to its wordmark.',
+    category: 'Brand & Product',
+    note: 'Oversized type, a stark wordmark, and two motion-blurred studies for Halos and Horns.',
     featured: true,
     cover: {
       src: '/assets/design/halos-and-horns-cover.webp',
@@ -46,13 +47,25 @@ export const designSeries: DesignSeries[] = [
         width: 800,
         height: 800,
       },
+      {
+        src: "/assets/design/halos-and-horns-tunnel.png",
+        alt: "A figure holds a Halos and Horns sign overhead in a tunnel with streaked lights.",
+        width: 1024,
+        height: 1820,
+      },
+      {
+        src: "/assets/design/halos-and-horns-motion-wordmark.jpg",
+        alt: "The white Halos and Horns symbol and wordmark over a motion-blurred street scene.",
+        width: 828,
+        height: 1035,
+      },
     ],
   },
   {
-    slug: 'acid-lettering',
-    title: 'Acid Lettering',
-    category: 'Posters & lettering',
-    note: 'A circular wordmark bends two rows of letters into a single shape. The T-shirt shows how it reads at a distance.',
+    slug: 't-shirt-designs',
+    title: 'T-shirt designs',
+    category: 'Brand & Product',
+    note: 'Circular lettering, iridescent type, flame graphics, and a small chest wordmark across T-shirt mockups.',
     cover: {
       src: '/assets/design/acid-lettering-cover.webp',
       alt: 'Acid-yellow lettering curves into a circle on black.',
@@ -72,33 +85,43 @@ export const designSeries: DesignSeries[] = [
         width: 800,
         height: 800,
       },
-    ],
-  },
-  {
-    slug: 'legacy',
-    title: 'Legacy',
-    category: 'Posters & lettering',
-    note: 'A translucent, iridescent form distorts the lettering underneath while the outer letters hold their shape.',
-    cover: {
-      src: '/assets/design/legacy-cover.webp',
-      alt: 'A purple and blue glass-like form refracts the white Legacy lettering.',
-      width: 620,
-      height: 620,
-    },
-    plates: [
       {
         src: '/assets/design/legacy-1.webp',
         alt: 'A purple and blue glass-like form refracts the white Legacy lettering.',
         width: 800,
         height: 800,
       },
+      {
+        src: "/assets/design/t-shirt-burning-desire-detail.png",
+        alt: "Close view of a black Burning Desire T-shirt with orange flame graphics on the sleeves.",
+        width: 1222,
+        height: 443,
+      },
+      {
+        src: "/assets/design/t-shirt-white-wordmark.jpg",
+        alt: "White T-shirt with a small black wordmark on the chest.",
+        width: 800,
+        height: 800,
+      },
+      {
+        src: "/assets/design/t-shirt-acid-lettering-mockup.png",
+        alt: "Black T-shirt with a large acid-yellow circular wordmark on a blue-gray backdrop.",
+        width: 1222,
+        height: 547,
+      },
+      {
+        src: "/assets/design/t-shirt-burning-desire-full.png",
+        alt: "Full view of the black Burning Desire T-shirt with flames on the sleeves and hem.",
+        width: 1222,
+        height: 547,
+      },
     ],
   },
   {
     slug: 'roman-xii-denim',
     title: 'Roman XII Denim',
-    category: 'Fashion & product',
-    note: 'The launch cover introduces the cut. Two follow-up layouts carry the denim story into everyday settings.',
+    category: 'Brand & Product',
+    note: 'The launch layouts introduce the wide-leg cut. Two more images show the jeans on their own and in motion.',
     featured: true,
     cover: {
       src: '/assets/design/roman-xii-denim-cover.webp',
@@ -125,13 +148,26 @@ export const designSeries: DesignSeries[] = [
         width: 1080,
         height: 1350,
       },
+      {
+        src: "/assets/design/roman-xii-denim-floating.png",
+        alt: "Wide-leg Roman XII jeans suspended above a stone floor beside a pair of brown sandals.",
+        width: 1649,
+        height: 2048,
+      },
+      {
+        src: "/assets/design/roman-xii-denim-fly.png",
+        alt: "Side view of a model in wide-leg jeans and black boots, suspended mid-stride.",
+        width: 1080,
+        height: 1350,
+      },
     ],
   },
   {
     slug: 'studio-looks',
     title: 'Studio Looks',
-    category: 'Fashion & product',
-    note: 'Three looks share a quiet studio setting. Pose, silhouette and accessories distinguish each outfit.',
+    category: 'Brand & Product',
+    note: 'Studio styling, fashion editorials, and denim construction.',
+    featured: true,
     cover: {
       src: '/assets/design/studio-looks-cover.webp',
       alt: 'A seated model in a burgundy striped polo, dark denim and loafers.',
@@ -157,12 +193,105 @@ export const designSeries: DesignSeries[] = [
         width: 1024,
         height: 1536,
       },
+      {
+        src: '/assets/design/studio-denim-front.jpg',
+        alt: 'Front view of a model in a white T-shirt, blue jeans and black boots.',
+        width: 896,
+        height: 1195,
+      },
+      {
+        src: '/assets/design/studio-denim-back.jpg',
+        alt: 'Back view of the denim look, showing the shape of the jeans and both back pockets.',
+        width: 896,
+        height: 1200,
+      },
+      {
+        src: '/assets/design/studio-denim-front-detail.jpg',
+        alt: 'Close-up of the front waist and coin pocket with orange XII stitching.',
+        width: 896,
+        height: 1200,
+      },
+      {
+        src: '/assets/design/studio-denim-back-detail.jpg',
+        alt: 'Close-up of the Roman XII leather waistband patch and stitched back pocket.',
+        width: 896,
+        height: 1200,
+      },
+      {
+        src: "/assets/design/studio-culture-x-movement.png",
+        alt: "Culture X Movement fashion poster showing a model in denim overalls crossing a city street alongside oversized plush characters.",
+        width: 948,
+        height: 1660,
+      },
+      {
+        src: "/assets/design/studio-culture-blue.png",
+        alt: "Blue Culture editorial cover featuring a model in a reflective jacket and translucent visor.",
+        width: 896,
+        height: 1200,
+      },
+    ],
+  },
+  {
+    slug: 'ai-model',
+    title: 'AI Model',
+    category: 'Brand & Product',
+    note: 'An AI-generated fashion model shown in full-body turnarounds and close-up portraits.',
+    featured: true,
+    cover: {
+      src: '/assets/design/studio-ai-model-portrait-cover.jpg',
+      alt: 'Three-quarter facial close-up of the AI-generated model.',
+      width: 700,
+      height: 1043,
+    },
+    plates: [
+      {
+        src: "/assets/design/studio-ai-portrait-three-quarter.jpg",
+        alt: "Three-quarter facial close-up of the model, angled toward the light.",
+        width: 848,
+        height: 1264,
+      },
+      {
+        src: "/assets/design/studio-ai-four-angle-turnaround.png",
+        alt: "Four full-body views of the same studio look, including the back.",
+        width: 1402,
+        height: 1122,
+      },
+      {
+        src: "/assets/design/studio-ai-boots-three-angle.png",
+        alt: "Front, three-quarter and side views of a model wearing light jeans and black boots.",
+        width: 864,
+        height: 1221,
+      },
+      {
+        src: "/assets/design/studio-ai-classic-portrait-sheet.jpg",
+        alt: "A tall reference sheet showing the model from the front, three-quarter angle and side.",
+        width: 1638,
+        height: 2048,
+      },
+      {
+        src: "/assets/design/studio-ai-wide-three-angle.png",
+        alt: "Wide reference sheet with front, three-quarter and profile views of the model.",
+        width: 1536,
+        height: 1024,
+      },
+      {
+        src: "/assets/design/studio-ai-portrait-front.jpg",
+        alt: "Straight-on facial close-up of the model against a gray backdrop.",
+        width: 848,
+        height: 1264,
+      },
+      {
+        src: "/assets/design/studio-ai-portrait-profile.jpg",
+        alt: "Side-profile close-up of the model looking right.",
+        width: 848,
+        height: 1264,
+      },
     ],
   },
   {
     slug: 'shampoo-still-life',
     title: 'Shampoo Still Life',
-    category: 'Fashion & product',
+    category: 'Brand & Product',
     note: 'The clear pump bottle picks up the warm light from the towels and brush. Small hand-drawn details give the label its voice.',
     cover: {
       src: '/assets/design/shampoo-still-life-cover.webp',
@@ -182,9 +311,8 @@ export const designSeries: DesignSeries[] = [
   {
     slug: 'engraved-charms',
     title: 'Engraved Charms',
-    category: 'Metal studies',
+    category: 'Chrome Design',
     note: 'An ornate initial and a figurative charm share a red ground. Silver highlights describe the edges of both forms.',
-    featured: true,
     cover: {
       src: '/assets/design/engraved-charms-cover.webp',
       alt: 'An ornamental silver letter A against a red-to-black gradient.',
@@ -209,7 +337,7 @@ export const designSeries: DesignSeries[] = [
   {
     slug: 'chrome-in-motion',
     title: 'Chrome in Motion',
-    category: 'Metal studies',
+    category: 'Chrome Design',
     note: 'Two dancing figures explore balance through silhouette. Black grounds bring out the fine detail in the metal.',
     cover: {
       src: '/assets/design/chrome-in-motion-cover.webp',
@@ -235,7 +363,7 @@ export const designSeries: DesignSeries[] = [
   {
     slug: 'seal-impressions',
     title: 'Seal Impressions',
-    category: 'Metal studies',
+    category: 'Chrome Design',
     note: 'A seated motif appears first in an aged round medallion and then on a polished square tablet. The pairing shows how finish changes the same subject.',
     cover: {
       src: '/assets/design/seal-impressions-cover.webp',

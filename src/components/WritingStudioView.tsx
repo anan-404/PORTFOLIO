@@ -166,7 +166,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
         <div className="max-w-md w-full border border-[#D8D2C7] dark:border-[#383632] bg-[#F5F2EB] dark:bg-[#1D1C19] p-8 sm:p-10 shadow-lg rounded-sm text-[#242421] dark:text-[#F5F2EB]">
           <div className="flex items-center justify-between mb-8 pb-4 border-b border-[#D8D2C7] dark:border-[#383632]">
             <div className="flex items-center gap-2">
-              <span className="font-serif italic text-2xl">a.</span>
+              <span className="font-sans text-2xl">a.</span>
               <span className="text-xs font-mono uppercase tracking-widest text-[#A34D3E] dark:text-[#C76654] font-medium">
                 Writing Studio
               </span>
@@ -331,7 +331,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
                     value={formData.title || ''}
                     onChange={(e) => handleTitleChange(e.target.value)}
                     placeholder="e.g. Why Strong Brands Earn Trust"
-                    className="w-full px-4 py-3 font-serif text-2xl bg-white dark:bg-[#242421] border border-[#D8D2C7] dark:border-[#383632] rounded-xs text-[#242421] dark:text-[#F5F2EB]"
+                    className="w-full px-4 py-3 font-display text-2xl bg-white dark:bg-[#242421] border border-[#D8D2C7] dark:border-[#383632] rounded-xs text-[#242421] dark:text-[#F5F2EB]"
                   />
                 </div>
 
@@ -509,14 +509,14 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
               <div className="text-xs font-mono uppercase tracking-widest text-[#A34D3E] dark:text-[#C76654] mb-3">
                 {formData.category} · PREVIEW MODE
               </div>
-              <h1 className="font-serif text-4xl sm:text-5xl font-normal text-[#242421] dark:text-[#F5F2EB] mb-4">
+              <h1 className="font-display text-4xl sm:text-5xl font-normal text-[#242421] dark:text-[#F5F2EB] mb-4">
                 {formData.title || 'Untitled Article'}
               </h1>
-              <p className="font-serif italic text-lg sm:text-xl text-[#77766F] dark:text-[#9E9C94] mb-6 font-light">
+              <p className="font-sans text-lg sm:text-xl text-[#77766F] dark:text-[#9E9C94] mb-6 font-light">
                 {formData.subtitle}
               </p>
               {formData.pullQuote && (
-                <div className="p-6 my-6 border-l-2 border-[#A34D3E] dark:border-[#C76654] bg-[#242421]/5 dark:bg-[#F5F2EB]/5 font-serif italic text-lg text-[#242421] dark:text-[#F5F2EB]">
+                <div className="p-6 my-6 border-l-2 border-[#A34D3E] dark:border-[#C76654] bg-[#242421]/5 dark:bg-[#F5F2EB]/5 font-sans text-lg text-[#242421] dark:text-[#F5F2EB]">
                   "{formData.pullQuote}"
                 </div>
               )}
@@ -564,7 +564,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
                       </span>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-serif text-base text-[#242421] dark:text-[#F5F2EB] font-normal truncate max-w-xs sm:max-w-md">
+                      <div className="font-display text-base text-[#242421] dark:text-[#F5F2EB] font-normal truncate max-w-xs sm:max-w-md">
                         {art.title}
                       </div>
                       <div className="text-[11px] text-[#A34D3E] dark:text-[#C76654] uppercase tracking-wider">
@@ -611,7 +611,7 @@ export const WritingStudioView: React.FC<WritingStudioViewProps> = ({
           aria-modal="true"
         >
           <div className="max-w-md w-full bg-[#F5F2EB] dark:bg-[#1D1C19] border border-[#D8D2C7] dark:border-[#383632] p-6 rounded-xs shadow-xl space-y-4">
-            <h3 className="font-serif text-xl font-normal text-[#242421] dark:text-[#F5F2EB]">
+            <h3 className="font-display text-xl font-normal text-[#242421] dark:text-[#F5F2EB]">
               Confirm Article Deletion
             </h3>
             <p className="text-xs text-[#77766F] dark:text-[#9E9C94] leading-relaxed font-mono">

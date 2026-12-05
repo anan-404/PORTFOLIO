@@ -72,7 +72,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ study, index, onSe
           </div>
 
           {/* Title */}
-          <h3 className="font-serif text-xl sm:text-2xl font-semibold text-stone-900 dark:text-stone-100 group-hover:text-stone-700 dark:group-hover:text-stone-300 transition-colors leading-snug mb-3">
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-stone-900 dark:text-stone-100 group-hover:text-stone-700 dark:group-hover:text-stone-300 transition-colors leading-snug mb-3">
             {study.title}
           </h3>
 
