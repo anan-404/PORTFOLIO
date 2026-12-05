@@ -171,7 +171,7 @@ export function DesignGallery() {
           <div key={mode} className={mode === 'Gallery' ? 'museum-gallery museum-layout' : 'museum-index museum-layout'}>
             <ul className="museum-projects" aria-label={filter}>
               {selection.map((series, index) => {
-                const { cover, plates } = series;
+                const { cover } = series;
                 return (
                   <li key={series.slug} className="museum-project" data-project={series.slug}
                     data-exhibition-source={activeSlug && window.history.state?.designExhibition?.originSlug === series.slug ? true : undefined}>
@@ -188,9 +188,7 @@ export function DesignGallery() {
                       onPointerLeave={() => { if (mode === 'Index') setPreview(null); }}>
                       <span className="museum-cover">
                         <img id={`art-${series.slug}`} src={cover.src} alt={cover.alt} width={cover.width} height={cover.height}
-                          srcSet={mode === 'Gallery' ? `${cover.src} ${cover.width}w, ${plates[0].src} ${plates[0].width}w` : undefined}
-                          sizes={mode === 'Gallery' ? '(max-width: 599px) 90vw, (max-width: 1049px) 45vw, (max-width: 1530px) 37vw, 520px' : undefined}
-                          loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                          loading="lazy" decoding="async" />
                       </span>
                       <span className="museum-name">{series.title}</span>
                       {mode === 'Index' && <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />}

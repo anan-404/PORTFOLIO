@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import Lenis from 'lenis';
 import { flushSync } from 'react-dom';
 import { useNavigationInk, type NavOrigin } from './components/useNavigationInk.ts';
@@ -13,16 +13,17 @@ import { WorkflowPrinciplesBand } from './components/WorkflowPrinciplesBand.tsx'
 import { SelectedWorkSection } from './components/SelectedWorkSection.tsx';
 import { DesignGallery } from './components/DesignGallery.tsx';
 import { StrategyVaultSection } from './components/StrategyVaultSection.tsx';
-import { ProjectCaseStudyView } from './components/ProjectCaseStudyView.tsx';
 import { FieldNotesSection } from './components/FieldNotesSection.tsx';
-import { ArticleReadingView } from './components/ArticleReadingView.tsx';
 import { AboutPhilosophy } from './components/AboutPhilosophy.tsx';
 import { CredentialsSection } from './components/CredentialsSection.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
 import { Footer } from './components/Footer.tsx';
-import { WritingStudioView } from './components/WritingStudioView.tsx';
 import { SELECTED_PROJECTS, ProjectEntry } from './data/projects.ts';
 import { FIELD_NOTES_ARTICLES, Article } from './data/articles.ts';
+
+const ProjectCaseStudyView = lazy(() => import('./components/ProjectCaseStudyView.tsx').then(module => ({ default: module.ProjectCaseStudyView })));
+const ArticleReadingView = lazy(() => import('./components/ArticleReadingView.tsx').then(module => ({ default: module.ArticleReadingView })));
+const WritingStudioView = lazy(() => import('./components/WritingStudioView.tsx').then(module => ({ default: module.WritingStudioView })));
 
 function getHeaderScrollTop(target: HTMLElement) {
   const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 64;
@@ -394,6 +395,7 @@ function PortfolioShell() {
       <Navbar currentPath={currentRoute} onNavigate={handlePrimaryNavigate} />
 
       <main id="main-content" className="relative z-10">
+        <Suspense fallback={<div className="min-h-[50vh] px-6 py-12 micro-label" role="status">Loading page...</div>}>
         {selectedProject ? (
           <ProjectCaseStudyView
             project={selectedProject}
@@ -446,6 +448,7 @@ function PortfolioShell() {
             <ContactSection />
           </>
         )}
+        </Suspense>
       </main>
 
       {/* Matte Charcoal Footer */}

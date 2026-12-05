@@ -33,6 +33,8 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-4">
               <img
                 src="/logo-a.png"
+                loading="lazy"
+                decoding="async"
                 alt="Anand Gupta Monogram"
                 className="h-9 w-auto object-contain opacity-90"
                 style={{ filter: 'brightness(1.3) contrast(1.08)' }}
