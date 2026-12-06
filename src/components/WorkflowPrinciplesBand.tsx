@@ -194,7 +194,12 @@ export const WorkflowPrinciplesBand: React.FC = () => {
     let cancelled = false;
     const resize = () => {
       const available = button.clientWidth;
-      const measured = measure.getBoundingClientRect().width;
+      // On narrow screens, the typed word and Execute share a dedicated second line.
+      const compact = available < 460;
+      button.toggleAttribute('data-compact', compact);
+      const measured = compact
+        ? (measure.lastElementChild?.getBoundingClientRect().width ?? 0)
+        : measure.getBoundingClientRect().width;
       if (available && measured) setFontSize(Math.min(80, (available / measured) * 100 * 0.96));
     };
     const observer = new ResizeObserver(resize);
@@ -266,9 +271,9 @@ export const WorkflowPrinciplesBand: React.FC = () => {
   return (
     <section
       aria-label="Workflow and Editorial Principles"
-      className="portfolio-band relative z-10 py-20 md:py-28 film-grain border-b border-[var(--border-hairline)]"
+      className="portfolio-band relative z-10 py-12 md:py-28 film-grain border-b border-[var(--border-hairline)]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 space-y-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 space-y-12 md:space-y-20">
         <div className="portfolio-method" data-instant={instant}>
           <h2>
             <button ref={headline} type="button" className="method-headline"

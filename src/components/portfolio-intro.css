@@ -1,10 +1,11 @@
-html.portfolio-intro-active { overflow: hidden; }
+html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden; overscroll-behavior: none; }
 
 .portfolio-intro {
   position: fixed;
   z-index: 300;
   inset: 0;
   isolation: isolate;
+  touch-action: none;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -37,7 +38,7 @@ html.portfolio-intro-active { overflow: hidden; }
   grid-area: 1 / 1;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.88rem, 4.45vw, 4.25rem);
+  font-size: clamp(1.75rem, 4.45vw, 4.25rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.043em;
@@ -57,6 +58,7 @@ html.portfolio-intro-active { overflow: hidden; }
   background: linear-gradient(90deg, var(--text-ink) 0 40%, var(--accent-crimson) 49%, transparent 59% 100%);
   background-size: 245% 100%;
   background-position: 100% 0;
+  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: portfolio-intro-sweep 570ms var(--ease-swiss) var(--beat-start, 0ms) both;
@@ -96,4 +98,14 @@ html.portfolio-intro-active { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-intro { display: none; }
+}
+
+@media (max-width: 599px) {
+  .portfolio-intro__titles p { font-size: clamp(1.75rem, 7.4vw, 2.75rem); }
+}
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .portfolio-intro__titles span { background: none; color: var(--text-ink); }
+}
+@media (forced-colors: active) {
+  .portfolio-intro__titles span { background: none; color: CanvasText; }
 }

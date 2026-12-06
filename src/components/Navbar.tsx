@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 border border-[var(--border-hairline)] text-[var(--text-ink)] hover:border-[#C9241B] transition-colors cursor-pointer"
+            className="md:hidden grid size-11 place-items-center border border-[var(--border-hairline)] text-[var(--text-ink)] hover:border-[#C9241B] transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -112,13 +112,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
       {/* Sharp 0px Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-gallery)] px-6 py-6 flex flex-col gap-4">
+        <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-[var(--border-hairline)] bg-[var(--bg-gallery)] px-6 py-4 flex flex-col">
           {navLinks.map((item) => (
             <button
               key={item.label}
               type="button"
               onClick={(event) => handleNavClick(item.path, item.label, event)}
-              className="text-left micro-label py-2 border-b border-[var(--border-hairline)] text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer"
+              className="min-h-11 shrink-0 text-left micro-label py-2 border-b border-[var(--border-hairline)] text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer"
             >
               {item.label}
             </button>
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
           <button
             type="button"
             onClick={(event) => handleNavClick('/#contact', "CONTACT", event)}
-            className="min-h-9 text-left font-sans text-[10px] font-bold uppercase tracking-[0.1em] py-2 text-[#C9241B] cursor-pointer"
+            className="min-h-11 shrink-0 text-left font-sans text-[10px] font-bold uppercase tracking-[0.1em] py-2 text-[#C9241B] cursor-pointer"
           >
             LET&apos;S TALK
           </button>

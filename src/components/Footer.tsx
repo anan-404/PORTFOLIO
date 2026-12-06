@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="portfolio-band relative z-10 py-8 film-grain border-t border-[var(--border-hairline)]">
+    <footer className="portfolio-band relative z-10 pt-8 pb-20 sm:pb-8 film-grain border-t border-[var(--border-hairline)]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="micro-label text-[var(--text-muted)] text-center sm:text-left">
           © {new Date().getFullYear()} ANAND GUPTA — CONTENT &amp; SOCIAL MEDIA STRATEGIST.
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 window.location.hash = '#studio';
               }
             }}
-            className="text-[var(--text-muted)] hover:text-[#C9241B] transition-colors p-1 cursor-pointer"
+            className="grid size-11 place-items-center text-[var(--text-muted)] hover:text-[#C9241B] transition-colors cursor-pointer"
             title="Studio"
             aria-label="Studio Access"
           >

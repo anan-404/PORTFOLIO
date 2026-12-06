@@ -107,6 +107,10 @@ body {
   text-align: left;
   cursor: pointer;
 }
+.method-headline[data-compact] { flex-wrap: wrap; row-gap: .02em; }
+.method-headline[data-compact] .method-tail { flex-basis: 100%; }
+/* Keep the typed letters from sliding under Execute in the stacked layout. */
+.method-headline[data-compact] .method-execute { transform: none !important; }
 .method-headline:focus-visible { outline: 2px solid #C9241B; outline-offset: 6px; }
 .method-word { display: inline-block; flex: none; }
 .method-tail, .method-measure-tail { display: inline-flex; align-items: baseline; flex: none; }
@@ -621,4 +625,11 @@ html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g > circle:
 [data-theme="paper"] #main-content > #contact,
 [data-theme="paper"] #main-content > #credentials .credentials-strip {
   border-block-width: 0;
+}
+
+@media (orientation: landscape) and (max-height: 480px) and (580px <= width < 1024px) {
+  .portfolio-hero-copy { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: 1.25rem; padding-block: .5rem 1.5rem; }
+  .portfolio-hero-copy h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+  .portfolio-hero-copy p { font-size: 1rem; }
+  #home .hero-wordmark { font-size: 13vw; }
 }
