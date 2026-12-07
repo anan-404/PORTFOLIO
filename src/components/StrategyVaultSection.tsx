@@ -20,14 +20,6 @@ const VAULT_ITEMS: VaultItem[] = [
       'Refocusing a 10.1K-follower Australian invoicing app from geo-locked AI pins to Indian soloists & export freelancers.',
   },
   {
-    id: 'yws',
-    badge: 'B2B AGENCY • INBOUND PIPELINE',
-    brand: 'Young Web Solutions',
-    handle: '@youngwebsolutions.agency',
-    diagnosis:
-      'Fixing a 3.9/10 storefront where 63.6% of posts were uploaded in one day, turning 200+ global builds into qualified retainer DMs.',
-  },
-  {
     id: 'konversa',
     badge: 'EDTECH • ORGANIC ENQUIRY ENGINE',
     brand: 'Konversa Global',

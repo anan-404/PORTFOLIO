@@ -135,7 +135,7 @@ D:\PORTFOLIO\
 | **Navigation** | `src/components/Navbar.tsx` | Fixed top navbar with engraved metallic `"A"` logo (`/logo-a.png`) featuring a 3D `rotateY` spin on hover (`spinAngle + 360`), nav links (`Work`, `Vault`, `Writing`, `About`, `Credentials`), plain-text `"Let's Connect"` CTA, and mobile drawer. |
 | **Hero** | `src/components/Hero.tsx` | Sticky scroll-driven viewport (`useScroll` + `useTransform`) with rotating orbital rings, progress line, main H1 (*"Social Strategy Built For Brand Goals & Lasting Trust"*), plain-text `"LET'S CONNECT"` + `"View Work"` CTAs, and 3 interactive 3D-tilt workflow cards (`01`, `02`, `03`). |
 | **Selected Work (Case Studies)** | `src/components/SelectedWorkSection.tsx`, `src/components/ProjectCaseStudyView.tsx`, `src/components/ShreeCaseStudyView.tsx`, `src/components/KonversaCaseStudyView.tsx`, `src/components/SmokedGlassAssetCard.tsx`, `src/components/AssetLightboxModal.tsx` | Balanced 2x2 desktop grid displaying the first 4 entries of `SELECTED_PROJECTS` (`01 Vee Group`, `02 The Trace`, `03 Roman XII`, `04 Shree — "Girl Economics"`). Clicking a card opens its dedicated detail view with narrative phases, deliverable bands (4:5 carousels, 9:16 reels, scripts, articles), and full-screen lightbox modal. |
-| **Strategy Vault & Teardowns** | `src/components/StrategyVaultSection.tsx`, `src/components/StrategyVaultModal.tsx` | 3-column Bento grid for pre-execution account audits & playbooks (`Bookipi`, `Young Web Solutions`, `Konversa Global`). Clicking `"Inspect Playbook →"` opens a 3-tab interactive modal with diagnostic snapshots, funnel bars, accordions, scripts, and PDF download links. |
+| **Strategy Vault & Teardowns** | `src/components/StrategyVaultSection.tsx`, `src/components/StrategyVaultModal.tsx` | Strategy Vault entries for `Bookipi` and `Konversa Global`. Clicking `"Inspect Playbook →"` opens a 3-tab interactive modal with diagnostic snapshots, funnel bars, accordions, scripts, and PDF download links. |
 | **Writing / Field Notes** | `src/components/FieldNotesSection.tsx`, `src/components/ArticleReadingView.tsx`, `src/components/WritingStudioView.tsx` | Featured essay spotlight + recent articles grid powered by `FIELD_NOTES_ARTICLES` + `localStorage`. Clicking an essay opens `ArticleReadingView` with reading progress bar and pull quotes. Hidden `/studio` route provides local CRUD CMS (`WritingStudioView`). |
 | **About & Thinking** | `src/components/AboutPhilosophy.tsx` | Sticky left column with kinetic H2 (*"Content with a purpose, a Personality, and something interesting to say."*) and tilted color portrait (`/assets/anand_about_mountain.jpg`), paired with bio copy, signature quote, and 3 thinking principles (`01`–`03`). |
 | **Credentials Ribbon** | `src/components/CredentialsSection.tsx`, `src/components/CredentialLogos.tsx`, `src/data/credentials.ts` | Continuous left-to-right CSS marquee (`animate-marquee-ltr`) displaying 13+ curated certifications from Skill India/Reliance, HubSpot, upGrad, Google, OpenAI, Anthropic, LinkedIn Learning, etc. |
@@ -170,7 +170,6 @@ D:\PORTFOLIO\
 
 ### B. Strategy Vault Playbooks (`StrategyVaultSection.tsx` & `StrategyVaultModal.tsx`)
 - **Bookipi (`@bookipi`):** `GLOBAL SAAS • AU → INDIA TRANSCREATION` — `10.1K` baseline, `1.84%` share-to-view, 4 AU→India traps, 3-step comment triage SOP, 3 scripts, PDF link `/assets/Bookipi_International_Instagram_Growth_Playbook.pdf`.
-- **Young Web Solutions (`@youngwebsolutions.agency`):** `B2B AGENCY • INBOUND PIPELINE` — `63.6%` single-day dump, `3.9 / 10` storefront score, `45 / 30 / 25` split, 3-path bio router (`AUDIT` / `PARTNER` / `SOFTWARE`), 3 scripts, PDF link `/assets/Young_Web_Solutions_Instagram_Growth_Playbook.pdf`.
 - **Konversa Global (`@konversa.in`):** `EDTECH • ORGANIC ENQUIRY ENGINE` — `21 / 24` zero-comment posts, `20.8K` peak reel, `17% → 40%` TOFU lift, 4 pillars, 7-day 70/20/10 calendar accordion, 3 creator scripts, PDF link `/assets/Konversa_Global_Instagram_Strategy.pdf`.
 
 ### C. Writing / Field Notes (`src/data/articles.ts`)
@@ -216,9 +215,8 @@ D:\PORTFOLIO\
 ## 5. Technical Bugs, Duplicate CSS & Broken Links / Assets
 
 1. **Missing Strategy PDF Files (Broken Downloads):**
-   - `StrategyVaultModal.tsx` and `KonversaCaseStudyView.tsx` link to three PDFs that do **not** exist in `public/assets/`:
+   - `StrategyVaultModal.tsx` and `KonversaCaseStudyView.tsx` link to two PDFs that do **not** exist in `public/assets/`:
      - `/assets/Bookipi_International_Instagram_Growth_Playbook.pdf`
-     - `/assets/Young_Web_Solutions_Instagram_Growth_Playbook.pdf`
      - `/assets/Konversa_Global_Instagram_Strategy.pdf`
 2. **Broken `/src/assets/images/...` String Paths in Production Builds:**
    - `src/data/projects.ts` (`personal-brand-systems`) references `/src/assets/images/hero_editorial_workspace_1794399898402.jpg` as a raw string instead of importing it or placing it in `public/`. In `vite build`, `/src/...` paths are not served and will 404.

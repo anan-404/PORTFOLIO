@@ -8,7 +8,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 
-export type PlaybookId = 'bookipi' | 'yws' | 'konversa';
+export type PlaybookId = 'bookipi' | 'konversa';
 
 interface StrategyVaultModalProps {
   activePlaybook: PlaybookId | null;
@@ -85,60 +85,6 @@ const BOOKIPI_SCRIPTS = [
     meta: '25s • QPA + Friction Reversal',
     context: 'Turns #1 comment complaint into YT Short',
     hook: 'Turns the #1 user support comment into a calm 25-second quick-fix Reel and searchable YouTube Short.',
-  },
-];
-
-// ============================================================================
-// YOUNG WEB SOLUTIONS DATA
-// ============================================================================
-const YWS_SNAPSHOT = [
-  {
-    metric: '63.6%',
-    title: 'Single-Day Grid Dump',
-    detail:
-      '14 of 22 posts uploaded on 6 Feb 2024; 183 followers despite 600K+ client followers grown.',
-  },
-  {
-    metric: '3.9 / 10',
-    title: 'Storefront Conversion Score',
-    detail:
-      'Generic service bio hid 200+ global projects, Wix Legend status, and in-house SaaS tools.',
-  },
-  {
-    metric: '45 / 30 / 25',
-    title: 'Buyer-First Split',
-    detail:
-      'Growth Founders 45%, Maxed-Out Agencies 30%, Busy Operators 25%.',
-  },
-  {
-    metric: '3–6 Audits',
-    title: 'Month-1 Pipeline Target',
-    detail:
-      'Productized Redesign Friday into capped 3-Point Mobile Friction Audits + Lead Flow DM automation.',
-  },
-];
-
-const YWS_SCRIPTS = [
-  {
-    number: 'Script 01',
-    title: '"The Failed Clothing Brand That Made Us Build Software"',
-    meta: '40s • BAB + Open-Loop',
-    context: "Founder origin to Bee's Hive POS",
-    hook: "How operational scars from launching a clothing brand led directly to shipping Bee's Hive POS in-house.",
-  },
-  {
-    number: 'Script 02',
-    title: '"Redesign Friday 2.0: 3 Mobile Leaks Costing Leads"',
-    meta: '32s • PAS + Capped Scarcity',
-    context: 'Replaces peer-bait polls with DM AUDIT',
-    hook: 'Replaced low-intent designer polls with capped 3-Point Mobile Friction Audits triggered via DM AUDIT.',
-  },
-  {
-    number: 'Script 03',
-    title: '"Inside Our Figma-to-Handover Pipeline (+ Live Lead Flow Demo)"',
-    meta: '35s • AIDA + PLG Proof',
-    context: '4-sec live DM automation demo',
-    hook: 'Walks agency partners through QA-ready Figma handovers before showing a 4-second live Lead Flow DM demo.',
   },
 ];
 
@@ -337,21 +283,6 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
       tabs: [
         '01 • Audit & AU→India Transcreation',
         '02 • 30-Day Pilot & Pillars',
-        '03 • 3 Editor-Ready Scripts',
-      ],
-    },
-    yws: {
-      badge: 'B2B AGENCY • INBOUND PIPELINE',
-      brand: 'Young Web Solutions',
-      handle: '@youngwebsolutions.agency',
-      title: 'Young Web Solutions — Storefront & Inbound Pipeline Playbook',
-      summary: 'Turning a scattered agency storefront into a clear route from discovery to qualified enquiries, backed by 200+ global builds.',
-      pdfHref: '/assets/Young_Web_Solutions_Instagram_Growth_Playbook.pdf',
-      pdfLabel: 'Download Full Playbook (PDF)',
-      snapshot: YWS_SNAPSHOT,
-      tabs: [
-        '01 • Diagnosis & Storefront Fix',
-        '02 • 3-Pillar System & Lead Flow',
         '03 • 3 Editor-Ready Scripts',
       ],
     },
@@ -560,113 +491,6 @@ export const StrategyVaultModal: React.FC<StrategyVaultModalProps> = ({
                   </div>
                   <div className="pt-3 micro-label text-[var(--text-muted)]">
                     CONTEXT: <span className="text-[var(--text-ink)] font-bold">{s.context}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Tab Content: YWS */}
-          {activePlaybook === 'yws' && tabIdx === 0 && (
-            <div className="space-y-6">
-              <div className="bg-[var(--bg-gallery)] p-6">
-                <span className="micro-label text-[#C9241B] font-bold block mb-1">
-                  CORE BRAND REPOSITIONING
-                </span>
-                <p className="font-sans text-lg sm:text-xl font-bold text-[var(--text-ink)]">
-                  &ldquo;From building websites to building businesses.&rdquo;
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
-                    3-Path Bio Router
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Rebuilt bio to route Growth Founders (<span className="text-[#C9241B] font-bold">AUDIT</span>), Maxed-Out Agencies (<span className="text-[#C9241B] font-bold">PARTNER</span>), and Busy Operators (<span className="text-[#C9241B] font-bold">SOFTWARE</span>).
-                  </p>
-                </div>
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
-                    3 Pinned Anchors
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Surfaced 200+ global builds, Wix Legend status, and in-house SaaS engineering right at the top of the grid.
-                  </p>
-                </div>
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-2">
-                    15-Min Daily Cold-Start Outbound Ritual
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Targeted daily founder &amp; agency engagement pairing high-signal comments with capped friction audits.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activePlaybook === 'yws' && tabIdx === 1 && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <span className="micro-label text-[#C9241B] font-bold block mb-1">30% TOFU</span>
-                  <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Friction Files</h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Teardowns of real mobile UX leaks, slow landing flows, and conversion bottlenecks costing founders leads.
-                  </p>
-                </div>
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <span className="micro-label text-[#C9241B] font-bold block mb-1">35% MOFU</span>
-                  <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Build in Public</h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Behind-the-scenes product builds across Bee&apos;s Hive POS &amp; Field Deck tools.
-                  </p>
-                </div>
-                <div className="bg-[var(--bg-gallery)] p-5">
-                  <span className="micro-label text-[#C9241B] font-bold block mb-1">35% BOFU</span>
-                  <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">Proof of Work</h4>
-                  <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)]">
-                    Wild Yoga Norfolk transformation, white-label agency QA pipelines, and live Lead Flow demos.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-[var(--bg-gallery)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h4 className="font-sans text-sm font-bold text-[var(--text-ink)] mb-1">
-                    Manual-to-Lead Flow DM Keywords
-                  </h4>
-                  <p className="font-sans text-xs text-[var(--text-muted)]">
-                    Automated qualification triggers routing prospects straight into their matched service pipeline.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  {['AUDIT', 'PARTNER', 'SOFTWARE'].map((kw) => (
-                    <span key={kw} className="micro-label px-3 py-1 bg-[#111111] text-[#FAFAFA] font-bold">
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activePlaybook === 'yws' && tabIdx === 2 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {YWS_SCRIPTS.map((s) => (
-                <div key={s.number} className="bg-[var(--bg-gallery)] p-5 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="micro-label font-bold text-[#C9241B]">{s.number}</span>
-                      <span className="micro-label text-[var(--text-muted)]">{s.meta}</span>
-                    </div>
-                    <h4 className="font-sans text-base font-bold text-[var(--text-ink)] mb-2">{s.title}</h4>
-                    <p className="font-sans text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4">{s.hook}</p>
-                  </div>
-                  <div className="pt-3 micro-label text-[var(--text-muted)]">
-                    FOCUS: <span className="text-[var(--text-ink)] font-bold">{s.context}</span>
                   </div>
                 </div>
               ))}
