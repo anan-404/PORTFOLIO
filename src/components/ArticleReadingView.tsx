@@ -4,11 +4,12 @@ import { ArrowLeft, Share2, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Article } from '../data/articles.ts';
 import { usePortal } from './PortalTransition.tsx';
+import { navigationClickOrigin, type NavOrigin } from './useNavigationInk.ts';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface ArticleReadingViewProps {
   article: Article;
-  onBackToWriting: () => void;
+  onBackToWriting: (origin?: NavOrigin, keyboard?: boolean) => void;
 }
 
 export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
@@ -17,7 +18,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { triggerPortal, isTransitioning } = usePortal();
+  const { isTransitioning } = usePortal();
   const { motionEnabled } = useThemeMotion();
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        triggerPortal('Writing', onBackToWriting, 'WRITING');
+        onBackToWriting(undefined, true);
       }
     };
 
@@ -45,7 +46,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('keydown', handleKey);
     };
-  }, [article.id, onBackToWriting, triggerPortal]);
+  }, [article.id, onBackToWriting]);
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -156,7 +157,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => triggerPortal('Writing', onBackToWriting)}
+            onClick={(event) => onBackToWriting(navigationClickOrigin(event), event.detail === 0)}
             className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -179,7 +180,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
             <button
               type="button"
-              onClick={() => triggerPortal('Writing', onBackToWriting)}
+              onClick={(event) => onBackToWriting(navigationClickOrigin(event), event.detail === 0)}
               className="micro-label text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer transition-colors"
             >
               CLOSE ×
@@ -199,7 +200,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
           <EditorialMasthead
             title={article.headline}
             media={article.coverImageUrl
-              ? <img src={article.coverImageUrl} alt={article.title} className="editorial-cover" />
+              ? <img src={article.coverImageUrl} alt={article.title} className="editorial-cover" decoding="async" />
               : article.pullQuote && <blockquote className="editorial-pullquote font-sans">&ldquo;{article.pullQuote}&rdquo;</blockquote>}
           />
 
@@ -211,7 +212,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
             <footer className="mt-16 pt-8 flex items-center justify-between gap-4">
               <button
                 type="button"
-                onClick={() => triggerPortal('Writing', onBackToWriting, 'WRITING')}
+                onClick={(event) => onBackToWriting(navigationClickOrigin(event), event.detail === 0)}
                 className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />

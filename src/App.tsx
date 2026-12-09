@@ -21,10 +21,12 @@ import { Footer } from './components/Footer.tsx';
 import { SELECTED_PROJECTS, ProjectEntry } from './data/projects.ts';
 import { FIELD_NOTES_ARTICLES, Article } from './data/articles.ts';
 
-import { getArticleSection, getWritingSection, isWritingPage } from './data/writingSections.ts';
+import { getWritingSection, isWritingPage } from './data/writingSections.ts';
 
-const ProjectCaseStudyView = lazy(() => import('./components/ProjectCaseStudyView.tsx').then(module => ({ default: module.ProjectCaseStudyView })));
-const ArticleReadingView = lazy(() => import('./components/ArticleReadingView.tsx').then(module => ({ default: module.ArticleReadingView })));
+const loadProjectCaseStudy = () => import('./components/ProjectCaseStudyView.tsx').then(module => ({ default: module.ProjectCaseStudyView }));
+const ProjectCaseStudyView = lazy(loadProjectCaseStudy);
+const loadArticleReadingView = () => import('./components/ArticleReadingView.tsx').then(module => ({ default: module.ArticleReadingView }));
+const ArticleReadingView = lazy(loadArticleReadingView);
 const WritingStudioView = lazy(() => import('./components/WritingStudioView.tsx').then(module => ({ default: module.WritingStudioView })));
 
 function getHeaderScrollTop(target: HTMLElement) {
@@ -132,7 +134,13 @@ function PortfolioShell() {
 
   // Handle URL route resolution from both hash and pathname
   const resolveCurrentRoute = useCallback(() => {
-    const hash = window.location.hash;
+    if (window.location.pathname === '/writing/selected' && !window.location.hash) {
+      window.history.replaceState(window.history.state, '', '/#writing-selected');
+    }
+    const hash = window.location.hash === '#writing-journal' ? '#writing-article' : window.location.hash;
+    if (hash !== window.location.hash) {
+      window.history.replaceState(window.history.state, '', hash);
+    }
     const pathname = window.location.pathname;
 
     // A section hash can be left in the address bar after a previous visit.
@@ -265,12 +273,54 @@ function PortfolioShell() {
     window.location.hash = `#work/${project.slug}`;
   };
 
-  const handleSelectArticle = (article: Article) => {
-    setSelectedArticle(article);
-    setSelectedProject(null);
-    setCurrentRoute(`/writing/${article.slug}`);
-    window.location.hash = `#writing/${article.slug}`;
+  const openPortfolioDetail = (
+    route: string,
+    label: string,
+    origin: NavOrigin,
+    preload: () => Promise<unknown>,
+    select: () => void,
+  ) => {
+    // Start loading during the cover so the reader sees the detail rather than its fallback.
+    void preload().catch(() => {});
+    playNavigationInk(label, origin, () => {
+      const { pathname, search, hash } = window.location;
+      if (pathname === '/' && !hash) {
+        window.history.replaceState({
+          ...window.history.state,
+          primaryNavigation: true,
+          primaryScrollTop: window.scrollY,
+        }, '');
+      }
+      // Assigning location.hash would dispatch hashchange and remove the ink before its reveal.
+      window.history.pushState({}, '', '/' + search + '#' + route.slice(1));
+      flushSync(() => {
+        select();
+        setCurrentRoute(route);
+      });
+      jumpToScrollTop(0);
+      requestAnimationFrame(() => {
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      });
+    });
   };
+
+  const handleOpenSelectedProject = (project: ProjectEntry, label: string, origin: NavOrigin) => {
+    openPortfolioDetail('/work/' + project.slug, label.toUpperCase(), origin, loadProjectCaseStudy, () => {
+      setSelectedProject(project);
+      setSelectedArticle(null);
+    });
+  };
+
+  const handleOpenArticle = (article: Article, origin: NavOrigin) => {
+    openPortfolioDetail('/writing/' + article.slug, 'ARTICLE', origin, loadArticleReadingView, () => {
+      setSelectedArticle(article);
+      setSelectedProject(null);
+    });
+  };
+
 
   const handleBackToWork = () => {
     setSelectedProject(null);
@@ -281,12 +331,6 @@ function PortfolioShell() {
     }, 60);
   };
 
-  const handleBackToWriting = () => {
-    const hash = selectedArticle ? `#${getArticleSection(selectedArticle).id}` : '#writing';
-    setSelectedArticle(null);
-    setCurrentRoute(`/${hash}`);
-    window.location.hash = hash;
-  };
   const handleNavigate = (path: string) => {
     if (path === '/') {
       setSelectedProject(null);
@@ -425,12 +469,18 @@ function PortfolioShell() {
         ) : selectedArticle ? (
           <ArticleReadingView
             article={selectedArticle}
-            onBackToWriting={handleBackToWriting}
+            onBackToWriting={(origin, keyboard = true) => handlePrimaryNavigate(
+              '/#writing-article',
+              'ARTICLE',
+              origin ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+              keyboard,
+            )}
           />
         ) : writingPage ? (
           <FieldNotesSection
             articles={articles}
-            onSelectArticle={handleSelectArticle}
+            onOpenArticle={handleOpenArticle}
+            onNavigateWriting={handlePrimaryNavigate}
             section={getWritingSection(currentRoute.slice(2))}
             standalone
           />
@@ -454,23 +504,26 @@ function PortfolioShell() {
             <WorkflowPrinciplesBand />
 
             {/* 3. Gallery Ground: Selected Work */}
-            <SelectedWorkSection onSelectProject={handleSelectProject} />
-            <DesignGallery />
+            <SelectedWorkSection onOpenProject={handleOpenSelectedProject} />
 
-            {/* 4. Concrete Band: Strategy Vault Brutalist Crimson Index */}
-            <StrategyVaultSection />
-
-            {/* 5. Warm Bone Band: Writing & Essays */}
+            {/* 4. Writing & Essays */}
             <FieldNotesSection
               articles={articles}
-              onSelectArticle={handleSelectArticle}
+              onOpenArticle={handleOpenArticle}
+              onNavigateWriting={handlePrimaryNavigate}
             />
 
-            {/* 6. Gallery Ground: About & Credentials */}
+            {/* 5. Strategy Vault */}
+            <StrategyVaultSection />
+
+            {/* 6. Design Archive */}
+            <DesignGallery />
+
+            {/* 7. Gallery Ground: About & Credentials */}
             <AboutPhilosophy />
             <CredentialsSection />
 
-            {/* 7. Matte Charcoal: Contact */}
+            {/* 8. Matte Charcoal: Contact */}
             <ContactSection />
           </>
         )}

@@ -1,0 +1,32 @@
+{
+  "/assets/about/anand-forest.jpg": {
+    "compact": "/assets/optimized/about/anand-forest-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 1448
+  },
+  "/assets/about/anand-sunlight.jpg": {
+    "compact": "/assets/optimized/about/anand-sunlight-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 1200
+  },
+  "/assets/optimized/aistudio/Nom_d_Hydrating_Face_Mist_Copyfolio_6724b518.jpg": {
+    "compact": "/assets/optimized/aistudio/Nom_d_Hydrating_Face_Mist_Copyfolio_6724b518-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 1672
+  },
+  "/assets/optimized/website-copy/kinetic.jpg": {
+    "compact": "/assets/optimized/website-copy/kinetic-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 2048
+  },
+  "/assets/optimized/website-copy/proto-grid.jpg": {
+    "compact": "/assets/optimized/website-copy/proto-grid-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 2048
+  },
+  "/assets/optimized/website-copy/studio-kairos.jpg": {
+    "compact": "/assets/optimized/website-copy/studio-kairos-960w.jpg",
+    "compactWidth": 960,
+    "fullWidth": 2048
+  }
+}

@@ -1,20 +1,25 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
+import { isWritingPage } from '../data/writingSections.ts';
 import './portfolio-intro.css';
 
 const lines = ['Multidisciplinary Artist.', 'Build Brands that last.', 'Create Art.'];
 
 function allowsIntroMotion() { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
+function isDirectWritingVisit() {
+  return window.location.pathname === '/writing/selected' || isWritingPage('/' + window.location.hash);
+}
+
 export function PortfolioIntro({ children }: { children: ReactNode }) {
   const { motionEnabled } = useThemeMotion();
-  const [running, setRunning] = useState(() => motionEnabled && allowsIntroMotion());
+  const [running, setRunning] = useState(() => motionEnabled && allowsIntroMotion() && !isDirectWritingVisit());
   const [playId, setPlayId] = useState(0);
 
   // A restored document bypasses React's initial mount. Hash navigation does not trigger pageshow.
   useEffect(() => {
     const replayOnRestore = (event: PageTransitionEvent) => {
-      if (!event.persisted || !motionEnabled || !allowsIntroMotion()) return;
+      if (!event.persisted || !motionEnabled || !allowsIntroMotion() || isDirectWritingVisit()) return;
       setPlayId(id => id + 1);
       setRunning(true);
     };

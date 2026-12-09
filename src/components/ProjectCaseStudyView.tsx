@@ -1,3 +1,4 @@
+import { ResponsiveImage } from './ResponsiveImage.tsx';
 import { EditorialMasthead } from './EditorialMasthead.tsx';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Share2, Check } from 'lucide-react';
@@ -162,7 +163,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
       title={displayTitle}
       intro={project.hook}
       metadata={<><span>{project.clientType || project.category}</span>{project.year && <span>{project.year}</span>}</>}
-      media={<img src={project.deliverables?.bandA_visuals?.[0]?.mediaUrl || project.image} alt={displayTitle + " — selected work"} className="editorial-cover" />}
+      media={<ResponsiveImage sizes="(max-width: 767px) calc(100vw - 48px), 360px" fetchPriority="high" src={project.deliverables?.bandA_visuals?.[0]?.mediaUrl || project.image} alt={displayTitle + " — selected work"} className="editorial-cover" />}
     ><div className="editorial-metrics">
   {project.metrics.map((metric) => (
     <div key={metric.label}><strong className="font-display">{metric.value}</strong><span>{metric.label}</span></div>
@@ -268,8 +269,13 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
               {allVisuals.length > 0 && (
                 <section className="pt-10 space-y-8">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--text-ink)]">
-                    Visuals &amp; Post Design
+                    {project.id === 'digital-experiences' ? 'Website Copy' : 'Visuals & Post Design'}
                   </h3>
+
+                  {project.id === 'digital-experiences' && (
+                    <p className="text-sm text-[var(--text-muted)]">Website concepts and product copy. Any logos, testimonials, or metrics inside the concept mockups are illustrative.</p>
+                  )}
+
 
                   {fourByFiveVisuals.length > 0 && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -289,7 +295,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                           aria-label={`Inspect asset: ${visual.caption}`}
                           className={`group cursor-pointer w-full overflow-hidden bg-[#111111] transition-colors ${ visual.aspectRatio === '16/9' ? 'aspect-[16/9]' : 'aspect-[4/5]' }`}
                         >
-                          <img
+                          <ResponsiveImage sizes="(max-width: 639px) 50vw, 33vw"
                             src={visual.mediaUrl}
                             alt={visual.altText}
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] block"
@@ -318,7 +324,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                           aria-label={`Inspect reel: ${reel.caption}`}
                           className="group cursor-pointer w-full aspect-[9/16] overflow-hidden bg-[#111111] transition-colors"
                         >
-                          <img
+                          <ResponsiveImage sizes="(max-width: 639px) 50vw, 33vw"
                             src={reel.mediaUrl}
                             alt={reel.altText}
                             className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] block"
@@ -384,7 +390,7 @@ export const ProjectCaseStudyView: React.FC<ProjectCaseStudyViewProps> = ({
                           {script.pairedMediaUrl && (
                             <div className="md:col-span-4 flex justify-start md:justify-end">
                               <div className="w-full max-w-[180px] aspect-[9/16] bg-[#111111] overflow-hidden">
-                                <img
+                                <ResponsiveImage sizes="180px" loading="lazy"
                                   src={script.pairedMediaUrl}
                                   alt={`Reel companion for ${script.title}`}
                                   className="w-full h-full object-cover"

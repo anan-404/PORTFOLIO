@@ -94,7 +94,8 @@ function WritingDisclosure({ active, currentPath, mobile = false, onSelect }: {
                       setOpen(false);
                       onSelect(path, label.toUpperCase(), event);
                     }}
-                    className="flex min-h-11 items-center micro-label px-4 text-[var(--text-ink)] transition-colors hover:text-[#C9241B] aria-[current=page]:text-[#C9241B] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#C9241B]"
+                    data-motion={animate ? 'on' : 'off'}
+                    className="writing-hover-row writing-menu-row flex min-h-11 items-center micro-label px-4 text-[var(--text-ink)]"
                   >
                     {label}
                   </a>
@@ -131,8 +132,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
   const navLinks = [
     { label: 'WORK', path: '/#work', active: currentPath.startsWith('/work') },
-    { label: 'DESIGN', path: '/#design', active: currentPath === '/#design' },
     { label: 'WRITING', path: '/#writing', active: currentPath.startsWith('/#writing') || currentPath.startsWith('/writing/') },
+    { label: 'DESIGN', path: '/#design', active: currentPath === '/#design' },
     { label: 'ABOUT', path: '/#about', active: false },
   ];
 

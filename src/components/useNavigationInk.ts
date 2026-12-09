@@ -4,6 +4,17 @@ import './navigation-ink.css';
 
 export type NavOrigin = { x: number; y: number };
 
+export function navigationClickOrigin(event: {
+  detail: number;
+  currentTarget: HTMLElement;
+  clientX: number;
+  clientY: number;
+}): NavOrigin {
+  if (event.detail !== 0) return { x: event.clientX, y: event.clientY };
+  const rect = event.currentTarget.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
 const COVER = 365;
 const HOLD = 95;
 const REVEAL = 415;

@@ -11,7 +11,7 @@ html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden
   overflow: hidden;
   color: var(--text-ink);
   background: var(--bg-gallery);
-  animation: portfolio-intro-fade 540ms ease-in-out 4150ms both;
+  --intro-speed: 1; animation: portfolio-intro-fade calc(540ms * var(--intro-speed)) ease-in-out calc(4150ms * var(--intro-speed)) both;
 }
 
 .portfolio-intro__wash, .portfolio-intro__wash i {
@@ -24,7 +24,7 @@ html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden
     radial-gradient(ellipse at 46% 79%, color-mix(in srgb, var(--accent-crimson) 8%, transparent), transparent 66%),
     radial-gradient(ellipse at 84% 18%, color-mix(in srgb, var(--accent-crimson) 3%, transparent), transparent 60%);
   opacity: 0;
-  animation: portfolio-intro-wash var(--beat-length, 1490ms) ease var(--beat-start, 0ms) both;
+  animation: portfolio-intro-wash calc(var(--beat-length, 1490ms) * var(--intro-speed)) ease calc(var(--beat-start, 0ms) * var(--intro-speed)) both;
 }
 
 .portfolio-intro__titles {
@@ -44,7 +44,7 @@ html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden
   letter-spacing: -.043em;
   text-wrap: balance;
   opacity: 0;
-  animation: portfolio-intro-beat var(--beat-length, 1490ms) linear var(--beat-start, 0ms) both;
+  animation: portfolio-intro-beat calc(var(--beat-length, 1490ms) * var(--intro-speed)) linear calc(var(--beat-start, 0ms) * var(--intro-speed)) both;
 }
 .portfolio-intro__titles p:nth-child(2), .portfolio-intro__wash i:nth-child(2) { --beat-start: 1450ms; }
 .portfolio-intro__titles p:nth-child(3), .portfolio-intro__wash i:nth-child(3) {
@@ -61,7 +61,7 @@ html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: portfolio-intro-sweep 570ms var(--ease-swiss) var(--beat-start, 0ms) both;
+  animation: portfolio-intro-sweep calc(570ms * var(--intro-speed)) var(--ease-swiss) calc(var(--beat-start, 0ms) * var(--intro-speed)) both;
 }
 .portfolio-intro__skip {
   position: absolute;
@@ -100,6 +100,9 @@ html.portfolio-intro-active, html.portfolio-intro-active body { overflow: hidden
   .portfolio-intro { display: none; }
 }
 
+@media (width < 48rem) {
+  .portfolio-intro { --intro-speed: .64; }
+}
 @media (max-width: 599px) {
   .portfolio-intro__titles p { font-size: clamp(1.75rem, 7.4vw, 2.75rem); }
 }

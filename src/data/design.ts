@@ -48,7 +48,7 @@ export const designSeries: DesignSeries[] = [
         height: 800,
       },
       {
-        src: "/assets/design/halos-and-horns-tunnel.png",
+        src: "/assets/optimized/design/halos-and-horns-tunnel.jpg",
         alt: "A figure holds a Halos and Horns sign overhead in a tunnel with streaked lights.",
         width: 1024,
         height: 1820,
@@ -104,7 +104,7 @@ export const designSeries: DesignSeries[] = [
         height: 800,
       },
       {
-        src: "/assets/design/t-shirt-acid-lettering-mockup.png",
+        src: "/assets/optimized/design/t-shirt-acid-lettering-mockup.jpg",
         alt: "Black T-shirt with a large acid-yellow circular wordmark on a blue-gray backdrop.",
         width: 1222,
         height: 547,
@@ -149,13 +149,13 @@ export const designSeries: DesignSeries[] = [
         height: 1350,
       },
       {
-        src: "/assets/design/roman-xii-denim-floating.png",
+        src: "/assets/optimized/design/roman-xii-denim-floating.jpg",
         alt: "Wide-leg Roman XII jeans suspended above a stone floor beside a pair of brown sandals.",
         width: 1649,
         height: 2048,
       },
       {
-        src: "/assets/design/roman-xii-denim-fly.png",
+        src: "/assets/optimized/design/roman-xii-denim-fly.jpg",
         alt: "Side view of a model in wide-leg jeans and black boots, suspended mid-stride.",
         width: 1080,
         height: 1350,
@@ -218,13 +218,13 @@ export const designSeries: DesignSeries[] = [
         height: 1200,
       },
       {
-        src: "/assets/design/studio-culture-x-movement.png",
+        src: "/assets/optimized/design/studio-culture-x-movement.jpg",
         alt: "Culture X Movement fashion poster showing a model in denim overalls crossing a city street alongside oversized plush characters.",
         width: 948,
         height: 1660,
       },
       {
-        src: "/assets/design/studio-culture-blue.png",
+        src: "/assets/optimized/design/studio-culture-blue.jpg",
         alt: "Blue Culture editorial cover featuring a model in a reflective jacket and translucent visor.",
         width: 896,
         height: 1200,
@@ -251,13 +251,13 @@ export const designSeries: DesignSeries[] = [
         height: 1264,
       },
       {
-        src: "/assets/design/studio-ai-four-angle-turnaround.png",
+        src: "/assets/optimized/design/studio-ai-four-angle-turnaround.jpg",
         alt: "Four full-body views of the same studio look, including the back.",
         width: 1402,
         height: 1122,
       },
       {
-        src: "/assets/design/studio-ai-boots-three-angle.png",
+        src: "/assets/optimized/design/studio-ai-boots-three-angle.jpg",
         alt: "Front, three-quarter and side views of a model wearing light jeans and black boots.",
         width: 864,
         height: 1221,
@@ -269,7 +269,7 @@ export const designSeries: DesignSeries[] = [
         height: 2048,
       },
       {
-        src: "/assets/design/studio-ai-wide-three-angle.png",
+        src: "/assets/optimized/design/studio-ai-wide-three-angle.jpg",
         alt: "Wide reference sheet with front, three-quarter and profile views of the model.",
         width: 1536,
         height: 1024,

@@ -382,9 +382,12 @@ html.lenis body {
 
 .work-index > li { border-block-end: 1px solid var(--border-hairline); }
 
-.work-row {
+:is(.work-row, .writing-hover-row) {
   --work-ease: cubic-bezier(.22, 1, .36, 1);
   --work-active-ink: #fafafa;
+}
+
+.work-row {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -399,7 +402,7 @@ html.lenis body {
   transition: color 210ms var(--work-ease);
 }
 
-.work-row::before {
+:is(.work-row, .writing-hover-row)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -466,6 +469,39 @@ html.lenis body {
 .work-row:is(:focus-visible, [data-mouse-hover="true"])::before { clip-path: inset(0); }
 .work-row:is(:focus-visible, [data-mouse-hover="true"]) .work-details { opacity: 1; visibility: visible; transform: none; }
 .work-row:is(:focus-visible, [data-mouse-hover="true"]) .work-action svg { transform: translateX(4px); }
+
+/* Writing uses the same crimson sweep as Selected Work without changing row layout. */
+.writing-hover-row {
+  position: relative;
+  isolation: isolate;
+  transition: color 210ms var(--work-ease);
+}
+
+.writing-menu-row[aria-current="page"] { font-weight: 800; box-shadow: inset 2px 0 var(--accent-crimson); }
+
+.writing-hover-row:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.writing-hover-row:focus-visible,
+.writing-hover-row:focus-visible .writing-row-muted { color: var(--work-active-ink); }
+.writing-hover-row:focus-visible::before { clip-path: inset(0); }
+
+@media (hover: hover) {
+  .writing-hover-row:hover,
+  .writing-hover-row:hover .writing-row-muted { color: var(--work-active-ink); }
+  .writing-hover-row:hover::before { clip-path: inset(0); }
+}
+
+.writing-hover-row[data-motion="off"],
+.writing-hover-row[data-motion="off"]::before,
+[data-motion="off"] .writing-hover-row,
+[data-motion="off"] .writing-hover-row::before { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .writing-hover-row, .writing-hover-row::before { transition: none; }
+}
 
 /* Keep the existing cursor compact over the project links. */
 html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g:has(> circle) { filter: none; }
@@ -632,4 +668,9 @@ html:has(#work .work-row[data-mouse-hover="true"]) .liquid-cursor-el g > circle:
   .portfolio-hero-copy h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
   .portfolio-hero-copy p { font-size: 1rem; }
   #home .hero-wordmark { font-size: 13vw; }
+}
+
+/* Keep the mobile wordmark in flow while its role sits on the next line. */
+@media (width < 48rem) {
+  .hero-wordmark-parallax { transform: none !important; }
 }

@@ -93,11 +93,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
                 ? { y: wordmarkY, scale: wordmarkScale, transformOrigin: 'bottom left' }
                 : undefined
             }
-            className="font-display-black font-normal uppercase text-[var(--text-ink)] select-none will-change-transform"
+            className="font-display-black font-normal uppercase text-[var(--text-ink)] select-none md:will-change-transform hero-wordmark-parallax"
           >
-            <div className="hero-wordmark whitespace-nowrap text-[clamp(3rem,21vw,9rem)] md:text-[clamp(4.2rem,15.5vw,13.5rem)]"
+            <div className="hero-wordmark whitespace-nowrap text-[clamp(3rem,21vw,9rem)] leading-[1] md:text-[clamp(4.2rem,15.5vw,13.5rem)] md:leading-[.82]"
               style={{
-                lineHeight: 0.82,
+
                 letterSpacing: '-0.05em',
               }}
             >
@@ -110,7 +110,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreWork, onContact }) => {
             </div>
           </motion.div>
 
-          <div className="font-display font-bold uppercase text-base sm:text-lg md:text-xl tracking-[-0.027em] text-[var(--text-ink)] pb-8 md:pb-5 lg:pr-24 md:text-right min-w-0">
+          <div className="font-display font-bold uppercase text-base leading-tight sm:text-lg md:text-xl tracking-[-0.027em] text-[var(--text-ink)] pb-8 md:pb-5 lg:pr-24 md:text-right min-w-0">
             CONTENT &amp; SOCIAL MEDIA STRATEGIST
           </div>
         </div>

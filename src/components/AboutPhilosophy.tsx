@@ -1,6 +1,22 @@
 import React from 'react';
 import { AboutPhotoCarousel } from './AboutPhotoCarousel.tsx';
 
+const dailyTools = [
+  ['Figma', 'figma'],
+  ['Adobe', 'adobe'],
+  ['Canva', 'canva'],
+  ['Notion', 'notion'],
+  ['ChatGPT', 'chatgpt'],
+  ['Claude', 'claude'],
+  ['Perplexity', 'perplexity'],
+  ['Grammarly', 'grammarly'],
+  ['Antigravity', 'antigravity'],
+  ['Lovable', 'lovable'],
+  ['Manus AI', 'manus'],
+  ['Substack', 'substack'],
+] as const;
+
+
 export const AboutPhilosophy: React.FC = () => {
   return (
     <section
@@ -83,6 +99,27 @@ export const AboutPhilosophy: React.FC = () => {
                 </ul>
               </div>
             </div>
+
+            <section aria-labelledby="about-tools-title" className="border-t border-[var(--border-hairline)] pt-6">
+              <h3 id="about-tools-title" className="micro-label mb-5 text-[var(--accent-crimson)]">Tools &amp; daily workflow</h3>
+              <ul role="list" className="m-0 grid list-none grid-cols-4 gap-x-4 gap-y-4 p-0 sm:gap-y-5">
+                {dailyTools.map(([name, icon]) => (
+                  <li key={icon} className="flex min-h-7 items-center text-[var(--text-muted)]">
+                    <span
+                      role="img"
+                      aria-label={name}
+                      className="block size-6 shrink-0 bg-current sm:size-7"
+                      style={{
+                        maskImage: 'url(/assets/about-tools/' + icon + '.svg)',
+                        maskPosition: 'center',
+                        maskRepeat: 'no-repeat',
+                        maskSize: 'contain',
+                      }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </div>
       </div>

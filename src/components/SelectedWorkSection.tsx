@@ -1,11 +1,11 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SELECTED_PROJECTS, type ProjectEntry } from '../data/projects.ts';
-import { usePortal } from './PortalTransition.tsx';
+import { navigationClickOrigin, type NavOrigin } from './useNavigationInk.ts';
 import { useThemeMotion } from '../context/ThemeMotionContext.tsx';
 
 interface SelectedWorkSectionProps {
-  onSelectProject: (project: ProjectEntry) => void;
+  onOpenProject: (project: ProjectEntry, label: string, origin: NavOrigin) => void;
 }
 
 const DISPLAY_TITLES: Record<string, string> = {
@@ -17,8 +17,7 @@ const DISPLAY_TITLES: Record<string, string> = {
   'personal-brand-systems': 'Personal Brand Systems',
 };
 
-export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProps) {
-  const { triggerPortal } = usePortal();
+export function SelectedWorkSection({ onOpenProject }: SelectedWorkSectionProps) {
   const { motionEnabled } = useThemeMotion();
 
   function openProject(event: MouseEvent<HTMLAnchorElement>, project: ProjectEntry, title: string) {
@@ -26,12 +25,7 @@ export function SelectedWorkSection({ onSelectProject }: SelectedWorkSectionProp
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
-    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) {
-      onSelectProject(project);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
-    triggerPortal(title, () => onSelectProject(project), undefined, 'crimson');
+    onOpenProject(project, title, navigationClickOrigin(event));
   }
 
   return (
