@@ -141,6 +141,7 @@ function PortfolioShell() {
       hash !== '#' &&
       hash !== '#studio' &&
       hash !== '#design' &&
+      !/^#writing(?:-(?:article|selected|journal))?$/.test(hash) &&
       !hash.includes('/')
     ) {
       isInitialLoad.current = false;

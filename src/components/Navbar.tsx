@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
   const navLinks = [
     { label: 'WORK', path: '/#work', active: currentPath.startsWith('/work') },
     { label: 'DESIGN', path: '/#design', active: currentPath === '/#design' },
-    { label: 'JOURNAL', path: '/#writing', active: currentPath === '/#writing' || currentPath.startsWith('/writing/') },
+    { label: 'WRITING', path: '/#writing', active: currentPath.startsWith('/#writing') || currentPath.startsWith('/writing/') },
     { label: 'ABOUT', path: '/#about', active: false },
   ];
 

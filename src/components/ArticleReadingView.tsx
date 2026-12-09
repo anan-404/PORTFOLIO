@@ -34,7 +34,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        triggerPortal('Journal', onBackToWriting, 'JOURNAL');
+        triggerPortal('Writing', onBackToWriting, 'WRITING');
       }
     };
 
@@ -156,7 +156,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
         <div className="max-w-7xl mx-auto h-full px-6 sm:px-8 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => triggerPortal('Journal', onBackToWriting)}
+            onClick={() => triggerPortal('Writing', onBackToWriting)}
             className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -179,7 +179,7 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
 
             <button
               type="button"
-              onClick={() => triggerPortal('Journal', onBackToWriting)}
+              onClick={() => triggerPortal('Writing', onBackToWriting)}
               className="micro-label text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer transition-colors"
             >
               CLOSE ×
@@ -211,11 +211,11 @@ export const ArticleReadingView: React.FC<ArticleReadingViewProps> = ({
             <footer className="mt-16 pt-8 flex items-center justify-between gap-4">
               <button
                 type="button"
-                onClick={() => triggerPortal('Journal', onBackToWriting, 'JOURNAL')}
+                onClick={() => triggerPortal('Writing', onBackToWriting, 'WRITING')}
                 className="inline-flex items-center gap-2 micro-label text-[var(--text-ink)] hover:text-[#C9241B] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>RETURN TO JOURNAL</span>
+                <span>RETURN TO WRITING</span>
               </button>
 
               <span className="micro-label text-[var(--text-muted)]">
