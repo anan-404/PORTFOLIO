@@ -21,6 +21,8 @@ import { Footer } from './components/Footer.tsx';
 import { SELECTED_PROJECTS, ProjectEntry } from './data/projects.ts';
 import { FIELD_NOTES_ARTICLES, Article } from './data/articles.ts';
 
+import { getArticleSection, getWritingSection, isWritingPage } from './data/writingSections.ts';
+
 const ProjectCaseStudyView = lazy(() => import('./components/ProjectCaseStudyView.tsx').then(module => ({ default: module.ProjectCaseStudyView })));
 const ArticleReadingView = lazy(() => import('./components/ArticleReadingView.tsx').then(module => ({ default: module.ArticleReadingView })));
 const WritingStudioView = lazy(() => import('./components/WritingStudioView.tsx').then(module => ({ default: module.WritingStudioView })));
@@ -70,6 +72,7 @@ function PortfolioShell() {
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const isInitialLoad = useRef(true);
+  const writingPage = isWritingPage(currentRoute);
 
   // Inertia momentum scrolling with Lenis (respects MOTION toggle)
   useEffect(() => {
@@ -141,7 +144,7 @@ function PortfolioShell() {
       hash !== '#' &&
       hash !== '#studio' &&
       hash !== '#design' &&
-      !/^#writing(?:-(?:article|selected|journal))?$/.test(hash) &&
+      !isWritingPage(`/${hash}`) &&
       !hash.includes('/')
     ) {
       isInitialLoad.current = false;
@@ -162,6 +165,15 @@ function PortfolioShell() {
       return;
     }
 
+    if (isWritingPage(`/${hash}`)) {
+      setSelectedProject(null);
+      setSelectedArticle(null);
+      setCurrentRoute(`/${hash}`);
+      window.requestAnimationFrame(() => {
+        if (window.location.hash === hash) jumpToScrollTop(0);
+      });
+      return;
+    }
     let projectSlug = '';
     if (hash.startsWith('#work/')) {
       projectSlug = hash.replace('#work/', '');
@@ -270,14 +282,11 @@ function PortfolioShell() {
   };
 
   const handleBackToWriting = () => {
+    const hash = selectedArticle ? `#${getArticleSection(selectedArticle).id}` : '#writing';
     setSelectedArticle(null);
-    setCurrentRoute('/#writing');
-    window.location.hash = '#writing';
-    window.setTimeout(() => {
-      smoothScrollTo('writing');
-    }, 60);
+    setCurrentRoute(`/${hash}`);
+    window.location.hash = hash;
   };
-
   const handleNavigate = (path: string) => {
     if (path === '/') {
       setSelectedProject(null);
@@ -297,9 +306,17 @@ function PortfolioShell() {
       return;
     }
 
+    if (isWritingPage(path)) {
+      setSelectedProject(null);
+      setSelectedArticle(null);
+      setCurrentRoute(path);
+      window.location.hash = path.slice(1);
+      window.requestAnimationFrame(() => jumpToScrollTop(0));
+      return;
+    }
     if (path.startsWith('/#')) {
       const targetId = path.replace('/#', '');
-      if (selectedProject || selectedArticle || currentRoute === '/studio') {
+      if (selectedProject || selectedArticle || writingPage || currentRoute === '/studio') {
         setSelectedProject(null);
         setSelectedArticle(null);
         setCurrentRoute(path);
@@ -320,11 +337,12 @@ function PortfolioShell() {
       handleNavigate(path);
       return;
     }
-    const id = home ? 'main-content' : path.slice(2);
-    const hash = home ? '' : '#' + id;
+    const writingDestination = isWritingPage(path);
+    const hash = home ? '' : path.slice(1);
+    const id = home ? 'main-content' : writingDestination ? 'writing-page' : hash.slice(1);
     if (window.location.pathname === '/' && window.location.hash === hash) {
       const sectionTop = document.getElementById(id)?.getBoundingClientRect().top;
-      if (home ? window.scrollY < 2
+      if (home || writingDestination ? window.scrollY < 2
         : sectionTop !== undefined && sectionTop >= 0 && sectionTop < 100) return;
     }
 
@@ -347,9 +365,9 @@ function PortfolioShell() {
       });
       const target = document.getElementById(id);
       if (!target) return;
-      jumpToScrollTop(home ? 0 : getHeaderScrollTop(target));
+      jumpToScrollTop(home || writingDestination ? 0 : getHeaderScrollTop(target));
       if (keyboard || document.activeElement === document.body) {
-        const heading = target.querySelector<HTMLElement>(home ? 'h1' : 'h2') ?? target;
+        const heading = target.querySelector<HTMLElement>(home || writingDestination ? 'h1' : 'h2') ?? target;
         if (!heading.hasAttribute('tabindex')) {
           heading.tabIndex = -1;
           heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
@@ -408,6 +426,13 @@ function PortfolioShell() {
           <ArticleReadingView
             article={selectedArticle}
             onBackToWriting={handleBackToWriting}
+          />
+        ) : writingPage ? (
+          <FieldNotesSection
+            articles={articles}
+            onSelectArticle={handleSelectArticle}
+            section={getWritingSection(currentRoute.slice(2))}
+            standalone
           />
         ) : currentRoute === '/studio' ? (
           <WritingStudioView
