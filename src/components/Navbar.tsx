@@ -21,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     }
   };
 
-  const handleNavClick = (path: string, label: string, event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleNavClick = (path: string, label: string, event: React.MouseEvent<HTMLElement>) => {
     const keyboard = event.detail === 0;
     const rect = event.currentTarget.getBoundingClientRect();
     const origin = keyboard
@@ -63,11 +63,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
         {/* Center: Satoshi Micro-Label Navigation Links with sliding hairline underline */}
         <nav className="hidden md:flex items-center gap-10" aria-label="Primary Navigation">
-          {navLinks.map((item) => (
-            <button
+          {navLinks.map((item) => {
+            const isWriting = item.path === '/#writing';
+            const Element = isWriting ? 'a' : 'button';
+            return (
+            <Element
               key={item.label}
-              type="button"
-              onClick={(event) => handleNavClick(item.path, item.label, event)}
+              href={isWriting ? '/#writing' : undefined}
+              type={isWriting ? undefined : 'button'}
+              onClick={(event) => {
+                if (isWriting) setMobileMenuOpen(false);
+                else handleNavClick(item.path, item.label, event);
+              }}
               className={`group relative micro-label py-1 cursor-pointer transition-colors ${
                 item.active
                   ? 'text-[#C9241B]'
@@ -81,8 +88,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
                 }`}
                 aria-hidden="true"
               />
-            </button>
-          ))}
+            </Element>
+            );
+          })}
         </nav>
 
         {/* Right: LET'S TALK Anchor */}
@@ -113,16 +121,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
       {/* Sharp 0px Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-[var(--border-hairline)] bg-[var(--bg-gallery)] px-6 py-4 flex flex-col">
-          {navLinks.map((item) => (
-            <button
+          {navLinks.map((item) => {
+            const isWriting = item.path === '/#writing';
+            const Element = isWriting ? 'a' : 'button';
+            return (
+            <Element
               key={item.label}
-              type="button"
-              onClick={(event) => handleNavClick(item.path, item.label, event)}
+              href={isWriting ? '/#writing' : undefined}
+              type={isWriting ? undefined : 'button'}
+              onClick={(event) => {
+                if (isWriting) setMobileMenuOpen(false);
+                else handleNavClick(item.path, item.label, event);
+              }}
               className="min-h-11 shrink-0 text-left micro-label py-2 border-b border-[var(--border-hairline)] text-[var(--text-ink)] hover:text-[#C9241B] cursor-pointer"
             >
               {item.label}
-            </button>
-          ))}
+            </Element>
+            );
+          })}
           <button
             type="button"
             onClick={(event) => handleNavClick('/#contact', "CONTACT", event)}
