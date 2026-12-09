@@ -9,6 +9,7 @@
         sectionHash !== '#home' &&
         sectionHash !== '#studio' &&
         sectionHash !== '#design' &&
+        !['#writing', '#writing-selected', '#writing-article', '#writing-journal'].includes(sectionHash) &&
         !sectionHash.includes('/');
 
       if (isStaleSectionAnchor) {

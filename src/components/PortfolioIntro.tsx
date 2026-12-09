@@ -7,19 +7,22 @@ const lines = ['Multidisciplinary Artist.', 'Build Brands that last.', 'Create A
 
 function allowsIntroMotion() { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
-function isDirectWritingVisit() {
-  return window.location.pathname === '/writing/selected' || isWritingPage('/' + window.location.hash);
+function isDirectDetailVisit() {
+  const { pathname, hash } = window.location;
+  return /^\/(?:writing|work)\//.test(pathname)
+    || /^#\/?(?:writing|work)\//.test(hash)
+    || isWritingPage('/' + hash);
 }
 
 export function PortfolioIntro({ children }: { children: ReactNode }) {
   const { motionEnabled } = useThemeMotion();
-  const [running, setRunning] = useState(() => motionEnabled && allowsIntroMotion() && !isDirectWritingVisit());
+  const [running, setRunning] = useState(() => motionEnabled && allowsIntroMotion() && !isDirectDetailVisit());
   const [playId, setPlayId] = useState(0);
 
   // A restored document bypasses React's initial mount. Hash navigation does not trigger pageshow.
   useEffect(() => {
     const replayOnRestore = (event: PageTransitionEvent) => {
-      if (!event.persisted || !motionEnabled || !allowsIntroMotion() || isDirectWritingVisit()) return;
+      if (!event.persisted || !motionEnabled || !allowsIntroMotion() || isDirectDetailVisit()) return;
       setPlayId(id => id + 1);
       setRunning(true);
     };
