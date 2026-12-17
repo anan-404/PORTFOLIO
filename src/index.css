@@ -31,11 +31,11 @@
 :root,
 html[data-theme="paper"] {
   color-scheme: light;
-  --bg-gallery: #EDE7DB;
-  --bg-surface: #FFFFFF;
+  --bg-gallery: #F2F1EA;
+  --bg-surface: #F2F1EA;
   --bg-charcoal: #111111;
-  --bg-concrete: #E4E3DF;
-  --bg-bone: #F4F2EE;
+  --bg-concrete: #F2F1EA;
+  --bg-bone: #F2F1EA;
   --text-ink: #111111;
   --text-muted: #555555;
   --border-hairline: rgba(17, 17, 17, 0.12);
@@ -58,6 +58,12 @@ html[data-theme="studio"] {
   --border-hairline: rgba(250, 250, 250, 0.14);
   --accent-crimson: #C9241B;
   --accent-oxblood: #4E0000;
+}
+
+/* Legacy light surfaces follow Paper without changing Studio or global white. */
+html[data-theme="paper"] :where([class~="bg-white"], [class~="bg-white/40"], [class~="bg-white/60"], [class~="bg-stone-50"], [class~="bg-stone-50/50"], [class~="bg-stone-100"], [class~="bg-stone-100/70"], [class~="bg-stone-50/60"], [class~="bg-[#E4E3DF]"], [class~="bg-[#F5F2EB]"]),
+html[data-theme="paper"] :where([class~="hover:bg-white"]):hover {
+  background-color: var(--bg-surface);
 }
 
 /* ============================================================================
